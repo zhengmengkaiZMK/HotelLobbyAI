@@ -26,6 +26,7 @@ import './home.css';
 // ozil, hotel) are still listed in the footer links and on the homepage
 // trending hub.
 const TRENDING_NAV_ORDER = [
+  'damon-salvatore-trend',
   'huss-huss-huss-ai-template',
   'hand-of-god-ai-template',
   'aura-farming-ai-template',

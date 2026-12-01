@@ -36,6 +36,20 @@ export interface TrendingTemplate {
 
 export const TRENDING_TEMPLATES: TrendingTemplate[] = [
   {
+    id: 'damon-salvatore-trend',
+    name: ['Damon Salvatore Trend', 'Damon Salvatore Trend 教堂进门'],
+    pitch: [
+      'Three photos, one smirk: your face walks into the Vampire Diaries church scene from the viral Damon Salvatore Trend — pews turn, holy water, close-up.',
+      '三张照片、一个坏笑：把你的脸换进爆火 Damon Salvatore Trend 的《吸血鬼日记》教堂名场面——长椅回头、圣水、特写。',
+    ],
+    href: '/damon-salvatore-trend',
+    badge: 'hot',
+    vibes: ['meme'],
+    poster: '/templates/damon-church-walk-in-poster.jpg',
+    video: '/templates/damon-church-walk-in.mp4',
+    colors: ['#e7d8c1', '#1c1917'],
+  },
+  {
     id: 'huss-huss-huss-ai-template',
     name: ['Huss Huss Huss', 'Huss Huss Huss 双人梗舞'],
     pitch: [

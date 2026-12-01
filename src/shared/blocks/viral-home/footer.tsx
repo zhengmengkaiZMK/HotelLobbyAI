@@ -54,6 +54,11 @@ export function ViralFooter() {
     chips?: { href: string; label: readonly [string, string] }[];
   }[] = [
     {
+      href: '/damon-salvatore-trend',
+      label: ['Damon Salvatore Trend', 'Damon Salvatore Trend 教堂进门'],
+      chips: [{ href: '/blog/how-to-make-damon-salvatore-trend-video', label: [t('How-to', '教程'), t('How-to', '教程')] }],
+    },
+    {
       href: '/huss-huss-huss-ai-template',
       label: ['Huss Huss Huss', 'Huss Huss Huss 双人梗舞'],
       chips: [{ href: '/blog/how-to-make-huss-huss-huss-ai-video', label: [t('How-to', '教程'), t('How-to', '教程')] }],
