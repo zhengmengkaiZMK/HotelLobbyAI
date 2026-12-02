@@ -36,6 +36,20 @@ export interface TrendingTemplate {
 
 export const TRENDING_TEMPLATES: TrendingTemplate[] = [
   {
+    id: 'home-alone-new-york-prank',
+    name: ['Home Alone New York Prank', 'Home Alone New York Prank 雪街整蛊'],
+    pitch: [
+      'One photo puts you between two clumsy burglars on a snowy New York crosswalk: the slip, the point, "Not him! HIM!", the shove, "Thank you!" and the walk-off.',
+      '一张照片站进纽约雪街斑马线，站在两个笨贼中间：滑倒、指人、「Not him! HIM!」、推搡、「Thank you!」、离场。',
+    ],
+    href: '/home-alone-new-york-prank',
+    badge: 'hot',
+    vibes: ['meme'],
+    poster: '/templates/homealone-white-outfit-poster.jpg',
+    video: '/templates/homealone-white-outfit.mp4',
+    colors: ['#dfe7ee', '#1e293b'],
+  },
+  {
     id: 'damon-salvatore-trend',
     name: ['Damon Salvatore Trend', 'Damon Salvatore Trend 教堂进门'],
     pitch: [

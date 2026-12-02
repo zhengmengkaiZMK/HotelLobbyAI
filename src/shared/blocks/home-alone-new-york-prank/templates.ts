@@ -1,0 +1,45 @@
+import type { TemplateDef } from '@/shared/blocks/viral-home/templates';
+
+/**
+ * Home Alone New York Prank template family — the TikTok wave of
+ * AI-inserting yourself into a snowy early-1990s New York crosswalk styled
+ * after Home Alone 2: Lost in New York: two clumsy burglars who look like
+ * Harry and Marv, a blonde woman in a camel coat, yellow checker cabs, and
+ * you in the middle — the short one slips on the ice, you point at the tall
+ * one ("No, no, no! Not him! HIM!"), the blonde shoves him flat into the
+ * slush, you grin "Thank you!" and walk away.
+ *
+ * The scene is NOT a clip from the film: every version is AI-generated from
+ * one photo. The reference clip on this page is sourced from the TikTok
+ * trend. All templates share the `home_alone_new_york_prank` admin family;
+ * the admin uploads one reference video that drives the generator.
+ */
+const family = 'home_alone_new_york_prank';
+
+/**
+ * Shared Home Alone New York Prank scene: the snowy crosswalk, the two
+ * burglars, the camel-coat passerby, the point and the two falls. Written
+ * to be pasted into any photo-to-video model. Image 1 = the star in the
+ * middle; images 2 and 3 are optional extra cameos.
+ */
+const scene =
+  'A photorealistic vertical video on a snowy crosswalk in early 1990s New York at Christmas: slush on the asphalt, yellow checker cabs, old brick and stone buildings, a busy crowd in winter coats, the warm grainy look of a 1992 family movie film look, shallow focus. Two clumsy burglars in shabby winter coats — a short one in a black knit cap and a tall one with curly hair — and a blonde woman in a camel coat stand on the crosswalk. The subject from the first photo stands between them: the short burglar puts an arm around the lead, slips on the ice and lands flat on his back; the lead points at the tall curly-haired one and shouts; then the blonde woman in the camel coat shoves him and he falls flat into the slush; the camera closes in on the lead grinning, then the lead turns and walks away across the crosswalk past both burglars lying on the ground. If a second photo is provided, that person walks beside the lead as a companion caught in the same gag; if a third is provided, they appear as a reacting pedestrian in the background. Keep each reference subject\'s face, hair, skin tone, build, age and clothes exactly as in their photo, in every shot. Keep the street, the shots, the timing and the camera moves from the reference video unchanged. No text, no captions, no logos, slight film grain, not cinematic.';
+
+export const homeAloneNewYorkPrankTemplates = [
+  {
+    id: 'homealone-white-outfit',
+    family,
+    name: ['Crosswalk Prank', '斑马线整蛊版'],
+    colors: ['#dfe7ee', '#1e293b'],
+    slots: 3 as const,
+    images: [null, null, null],
+    uploadHints: [
+      '/templates/homealone-demo-photo-white.jpg',
+      '/templates/homealone-demo-photo-fish.jpg',
+      '/templates/homealone-demo-photo-pink.jpg',
+    ],
+    prompt: `${scene} The lead wears whatever they wear in the first photo — a winter coat fits the snowy street best. The companion and the pedestrian cameos follow their own photos.`,
+  },
+] as const satisfies readonly TemplateDef[];
+
+export type HomeAloneNewYorkPrankTemplate = (typeof homeAloneNewYorkPrankTemplates)[number];

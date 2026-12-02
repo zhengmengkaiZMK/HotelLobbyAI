@@ -54,6 +54,11 @@ export function ViralFooter() {
     chips?: { href: string; label: readonly [string, string] }[];
   }[] = [
     {
+      href: '/home-alone-new-york-prank',
+      label: ['Home Alone New York Prank', 'Home Alone New York Prank 雪街整蛊'],
+      chips: [{ href: '/blog/how-to-make-home-alone-new-york-prank-video', label: [t('How-to', '教程'), t('How-to', '教程')] }],
+    },
+    {
       href: '/damon-salvatore-trend',
       label: ['Damon Salvatore Trend', 'Damon Salvatore Trend 教堂进门'],
       chips: [{ href: '/blog/how-to-make-damon-salvatore-trend-video', label: [t('How-to', '教程'), t('How-to', '教程')] }],
