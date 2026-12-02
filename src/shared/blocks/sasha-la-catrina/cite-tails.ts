@@ -55,8 +55,8 @@ const RATIO_EN =
   'The samples are vertical 9:16, the shape TikTok, Reels, and Shorts use. Length locks to the sample: 5, 10, or 15 seconds.';
 const RATIO_ZH =
   '样本是竖屏 9:16，也就是 TikTok、Reels 和 Shorts 的画幅。时长跟样本锁定：5、10 或 15 秒。';
-const WATER_EN = `Paid credit packs and monthly plans export without a ViralReel watermark, at 720p and 1080p. Packs are at ${PRICING}. Monthly plans are at ${SUB}.`;
-const WATER_ZH = `付费积分包和月付方案导出时没有 ViralReel 水印，720p 和 1080p 都支持。积分包在 ${PRICINGZ} 。月付在 ${SUBZ} 。`;
+const WATER_EN = `Paid credit packs and monthly plans export without a ViralReel watermark, at 720p and 1080p (Starter is 480p and 720p only). Packs are at ${PRICING}. Monthly plans are at ${SUB}.`;
+const WATER_ZH = `付费积分包和月付方案导出时没有 ViralReel 水印，720p 和 1080p 都支持（Starter 只能 480p 和 720p）。积分包在 ${PRICINGZ} 。月付在 ${SUBZ} 。`;
 const PRICE_EN = `The generator shows the credit cost before you render. Every render is paid: the generator shows the exact credit cost before you start, and failed renders are refunded automatically. One-time packs start at $9.9 for 90 credits on ${PRICING}. Monthly plans start at $9.9/month for 90 credits on ${SUB}. Failed or canceled jobs return those credits. Other tools’ prices change. This page does not quote a price it has not checked.`;
 const PRICE_ZH = `生成器会在渲染前显示积分。没有免费积分或免费试用：每次渲染都计费，生成器会在开始前显示确切费用，失败或取消的任务会退回积分。一次性积分包 ${PRICINGZ} 上 $9.9 起，含 90 积分。月付 ${SUBZ} 上 $9.9/月起，每月 90 积分。失败或取消的任务会退回这些积分。别的工具的价格会变。这一页不引用没有核对过的价格。`;
 const TIME_EN =
@@ -420,13 +420,13 @@ export const SASHA_LA_CATRINA_CITE_TAILS: readonly SashaLaCatrinaLongTailEntry[]
       zh: 'Sasha La Catrina 无水印：ViralReel 的付费导出',
     },
     description: {
-      en: 'sasha la catrina no watermark: paid credit packs and monthly plans export the Catrina MP4 without a ViralReel watermark, at 720p and 1080p. The file still has no song license.',
-      zh: 'sasha la catrina no watermark：付费积分包和月付方案导出卡特里娜 MP4 时没有 ViralReel 水印，720p 和 1080p 都支持。文件仍然没有歌曲授权。',
+      en: 'sasha la catrina no watermark: paid credit packs and monthly plans export the Catrina MP4 without a ViralReel watermark, at 720p and 1080p (Starter is 480p and 720p only). The file still has no song license.',
+      zh: 'sasha la catrina no watermark：付费积分包和月付方案导出卡特里娜 MP4 时没有 ViralReel 水印，720p 和 1080p 都支持（Starter 只能 480p 和 720p）。文件仍然没有歌曲授权。',
     },
     h1: { en: 'Sasha La Catrina with no watermark', zh: '没有水印的 Sasha La Catrina' },
     lead: {
-      en: 'Paid credit packs and monthly plans export a Sasha La Catrina MP4 without a ViralReel watermark, at 720p and 1080p. The sample audio is still not a licensed song.',
-      zh: '付费积分包和月付方案导出 Sasha La Catrina MP4 时没有 ViralReel 水印，720p 和 1080p 都支持。样本原声仍然不是已授权的歌曲。',
+      en: 'Paid credit packs and monthly plans export a Sasha La Catrina MP4 without a ViralReel watermark, at 720p and 1080p (Starter is 480p and 720p only). The sample audio is still not a licensed song.',
+      zh: '付费积分包和月付方案导出 Sasha La Catrina MP4 时没有 ViralReel 水印，720p 和 1080p 都支持（Starter 只能 480p 和 720p）。样本原声仍然不是已授权的歌曲。',
     },
     guideTitle: { en: 'What “no watermark” covers', zh: '「无水印」覆盖什么' },
     body: {
@@ -446,8 +446,8 @@ export const SASHA_LA_CATRINA_CITE_TAILS: readonly SashaLaCatrinaLongTailEntry[]
       {
         q: { en: 'Which exports skip the ViralReel watermark?', zh: '哪些导出会去掉 ViralReel 水印？' },
         a: {
-          en: `Paid credit packs and monthly plans, at 720p and 1080p. Packs: ${PRICING}. Monthly plans: ${SUB}.`,
-          zh: `付费积分包和月付方案，720p 和 1080p。积分包：${PRICINGZ} 。月付：${SUBZ} 。`,
+          en: `Paid credit packs and monthly plans, at 720p and 1080p (Starter is 480p and 720p only). Packs: ${PRICING}. Monthly plans: ${SUB}.`,
+          zh: `付费积分包和月付方案，720p 和 1080p（Starter 只能 480p 和 720p）。积分包：${PRICINGZ} 。月付：${SUBZ} 。`,
         },
       },
       {

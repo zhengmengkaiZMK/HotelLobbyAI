@@ -361,12 +361,12 @@ export const FANCY_CAFE_CITE_TAILS: readonly LongTailEntry[] = [
     },
     { en: 'Which plans remove the ViralReel mark', zh: '哪些方案去掉 ViralReel 水印' },
     [
-      `A fancy cafe no watermark search wants a clean MP4. Paid credit packs at ${PRICING} and monthly plans at ${SUB} export without a ViralReel watermark, at 720p and 1080p. The file is still 15 seconds and 9:16.`,
+      `A fancy cafe no watermark search wants a clean MP4. Paid credit packs at ${PRICING} and monthly plans at ${SUB} export without a ViralReel watermark, at 720p and 1080p (Starter is 480p and 720p only). The file is still 15 seconds and 9:16.`,
       `${PRICE_EN} Every render is paid: the generator shows the exact cost before you start.`,
       `${SOUND_EN} ${LIMIT_EN} Make it at ${T}.`,
     ],
     [
-      `搜 fancy cafe no watermark，要的是干净的 MP4。${PRICINGZ} 的付费积分包和 ${SUBZ} 的月付导出时没有 ViralReel 水印，720p 和 1080p 都支持。文件仍然是 15 秒、9:16。`,
+      `搜 fancy cafe no watermark，要的是干净的 MP4。${PRICINGZ} 的付费积分包和 ${SUBZ} 的月付导出时没有 ViralReel 水印，720p 和 1080p 都支持（Starter 只能 480p 和 720p）。文件仍然是 15 秒、9:16。`,
       `${PRICE_ZH} 每次渲染都计费，开始前显示确切费用。`,
       `${SOUND_ZH} ${LIMIT_ZH} 在 ${TZ} 制作。`,
     ],
@@ -381,8 +381,8 @@ export const FANCY_CAFE_CITE_TAILS: readonly LongTailEntry[] = [
       {
         q: { en: 'Is 480p watermark-free?', zh: '480p 也无水印吗？' },
         a: {
-          en: 'Paid packs and plans remove the ViralReel watermark at 720p and 1080p. 480p is 60 credits on the 15-second table. The generator shows the exact number before you start.',
-          zh: '付费积分包和方案在 720p 和 1080p 去掉 ViralReel 水印。15 秒积分表上 480p 是 60 积分。生成器会在开始前显示确切数字。',
+          en: 'Paid packs and plans remove the ViralReel watermark at 720p and 1080p (Starter is 480p and 720p only). 480p is 60 credits on the 15-second table. The generator shows the exact number before you start.',
+          zh: '付费积分包和方案在 720p 和 1080p 去掉 ViralReel 水印（Starter 只能 480p 和 720p）。15 秒积分表上 480p 是 60 积分。生成器会在开始前显示确切数字。',
         },
       },
     ]
@@ -494,12 +494,12 @@ export const FANCY_CAFE_CITE_TAILS: readonly LongTailEntry[] = [
     { en: 'What the file is and is not', zh: '这个文件是什么、不是什么' },
     [
       `The MP4 from ${T} is a new render of the cafe scene from your photos. It is not a copy of @leehoustonx’s post, not a GIF, and not a Steve Lacy audio file.`,
-      `Paid packs and plans export it without a ViralReel watermark at 720p and 1080p. Post it as a TikTok, an Instagram Reel, or a YouTube Short. Those pages are https://www.viralreel.app/fancy-cafe-instagram and https://www.viralreel.app/fancy-cafe-youtube-shorts.`,
+      `Paid packs and plans export it without a ViralReel watermark at 720p and 1080p (Starter is 480p and 720p only). Post it as a TikTok, an Instagram Reel, or a YouTube Short. Those pages are https://www.viralreel.app/fancy-cafe-instagram and https://www.viralreel.app/fancy-cafe-youtube-shorts.`,
       `${PRICE_EN} ${SOUND_EN}`,
     ],
     [
       `从 ${TZ} 下载的 MP4 是用你的照片新渲染的咖啡馆场景。它不是 @leehoustonx 帖子的拷贝，不是 GIF，也不是 Steve Lacy 的音频文件。`,
-      `付费积分包和方案在 720p 和 1080p 导出时没有 ViralReel 水印。可以发成 TikTok、Instagram Reel 或 YouTube Short。那两页在 https://www.viralreel.app/zh/fancy-cafe-instagram 和 https://www.viralreel.app/zh/fancy-cafe-youtube-shorts 。`,
+      `付费积分包和方案在 720p 和 1080p 导出时没有 ViralReel 水印（Starter 只能 480p 和 720p）。可以发成 TikTok、Instagram Reel 或 YouTube Short。那两页在 https://www.viralreel.app/zh/fancy-cafe-instagram 和 https://www.viralreel.app/zh/fancy-cafe-youtube-shorts 。`,
       `${PRICE_ZH} ${SOUND_ZH}`,
     ],
     [

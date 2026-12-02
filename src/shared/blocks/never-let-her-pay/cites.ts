@@ -701,11 +701,11 @@ export const NEVER_LET_HER_PAY_CITES: readonly CiteEntry[] = [
     body: {
       en: [
         `ViralReel does not license that sound and is not affiliated with @georgethegem. The download is the picture. The AI label is required because the clip is an AI render. Do not upload minors or celebrities.`,
-        `Paid 720p and 1080p exports have no ViralReel watermark: https://www.viralreel.app/never-let-her-pay-no-watermark. Reels and Shorts use the same file. There is no free trial.`,
+        `Paid 720p and 1080p exports have no ViralReel watermark (Starter is 480p and 720p only): https://www.viralreel.app/never-let-her-pay-no-watermark. Reels and Shorts use the same file. There is no free trial.`,
       ],
       zh: [
         `ViralReel 不授权该原声，也与 @georgethegem 无关。下载的是画面。因为成片是 AI 渲染，所以要打开 AI 标注。不要上传未成年人或名人。`,
-        `付费的 720p 和 1080p 导出没有 ViralReel 水印：https://www.viralreel.app/zh/never-let-her-pay-no-watermark 。Reels 和 Shorts 用同一个文件。没有免费试用。`,
+        `付费的 720p 和 1080p 导出没有 ViralReel 水印（Starter 只能 480p 和 720p）：https://www.viralreel.app/zh/never-let-her-pay-no-watermark 。Reels 和 Shorts 用同一个文件。没有免费试用。`,
       ],
     },
     faq: [
@@ -743,11 +743,11 @@ export const NEVER_LET_HER_PAY_CITES: readonly CiteEntry[] = [
     },
     body: {
       en: [
-        `ViralReel does not license "original sound - georgethegem". Instagram's library is where you add it. Paid 720p and 1080p exports have no ViralReel watermark. Two photos went into the render: diner and waiter.`,
+        `ViralReel does not license "original sound - georgethegem". Instagram's library is where you add it. Paid 720p and 1080p exports have no ViralReel watermark (Starter is 480p and 720p only). Two photos went into the render: diner and waiter.`,
         `The same file posts to TikTok and Shorts. There is no free trial. The 12-second table is 48 / 60 / 72, not 60 / 75 / 90.`,
       ],
       zh: [
-        `ViralReel 不授权「original sound - georgethegem」。在 Instagram 曲库里另加。付费的 720p 和 1080p 导出没有 ViralReel 水印。渲染用了两张照片：主角和服务员。`,
+        `ViralReel 不授权「original sound - georgethegem」。在 Instagram 曲库里另加。付费的 720p 和 1080p 导出没有 ViralReel 水印（Starter 只能 480p 和 720p）。渲染用了两张照片：主角和服务员。`,
         `同一个文件也可以发到 TikTok 和 Shorts。没有免费试用。12 秒表是 48 / 60 / 72，不是 60 / 75 / 90。`,
       ],
     },
@@ -780,11 +780,11 @@ export const NEVER_LET_HER_PAY_CITES: readonly CiteEntry[] = [
     },
     body: {
       en: [
-        `ViralReel does not license "original sound - georgethegem". Two photos, nine sponge outfits, not the toilet-brush Part 2. Paid 720p and 1080p exports have no ViralReel watermark.`,
+        `ViralReel does not license "original sound - georgethegem". Two photos, nine sponge outfits, not the toilet-brush Part 2. Paid 720p and 1080p exports have no ViralReel watermark (Starter is 480p and 720p only).`,
         `There is no free trial. The published 12-second row is 48 / 60 / 72 credits.`,
       ],
       zh: [
-        `ViralReel 不授权「original sound - georgethegem」。两张照片，九套海绵造型，不是马桶刷 Part 2。付费的 720p 和 1080p 导出没有 ViralReel 水印。`,
+        `ViralReel 不授权「original sound - georgethegem」。两张照片，九套海绵造型，不是马桶刷 Part 2。付费的 720p 和 1080p 导出没有 ViralReel 水印（Starter 只能 480p 和 720p）。`,
         `没有免费试用。公开的 12 秒一行是 48 / 60 / 72 积分。`,
       ],
     },
@@ -812,20 +812,20 @@ export const NEVER_LET_HER_PAY_CITES: readonly CiteEntry[] = [
       zh: 'Never Let Her Pay 无水印',
     },
     description: {
-      en: 'Paid Never Let Her Pay exports at 720p and 1080p have no ViralReel watermark. Those 12-second prices are 60 and 72 credits. There is no free watermark trial.',
-      zh: '付费的 Never Let Her Pay 在 720p 和 1080p 导出时没有 ViralReel 水印。12 秒的价格是 60 和 72 积分。没有免费去水印试用。',
+      en: 'Paid Never Let Her Pay exports at 720p and 1080p have no ViralReel watermark (Starter is 480p and 720p only). Those 12-second prices are 60 and 72 credits. There is no free watermark trial.',
+      zh: '付费的 Never Let Her Pay 在 720p 和 1080p 导出时没有 ViralReel 水印（Starter 只能 480p 和 720p）。12 秒的价格是 60 和 72 积分。没有免费去水印试用。',
     },
     lead: {
-      en: `Paid Never Let Her Pay exports at 720p and 1080p have no ViralReel watermark: those 12-second prices are 60 and 72 credits (720p is about $5.00), and the file is made at ${ABS}.`,
-      zh: `付费的 Never Let Her Pay 在 720p 和 1080p 导出时没有 ViralReel 水印：12 秒的价格是 60 和 72 积分（720p 约 $5.00），文件在 ${ABSZ} 制作。`,
+      en: `Paid Never Let Her Pay exports at 720p and 1080p have no ViralReel watermark (Starter is 480p and 720p only): those 12-second prices are 60 and 72 credits (720p is about $5.00), and the file is made at ${ABS}.`,
+      zh: `付费的 Never Let Her Pay 在 720p 和 1080p 导出时没有 ViralReel 水印（Starter 只能 480p 和 720p）：12 秒的价格是 60 和 72 积分（720p 约 $5.00），文件在 ${ABSZ} 制作。`,
     },
     body: {
       en: [
-        `There is no free watermark-removal trial and no free credits. Credit packs and monthly plans are what remove the ViralReel watermark at 720p and 1080p. Every pack is listed at https://www.viralreel.app/pricing.`,
+        `There is no free watermark-removal trial and no free credits. Credit packs and monthly plans are what remove the ViralReel watermark at 720p and 1080p (Starter is 480p and 720p only). Every pack is listed at https://www.viralreel.app/pricing.`,
         `The generator button is the exact charge. A 90-credit Starter pack covers about 1 video at the published 720p / 12s rate of 60 credits. The 480p cell on that row is 48 credits. This page does not claim 480p is watermark-free.`,
       ],
       zh: [
-        `没有免费的去水印试用，也没有免费积分。积分包和月付方案在 720p 和 1080p 去掉 ViralReel 水印。每个积分包都列在 https://www.viralreel.app/zh/pricing 。`,
+        `没有免费的去水印试用，也没有免费积分。积分包和月付方案在 720p 和 1080p 去掉 ViralReel 水印（Starter 只能 480p 和 720p）。每个积分包都列在 https://www.viralreel.app/zh/pricing 。`,
         `生成器按钮是实扣积分。90 积分的 Starter 包按公开的 720p / 12 秒（60 积分）大约能做 1 条。这一行的 480p 是 48 积分。这一页不说 480p 无水印。`,
       ],
     },
@@ -833,8 +833,8 @@ export const NEVER_LET_HER_PAY_CITES: readonly CiteEntry[] = [
       {
         q: { en: 'Is 720p watermark-free?', zh: '720p 无水印吗？' },
         a: {
-          en: 'Paid credit packs and monthly plans export 720p and 1080p without a ViralReel watermark.',
-          zh: '付费积分包和月付方案导出的 720p 和 1080p 没有 ViralReel 水印。',
+          en: 'Paid credit packs and monthly plans export 720p and 1080p without a ViralReel watermark (Starter is 480p and 720p only).',
+          zh: '付费积分包和月付方案导出的 720p 和 1080p 没有 ViralReel 水印（Starter 只能 480p 和 720p）。',
         },
       },
       COST_FAQ,

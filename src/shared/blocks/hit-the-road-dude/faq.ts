@@ -1,4 +1,4 @@
-import { CANONICAL_PRICING } from '@/shared/lib/pricing-copy';
+import { CANONICAL_PRICING, paidExportWatermarkAnswer } from '@/shared/lib/pricing-copy';
 import { getVideoCostTable } from '@/shared/lib/video-cost';
 import {
   creditsForDuration,
@@ -47,11 +47,10 @@ export function hitTheRoadCostAnswer(zh: boolean, ctx: HitTheRoadFaqContext = {}
 }
 
 export function hitTheRoadWatermarkAnswer(zh: boolean) {
-  const pricing = site(zh, '/pricing');
-  if (zh) {
-    return `付费积分包以及月付方案导出时没有 ViralReel 水印，720p 和 1080p 都支持。每个积分包和套餐都列在 ${pricing}。`;
-  }
-  return `Paid credit packs and monthly plans export without a ViralReel watermark, at both 720p and 1080p. Every pack and plan is listed at ${pricing}.`;
+  // Single source of truth: Starter is 480p/720p only, HD needs Plus/Pro or a
+  // Popular/Creator/Max pack. Do not re-inline the blanket "720p and 1080p"
+  // promise here — it was wrong for Starter buyers.
+  return paidExportWatermarkAnswer(zh);
 }
 
 export function hitTheRoadRefundAnswer(zh: boolean) {

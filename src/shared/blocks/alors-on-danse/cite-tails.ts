@@ -51,8 +51,8 @@ const RATIO_EN =
   'The page opens on 16:9, and the duration control is 30 seconds — the landscape shape of the studio versions. Original Sketch is the vertical framing for a vertical repost. If the generator also shows 9:16 or 1:1, that control still belongs to this fixed template. It is not a blank multi-ratio prompt.';
 const RATIO_ZH =
   '页面默认 16:9，时长控制是 30 秒——白棚版本的横屏构图。原版小剧场是给竖屏转发用的竖构图。如果生成器还显示 9:16 或 1:1，那个控件仍然属于这张固定模板。它不是空白的多画幅提示词。';
-const WATER_EN = `Paid credit packs and monthly plans export without a ViralReel watermark, at 720p and 1080p. Packs are at ${PRICING}. Monthly plans are at ${SUB}.`;
-const WATER_ZH = `付费积分包和月付方案导出时没有 ViralReel 水印，720p 和 1080p 都支持。积分包在 ${PRICINGZ} 。月付在 ${SUBZ} 。`;
+const WATER_EN = `Paid credit packs and monthly plans export without a ViralReel watermark, at 720p and 1080p (Starter is 480p and 720p only). Packs are at ${PRICING}. Monthly plans are at ${SUB}.`;
+const WATER_ZH = `付费积分包和月付方案导出时没有 ViralReel 水印，720p 和 1080p 都支持（Starter 只能 480p 和 720p）。积分包在 ${PRICINGZ} 。月付在 ${SUBZ} 。`;
 const PRICE_EN = `The generator shows the credit cost before you render. Every render is paid: the generator shows the exact credit cost before you start, and failed renders are refunded automatically. One-time packs start at $9.9 for 90 credits on ${PRICING}. Monthly plans start at $9.9/month for 90 credits on ${SUB}. Failed or canceled jobs return those credits. Other tools’ prices change. This page does not quote them.`;
 const PRICE_ZH = `生成器会在渲染前显示积分。没有免费积分或免费试用：每次渲染都计费，生成器会在开始前显示确切费用，失败或取消的任务会退回积分。一次性积分包 ${PRICINGZ} 上 $9.9 起，含 90 积分。月付 ${SUBZ} 上 $9.9/月起，每月 90 积分。失败或取消的任务会退回这些积分。别的工具的价格会变。这一页不引用那些数字。`;
 const TIME_EN = 'The generator says a video usually takes 2–3 minutes. That wait is not the clip length. The download is about 30 seconds.';
@@ -306,13 +306,13 @@ export const ALORS_ON_DANSE_CITE_TAILS: readonly AlorsOnDanseLongTailEntry[] = [
       zh: 'Alors On Danse 无水印：ViralReel 的付费导出',
     },
     description: {
-      en: 'alors on danse no watermark: paid credit packs and monthly plans export the white-studio MP4 without a ViralReel watermark, at 720p and 1080p. The file still has no licensed song.',
-      zh: 'alors on danse no watermark：付费积分包和月付方案导出白棚 MP4 时没有 ViralReel 水印，720p 和 1080p 都支持。文件里仍然没有已授权的歌曲。',
+      en: 'alors on danse no watermark: paid credit packs and monthly plans export the white-studio MP4 without a ViralReel watermark, at 720p and 1080p (Starter is 480p and 720p only). The file still has no licensed song.',
+      zh: 'alors on danse no watermark：付费积分包和月付方案导出白棚 MP4 时没有 ViralReel 水印，720p 和 1080p 都支持（Starter 只能 480p 和 720p）。文件里仍然没有已授权的歌曲。',
     },
     h1: { en: 'Alors On Danse with no watermark', zh: '没有水印的 Alors On Danse' },
     lead: {
-      en: 'Paid credit packs and monthly plans export an Alors On Danse MP4 without a ViralReel watermark, at 720p and 1080p. The file is still picture only.',
-      zh: '付费积分包和月付方案导出 Alors On Danse MP4 时没有 ViralReel 水印，720p 和 1080p 都支持。文件仍然只有画面。',
+      en: 'Paid credit packs and monthly plans export an Alors On Danse MP4 without a ViralReel watermark, at 720p and 1080p (Starter is 480p and 720p only). The file is still picture only.',
+      zh: '付费积分包和月付方案导出 Alors On Danse MP4 时没有 ViralReel 水印，720p 和 1080p 都支持（Starter 只能 480p 和 720p）。文件仍然只有画面。',
     },
     guideTitle: { en: 'What “no watermark” covers', zh: '「无水印」覆盖什么' },
     body: {
@@ -332,8 +332,8 @@ export const ALORS_ON_DANSE_CITE_TAILS: readonly AlorsOnDanseLongTailEntry[] = [
       {
         q: { en: 'Which exports skip the ViralReel watermark?', zh: '哪些导出会去掉 ViralReel 水印？' },
         a: {
-          en: `Paid credit packs and monthly plans, at 720p and 1080p. Packs: ${PRICING}. Monthly plans: ${SUB}.`,
-          zh: `付费积分包和月付方案，720p 和 1080p。积分包：${PRICINGZ} 。月付：${SUBZ} 。`,
+          en: `Paid credit packs and monthly plans, at 720p and 1080p (Starter is 480p and 720p only). Packs: ${PRICING}. Monthly plans: ${SUB}.`,
+          zh: `付费积分包和月付方案，720p 和 1080p（Starter 只能 480p 和 720p）。积分包：${PRICINGZ} 。月付：${SUBZ} 。`,
         },
       },
       {

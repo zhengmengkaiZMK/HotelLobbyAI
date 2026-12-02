@@ -161,8 +161,8 @@ function page(spec: SeriesSpec, intent: Intent): CiteEntry {
     'no-watermark': {
       h1: { en: `${spec.nameEn} no watermark`, zh: `${spec.nameZh} 无水印` },
       verb: {
-        en: `Paid credit packs and monthly plans export without a ViralReel watermark at 720p and 1080p.`,
-        zh: `付费积分包和月付方案导出时没有 ViralReel 水印，720p 和 1080p 都支持。`,
+        en: `Paid credit packs and monthly plans export without a ViralReel watermark at 720p and 1080p (Starter is 480p and 720p only).`,
+        zh: `付费积分包和月付方案导出时没有 ViralReel 水印，720p 和 1080p 都支持（Starter 只能 480p 和 720p）。`,
       },
     },
     'from-photo': {

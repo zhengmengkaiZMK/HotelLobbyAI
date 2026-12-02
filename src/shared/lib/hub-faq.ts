@@ -134,8 +134,8 @@ function buildHubFaq(ctx: HubFaqContext): HubFaqEntry[] {
     {
       q: { en: 'Do exports have a watermark?', zh: '导出的视频有水印吗？' },
       a: {
-        en: `Paid credit packs and monthly or yearly plans export without a ViralReel watermark, at both 720p and 1080p. Every pack and plan on ${pricingEn} includes both resolutions.`,
-        zh: `付费积分包以及月付、年付方案导出时没有 ViralReel 水印，720p 和 1080p 都支持。${pricingZh} 上的每个积分包和套餐都包含这两种清晰度。`,
+        en: `Paid credit packs and monthly or yearly plans export without a ViralReel watermark, at 720p and 1080p (Starter is 480p and 720p only). Every pack and plan is listed on ${pricingEn}.`,
+        zh: `付费积分包以及月付、年付方案导出时没有 ViralReel 水印，720p 和 1080p 都支持（Starter 只能 480p 和 720p）。全部积分包和套餐见 ${pricingZh}。`,
       },
     },
     {

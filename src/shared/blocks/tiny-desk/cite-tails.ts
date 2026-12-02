@@ -518,12 +518,12 @@ export const TINY_DESK_CITE_TAILS: readonly LongTailEntry[] = [
     },
     body: {
       en: [
-        `Tiny desk outstanding no watermark is a pricing question, not a second video. Paid credit packs and monthly plans export without a ViralReel watermark, at 720p and 1080p. Every pack and plan is listed at ${PRICING}. Monthly plans are at ${SUB}. The live credit table is what you are billed. This page does not offer a discount code.`,
+        `Tiny desk outstanding no watermark is a pricing question, not a second video. Paid credit packs and monthly plans export without a ViralReel watermark, at 720p and 1080p (Starter is 480p and 720p only). Every pack and plan is listed at ${PRICING}. Monthly plans are at ${SUB}. The live credit table is what you are billed. This page does not offer a discount code.`,
         `Some one-photo tools advertise a single video or a short weekly trial. Those prices move. Read that site’s pricing page before you compare. ViralReel’s cost is the credit line on ${T} for the 15-second render. Every render is paid: https://www.viralreel.app/tiny-desk-outstanding-free.`,
         `${EXPORT_EN} ${LIMIT_EN} A platform may still add its own mark when you post. ViralReel does not control that.`,
       ],
       zh: [
-        `Tiny desk outstanding no watermark 是定价问题，不是第二条视频。付费积分包和月付方案导出时没有 ViralReel 水印，720p 和 1080p 都支持。每个积分包和方案都列在 ${PRICINGZ} 。月付在 ${SUBZ} 。你被收取的是那张实时积分表。这一页不提供折扣码。`,
+        `Tiny desk outstanding no watermark 是定价问题，不是第二条视频。付费积分包和月付方案导出时没有 ViralReel 水印，720p 和 1080p 都支持（Starter 只能 480p 和 720p）。每个积分包和方案都列在 ${PRICINGZ} 。月付在 ${SUBZ} 。你被收取的是那张实时积分表。这一页不提供折扣码。`,
         `有的单张照片工具会宣传单条视频或短期周试用。那些价格会变。比较之前先看那个站自己的定价页。ViralReel 的费用是 ${TZ} 上 15 秒渲染前的那一行积分。没有免费积分，也没有免费试用。每次渲染都计费：https://www.viralreel.app/zh/tiny-desk-outstanding-free 。`,
         `${EXPORT_ZH} ${LIMIT_ZH} 你发布时，平台仍可能加上它自己的标记。ViralReel 控制不了那个。`,
       ],

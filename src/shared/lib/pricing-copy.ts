@@ -92,9 +92,9 @@ export function templateLiveCostAnswer(
 export function paidExportWatermarkAnswer(zh: boolean) {
   const pricing = pricingUrl(zh, '/pricing');
   if (zh) {
-    return `付费积分包以及月付方案导出时没有 ViralReel 水印，720p 和 1080p 都支持。每个积分包和套餐都列在 ${pricing}。`;
+    return `付费积分包和月付套餐导出时都没有 ViralReel 水印，720p 和 1080p 都支持（Starter 只能 480p 和 720p）。每个积分包和套餐都列在 ${pricing}。`;
   }
-  return `Paid credit packs and monthly plans export without a ViralReel watermark, at both 720p and 1080p. Every pack and plan is listed at ${pricing}.`;
+  return `Paid credit packs and monthly plans all export without a ViralReel watermark, at 720p and 1080p (Starter is 480p and 720p only). Every pack and plan is listed at ${pricing}.`;
 }
 
 export function failedJobCreditRefundAnswer(zh: boolean) {

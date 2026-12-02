@@ -148,6 +148,17 @@ const PRIORITY_PRODUCTS = new Set([
   'pro-yearly',
 ]);
 
+/**
+ * Starter-tier products cap exports at 480p/720p — 1080p is locked until you
+ * buy a Popular/Creator/Max pack or a Plus/Pro plan. Kept in sync with the
+ * entitlement enforced by `canUse1080p` in src/shared/lib/plan-entitlements.ts.
+ */
+const SD_ONLY_PRODUCTS = new Set([
+  'credits-once-starter',
+  'starter-monthly',
+  'starter-yearly',
+]);
+
 function creditGrantLine(
   credits: number,
   interval: string | undefined,
@@ -173,12 +184,21 @@ export function planFeatureLines(
   zh: boolean
 ): string[] {
   const credits = item.credits || 0;
-  const priority = PRIORITY_PRODUCTS.has(item.product_id || '');
+  const productId = (item.product_id || '').toLowerCase();
+  const priority = PRIORITY_PRODUCTS.has(productId);
+  // Starter only ever renders 480p/720p, so the bullet must not promise 1080p.
+  const sdOnly = SD_ONLY_PRODUCTS.has(productId);
   const lines = [
     creditGrantLine(credits, item.interval, zh),
     maxVideoLine(credits, table, zh),
     zh ? '全部模板可用' : 'All templates included',
-    zh ? '支持 720p 和 1080p 导出，无水印' : '720p and 1080p export, watermark-free',
+    sdOnly
+      ? zh
+        ? '支持 480p 和 720p 导出，无水印（不支持 1080p）'
+        : '480p and 720p export, watermark-free (no 1080p)'
+      : zh
+        ? '支持 720p 和 1080p 导出，无水印'
+        : '720p and 1080p export, watermark-free',
     priority
       ? zh
         ? '优先渲染队列——不用排队'

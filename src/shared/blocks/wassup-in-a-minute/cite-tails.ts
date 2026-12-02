@@ -50,8 +50,8 @@ const TIME_EN =
   '“In a minute” is the lyric people hear. It is not a promise that generation finishes in sixty seconds. The generator says a video usually takes about 4 minutes.';
 const TIME_ZH =
   '「in a minute」是大家听成的歌词。它不是「生成会在六十秒内完成」的承诺。生成器写的是视频通常需要 4 分钟左右。';
-const WATER_EN = `Paid credit packs and monthly plans export without a ViralReel watermark, at 720p and 1080p. Packs are at ${PRICING}. Monthly plans are at ${SUB}.`;
-const WATER_ZH = `付费积分包和月付方案导出时没有 ViralReel 水印，720p 和 1080p 都支持。积分包在 ${PRICINGZ} 。月付在 ${SUBZ} 。`;
+const WATER_EN = `Paid credit packs and monthly plans export without a ViralReel watermark, at 720p and 1080p (Starter is 480p and 720p only). Packs are at ${PRICING}. Monthly plans are at ${SUB}.`;
+const WATER_ZH = `付费积分包和月付方案导出时没有 ViralReel 水印，720p 和 1080p 都支持（Starter 只能 480p 和 720p）。积分包在 ${PRICINGZ} 。月付在 ${SUBZ} 。`;
 const PRICE_EN = `A wassup in a minute clip is locked to 15 seconds. On the default credit table, 480p is 60 credits, 720p is 75 credits (about $6.25 at 12 credits = $1), and 1080p is 90 credits. The generator shows the exact number before you start. Every render is paid: the generator shows the exact credit cost before you start, and failed renders are refunded automatically. One-time packs start at $9.9 for 90 credits on ${PRICING}. Monthly plans start at $9.9/month for 90 credits on ${SUB}. Other tools’ prices change. This page does not quote them.`;
 const PRICE_ZH = `一条 wassup in a minute 成片固定 15 秒。默认积分表上，480p 是 60 积分，720p 是 75 积分（按 12 积分 = 1 美元，约 $6.25），1080p 是 90 积分。生成器会在开始前显示确切数字。没有免费积分或免费试用：每次渲染都计费，生成器会在开始前显示确切费用，失败或取消的任务会退回积分。一次性积分包在 ${PRICINGZ} 上 $9.9 起，含 90 积分。月付在 ${SUBZ} 上 $9.9/月起，每月 90 积分。别的工具的价格会变。这一页不引用那些数字。`;
 
@@ -364,13 +364,13 @@ export const WASSUP_CITE_TAILS: readonly LongTailEntry[] = [
       zh: 'Wassup in a Minute 无水印：ViralReel 的付费导出',
     },
     description: {
-      en: 'wassup in a minute no watermark: paid credit packs and monthly plans export the 15-second sway without a ViralReel watermark, at 720p and 1080p. The file still has no licensed song.',
-      zh: 'wassup in a minute no watermark：付费积分包和月付方案导出 15 秒摇摆时没有 ViralReel 水印，720p 和 1080p 都支持。文件里仍然没有已授权的歌曲。',
+      en: 'wassup in a minute no watermark: paid credit packs and monthly plans export the 15-second sway without a ViralReel watermark, at 720p and 1080p (Starter is 480p and 720p only). The file still has no licensed song.',
+      zh: 'wassup in a minute no watermark：付费积分包和月付方案导出 15 秒摇摆时没有 ViralReel 水印，720p 和 1080p 都支持（Starter 只能 480p 和 720p）。文件里仍然没有已授权的歌曲。',
     },
     h1: { en: 'Wassup in a Minute with no watermark', zh: '没有水印的 Wassup in a Minute' },
     lead: {
-      en: 'Paid credit packs and monthly plans export a Wassup in a Minute MP4 without a ViralReel watermark, at 720p and 1080p. The file is still picture only.',
-      zh: '付费积分包和月付方案导出 Wassup in a Minute MP4 时没有 ViralReel 水印，720p 和 1080p 都支持。文件仍然只有画面。',
+      en: 'Paid credit packs and monthly plans export a Wassup in a Minute MP4 without a ViralReel watermark, at 720p and 1080p (Starter is 480p and 720p only). The file is still picture only.',
+      zh: '付费积分包和月付方案导出 Wassup in a Minute MP4 时没有 ViralReel 水印，720p 和 1080p 都支持（Starter 只能 480p 和 720p）。文件仍然只有画面。',
     },
     guideTitle: {
       en: 'What “no watermark” covers',
@@ -393,8 +393,8 @@ export const WASSUP_CITE_TAILS: readonly LongTailEntry[] = [
       {
         q: { en: 'Which exports skip the ViralReel watermark?', zh: '哪些导出会去掉 ViralReel 水印？' },
         a: {
-          en: `Paid credit packs and monthly plans, at 720p and 1080p. Packs: ${PRICING}. Monthly plans: ${SUB}.`,
-          zh: `付费积分包和月付方案，720p 和 1080p。积分包：${PRICINGZ} 。月付：${SUBZ} 。`,
+          en: `Paid credit packs and monthly plans, at 720p and 1080p (Starter is 480p and 720p only). Packs: ${PRICING}. Monthly plans: ${SUB}.`,
+          zh: `付费积分包和月付方案，720p 和 1080p（Starter 只能 480p 和 720p）。积分包：${PRICINGZ} 。月付：${SUBZ} 。`,
         },
       },
       {
