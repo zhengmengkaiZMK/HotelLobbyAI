@@ -20,10 +20,12 @@ const family = 'home_alone_new_york_prank';
  * Shared Home Alone New York Prank scene: the snowy crosswalk, the two
  * burglars, the camel-coat passerby, the point and the two falls. Written
  * to be pasted into any photo-to-video model. Image 1 = the star in the
- * middle; images 2 and 3 are optional extra cameos.
+ * middle; image 2 = the burglar on the lead's left; image 3 = the burglar on
+ * the lead's right. Every face is cast from the uploads; nothing is a
+ * real-person likeness baked into the template.
  */
 const scene =
-  'A photorealistic vertical video on a snowy crosswalk in early 1990s New York at Christmas: slush on the asphalt, yellow checker cabs, old brick and stone buildings, a busy crowd in winter coats, the warm grainy look of a 1992 family movie film look, shallow focus. Two clumsy burglars in shabby winter coats — a short one in a black knit cap and a tall one with curly hair — and a blonde woman in a camel coat stand on the crosswalk. The subject from the first photo stands between them: the short burglar puts an arm around the lead, slips on the ice and lands flat on his back; the lead points at the tall curly-haired one and shouts; then the blonde woman in the camel coat shoves him and he falls flat into the slush; the camera closes in on the lead grinning, then the lead turns and walks away across the crosswalk past both burglars lying on the ground. If a second photo is provided, that person walks beside the lead as a companion caught in the same gag; if a third is provided, they appear as a reacting pedestrian in the background. Keep each reference subject\'s face, hair, skin tone, build, age and clothes exactly as in their photo, in every shot. Keep the street, the shots, the timing and the camera moves from the reference video unchanged. No text, no captions, no logos, slight film grain, not cinematic.';
+  'A photorealistic vertical video on a snowy crosswalk in early 1990s New York at Christmas: slush on the asphalt, yellow checker cabs, old brick and stone buildings, a busy crowd in winter coats, the warm grainy look of a 1992 family movie film look, shallow focus. Two clumsy burglars in shabby winter coats and a blonde woman in a camel coat stand on the crosswalk. The subject from the first photo stands between them: the burglar on the lead\'s left puts an arm around the lead, slips on the ice and lands flat on his back; the lead points at the burglar on the right and shouts; then the blonde woman in the camel coat shoves that one and he falls flat into the slush; the camera closes in on the lead grinning, then the lead turns and walks away across the crosswalk past both burglars lying on the ground. The person in the second photo plays the burglar standing on the lead\'s left and the person in the third plays the burglar on the right; if a slot is left empty, generate that burglar in the same shabby style. Keep each reference subject\'s face, hair, skin tone, build and age exactly as in their photo, in every shot; the lead keeps the clothes from the first photo and each burglar keeps the winter coat they wear in theirs. Keep the street, the shots, the timing and the camera moves from the reference video unchanged. No text, no captions, no logos, slight film grain, not cinematic.';
 
 export const homeAloneNewYorkPrankTemplates = [
   {
@@ -34,11 +36,11 @@ export const homeAloneNewYorkPrankTemplates = [
     slots: 3 as const,
     images: [null, null, null],
     uploadHints: [
-      '/templates/homealone-demo-photo-white.jpg',
-      '/templates/homealone-demo-photo-fish.jpg',
-      '/templates/homealone-demo-photo-pink.jpg',
+      '/templates/homealone-demo-photo-star.jpg',
+      '/templates/homealone-demo-photo-left.jpg',
+      '/templates/homealone-demo-photo-right.jpg',
     ],
-    prompt: `${scene} The lead wears whatever they wear in the first photo — a winter coat fits the snowy street best. The companion and the pedestrian cameos follow their own photos.`,
+    prompt: `${scene} The lead wears whatever they wear in the first photo — a winter coat fits the snowy street best. The two burglars keep their own faces, hair and the winter coats from their photos.`,
   },
 ] as const satisfies readonly TemplateDef[];
 
