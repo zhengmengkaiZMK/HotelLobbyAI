@@ -232,6 +232,9 @@
 .viral-home .viral-embed.viral-dialog{width:100%!important;max-width:1040px!important;max-height:none!important;overflow:hidden!important;margin:36px auto 0!important;text-align:left;position:static;padding:0!important;gap:0!important;background:#fff!important;border:1px solid #e4e4e7;border-radius:20px!important;box-shadow:0 1px 2px #09090b08,0 18px 48px #09090b12}
 .viral-home .viral-embed .gen-modal{gap:0;align-items:stretch;grid-template-columns:minmax(0,1.05fr) minmax(300px,1fr)}
 .viral-home .viral-embed .gen-left{padding:16px;background:#f4f4f5;border-right:1px solid #ececef}
+/* To Me My X-Men only: stretch the left preview stage to match the right column height */
+.viral-home .viral-embed .gen-left.gen-left-full{display:flex;flex-direction:column}
+.viral-home .viral-embed .gen-left.gen-left-full .mv-wrap{display:flex;flex-direction:column;flex:1;min-height:0}
 .viral-home .viral-embed .gen-left h2{margin:0 2px 12px;font-size:15px;font-weight:600;color:#3f3f46}
 .viral-home .viral-embed .gp-video{flex:1;min-height:0;width:100%;margin:0;background:#18181b;border-radius:14px;box-shadow:inset 0 0 0 1px #ffffff0f;display:flex;align-items:center;justify-content:center}
 .viral-home .viral-embed .gp-video video{width:auto;height:auto;max-width:100%;max-height:520px;object-fit:contain;border-radius:0;display:block}
@@ -266,6 +269,14 @@
 .viral-dialog .up-ph img{height:100%;width:100%;object-fit:contain}
 .viral-dialog .up-card b{font-size:13px;font-weight:600;display:block}
 .viral-dialog .up-card small{font-size:11px;color:#71717a}
+/* compact mode for families with 5+ photo slots: 4 small cards per row keeps the upload column as tall as the preview video */
+.viral-dialog .up-row.up-row-compact{grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.viral-dialog .up-row.up-row-compact .up-card{padding:6px 6px 8px;border-radius:10px}
+.viral-dialog .up-row.up-row-compact .up-ph{height:64px;margin-bottom:5px;border-radius:7px}
+.viral-dialog .up-row.up-row-compact .up-card b{font-size:11px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viral-dialog .up-row.up-row-compact .up-card small{font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viral-dialog .up-row.up-row-compact .up-ph .up-hint-tag{font-size:9px;padding:2px 5px}
+@media(max-width:560px){.viral-dialog .up-row.up-row-compact{grid-template-columns:repeat(3,1fr)}}
 .viral-dialog .param-row{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
 .viral-dialog .seg{display:flex;background:#fff;border:1px solid #e4e4e7;border-radius:999px;padding:3px;gap:2px}
 .viral-dialog .seg button{border:0;background:transparent;font-size:12.5px;font-weight:500;color:#71717a;padding:6px 14px;border-radius:999px}
