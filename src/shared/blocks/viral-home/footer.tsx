@@ -54,6 +54,11 @@ export function ViralFooter() {
     chips?: { href: string; label: readonly [string, string] }[];
   }[] = [
     {
+      href: '/to-me-my-x-men-ai',
+      label: ['To Me My X-Men AI', 'To Me My X-Men AI 召集令'],
+      chips: [{ href: '/blog/how-to-make-to-me-my-x-men-ai-video', label: [t('How-to', '教程'), t('How-to', '教程')] }],
+    },
+    {
       href: '/home-alone-new-york-prank',
       label: ['Home Alone New York Prank', 'Home Alone New York Prank 雪街整蛊'],
       chips: [{ href: '/blog/how-to-make-home-alone-new-york-prank-video', label: [t('How-to', '教程'), t('How-to', '教程')] }],

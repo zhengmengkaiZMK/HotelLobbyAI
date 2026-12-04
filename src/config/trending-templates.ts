@@ -36,6 +36,20 @@ export interface TrendingTemplate {
 
 export const TRENDING_TEMPLATES: TrendingTemplate[] = [
   {
+    id: 'to-me-my-x-men-ai',
+    name: ['To Me My X-Men AI', 'To Me My X-Men AI 召集令'],
+    pitch: [
+      'The rally call from the final Avengers: Doomsday trailer: hand to the temple, four words, and one hero after another turns up — cast the whole squad from up to seven photos.',
+      '《末日崛起》终极预告的召集令：手扶面罩、四个词，英雄应声现身——最多七张照片排出你的整支战队。',
+    ],
+    href: '/to-me-my-x-men-ai',
+    colors: ['#fde68a', '#7f1d1d'],
+    badge: 'hot',
+    vibes: ['meme'],
+    poster: '/templates/xmen-barcelona-poster.jpg',
+    video: '/templates/xmen-barcelona.mp4',
+  },
+  {
     id: 'home-alone-new-york-prank',
     name: ['Home Alone New York Prank', 'Home Alone New York Prank 雪街整蛊'],
     pitch: [
