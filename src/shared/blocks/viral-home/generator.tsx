@@ -158,7 +158,7 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
     huss_huss_huss: [18],
     damon_salvatore_trend: [17],
     home_alone_new_york_prank: [10],
-    to_me_my_x_men_ai: [15, 3],
+    to_me_my_x_men_ai: [15],
     never_let_her_pay: [12],
     dance_with_santa: [15],
     give_it_all_ai: [15],
@@ -295,7 +295,7 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
   // default model there is no 4:3 enum, and auto adapts the output to the
   // 4:3 reference clips. Wan/Seedance lack 'auto' in their options, so
   // activeRatio falls back to 'adaptive' (also displayed as auto).
-  const [ratio, setRatio] = useState(family === 'gangstas_paradise' || family === 'gta5_goodbye' || family === 'gta6_vice_city_story' || family === 'elevator_365' || family === 'damon_salvatore_trend' ? 'auto' : ['bicep_heart', 'bulin_47', 'ozil_goal', 'cat_clapping', 'hit_the_road_dude', 'pedra_do_sal', 'bby_wow', 'window_peeper', 'tiny_desk_outstanding', 'hand_of_god', 'aura_farming', 'huss_huss_huss', 'never_let_her_pay', 'grandpa_dinner', 'santa_nice_list', 'charlie_brown_christmas', 'dance_with_santa', 'give_it_all_ai', 'fancy_cafe', 'pimpwalk_entrance', 'baba_dance', 'wassup_in_a_minute', 'nostalgia_capcut', 'sasha_la_catrina', 'vossi_bop_dance', 'gta6_trailer_ai', 'gta6_wanted_level', 'gta6_lovers_on_the_run', 'gta6_nightclub', 'gta6_getaway_duo', 'home_alone_new_york_prank', 'to_me_my_x_men_ai'].includes(family) ? '9:16' : '16:9');
+  const [ratio, setRatio] = useState(family === 'gangstas_paradise' || family === 'gta5_goodbye' || family === 'gta6_vice_city_story' || family === 'elevator_365' || family === 'damon_salvatore_trend' ? 'auto' : ['bicep_heart', 'bulin_47', 'ozil_goal', 'cat_clapping', 'hit_the_road_dude', 'pedra_do_sal', 'bby_wow', 'window_peeper', 'tiny_desk_outstanding', 'hand_of_god', 'aura_farming', 'huss_huss_huss', 'never_let_her_pay', 'grandpa_dinner', 'santa_nice_list', 'charlie_brown_christmas', 'dance_with_santa', 'give_it_all_ai', 'fancy_cafe', 'pimpwalk_entrance', 'baba_dance', 'wassup_in_a_minute', 'nostalgia_capcut', 'sasha_la_catrina', 'vossi_bop_dance', 'gta6_trailer_ai', 'gta6_wanted_level', 'gta6_lovers_on_the_run', 'gta6_nightclub', 'gta6_getaway_duo', 'home_alone_new_york_prank'].includes(family) ? '9:16' : '16:9');
   // true once the user clicks a ratio chip. configs arrive asynchronously, so
   // the model starts as a built-in default (no 'auto' in its option list) and
   // the clamp effect below would latch 16:9 in that window — an untouched
