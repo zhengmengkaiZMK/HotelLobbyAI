@@ -158,7 +158,7 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
     huss_huss_huss: [18],
     damon_salvatore_trend: [17],
     home_alone_new_york_prank: [10],
-    to_me_my_x_men_ai: [15],
+    to_me_my_x_men_ai: [15, 3],
     never_let_her_pay: [12],
     dance_with_santa: [15],
     give_it_all_ai: [15],
