@@ -23,7 +23,9 @@ export async function getHappyWanReferenceSeconds(
   }
   const { Input, MP4, QTFF, WEBM, UrlSource } = await import('mediabunny');
   const source = new UrlSource(url, {
-    requestInit: { redirect: 'error' },
+    // Workers supports manual redirects. UrlSource rejects non-2xx responses,
+    // so the reader stays on the validated storage URL.
+    requestInit: { redirect: 'manual' },
     maxCacheSize: 2 * 1024 * 1024,
     getRetryDelay: () => null,
   });
