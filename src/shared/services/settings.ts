@@ -1,5 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 
+import { HAPPY_WAN_REFERENCE_MODEL } from '@/shared/lib/ai-models';
+import { HAPPY_WAN_RATES } from '@/shared/lib/video-cost';
 import { Tab } from '@/shared/types/blocks/common';
 
 export interface Setting {
@@ -366,6 +368,24 @@ export async function getSettingGroups() {
       description:
         'fal.ai 模型 endpoint ID（连接凭证在 Fal 分组配置）。业务层的 Kling / Wan 3.0 开关、展示与计费配置见「AI」标签页。',
       tab: 'ai_providers',
+    },
+    {
+      name: 'kling_v4_endpoint',
+      title: 'Kling v4 Reference（模型接入）',
+      description: '可灵 V4 使用 Fal 分组的 API Key。',
+      tab: 'ai_providers',
+    },
+    {
+      name: 'happy_wan_endpoint',
+      title: 'Happy-Wan Reference（模型接入）',
+      description: 'Alibaba Happy-Wan 使用 Fal 分组的 API Key。',
+      tab: 'ai_providers',
+    },
+    {
+      name: 'happy_wan_business',
+      title: 'Happy-Wan Reference（开放/展示/计费）',
+      description: '每次生成按参考视频实际秒数与输出秒数之和计费，按输出分辨率选择费率，总积分向上取整。',
+      tab: 'ai',
     },
     {
       name: 'viral_templates',
@@ -3296,6 +3316,40 @@ export async function getSettings() {
       tip: '1080p 输出按秒计费单价。默认 2.4 积分/秒（上游 $0.20/秒 × 12 积分/美元），可自行调整。',
     },
     {
+      name: 'fal_happy_wan_model',
+      title: 'Happy-Wan Reference 模型 ID',
+      type: 'text',
+      value: HAPPY_WAN_REFERENCE_MODEL,
+      placeholder: HAPPY_WAN_REFERENCE_MODEL,
+      group: 'happy_wan_endpoint',
+      tab: 'ai_providers',
+    },
+    {
+      name: 'fal_happy_wan_enabled',
+      title: '启用 Happy-Wan Reference',
+      type: 'switch',
+      value: 'false',
+      group: 'happy_wan_business',
+      tab: 'ai',
+      tip: '开启后可在模板系列的可用模型与默认模型中选择 Happy-Wan。参考视频需为 2–45 秒、24–60 fps、最大 100 MB。',
+    },
+    {
+      name: 'fal_happy_wan_title',
+      title: 'Happy-Wan 前端显示名称',
+      type: 'text',
+      value: 'Happy-Wan Reference',
+      group: 'happy_wan_business',
+      tab: 'ai',
+    },
+    ...Object.entries(HAPPY_WAN_RATES).map(([resolution, rate]) => ({
+      name: `fal_happy_wan_credits_per_second_${resolution}`,
+      title: `Happy-Wan ${resolution} 每秒积分`,
+      type: 'text',
+      value: String(rate),
+      group: 'happy_wan_business',
+      tab: 'ai',
+    })),
+    {
       name: 'fal_kling_v4_enabled',
       title: '启用 Kling v4 Reference / Enable Kling v4 Reference',
       type: 'switch',
@@ -3310,7 +3364,7 @@ export async function getSettings() {
       type: 'text',
       value: 'kling/v4/reference-to-video',
       placeholder: 'kling/v4/reference-to-video',
-      group: 'fal_models',
+      group: 'kling_v4_endpoint',
       tab: 'ai_providers',
       tip: 'fal.ai endpoint ID，保持默认即可；如上游更新版本可替换为新的 endpoint ID（轮询自动使用 submit 返回的 status_url / response_url）。',
     },
@@ -3770,6 +3824,10 @@ export const publicSettingNames = [
   'fal_wan_reference_credits_per_second_480p',
   'fal_wan_reference_credits_per_second_720p',
   'fal_wan_reference_credits_per_second_1080p',
+  'fal_happy_wan_model',
+  'fal_happy_wan_enabled',
+  'fal_happy_wan_title',
+  ...Object.keys(HAPPY_WAN_RATES).map((r) => `fal_happy_wan_credits_per_second_${r}`),
   'fal_kling_v4_enabled',
   'fal_kling_v4_model',
   'fal_kling_v4_title',

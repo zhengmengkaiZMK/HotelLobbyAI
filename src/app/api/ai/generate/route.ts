@@ -1,6 +1,6 @@
 import { envConfigs } from '@/config';
 import { AIMediaType } from '@/extensions/ai';
-import { getRelayModels, getTaskRelayModels, getFalReferenceModel, getFalWanReferenceModel, getFalKlingV4ReferenceModel, getBaiduSeedanceModel, BAIDU_SEEDANCE_MODEL, FAL_KLING_REFERENCE_DEFAULT_MODEL, FAL_WAN_REFERENCE_DEFAULT_MODEL, FAL_KLING_V4_DEFAULT_MODEL } from '@/shared/lib/ai-models';
+import { getRelayModels, getTaskRelayModels, getFalReferenceModel, getFalWanReferenceModel, getHappyWanReferenceModel, isHappyWanReferenceEndpoint, getFalKlingV4ReferenceModel, getBaiduSeedanceModel, BAIDU_SEEDANCE_MODEL, FAL_KLING_REFERENCE_DEFAULT_MODEL, FAL_WAN_REFERENCE_DEFAULT_MODEL, FAL_KLING_V4_DEFAULT_MODEL } from '@/shared/lib/ai-models';
 import { getAllConfigs } from '@/shared/models/config';
 import { getUuid } from '@/shared/lib/hash';
 import { canUse1080p } from '@/shared/lib/plan-entitlements';
@@ -8,16 +8,23 @@ import { respData, respErr } from '@/shared/lib/resp';
 import { createAITask, NewAITask } from '@/shared/models/ai_task';
 import { getRemainingCredits } from '@/shared/models/credit';
 import { getUserInfo } from '@/shared/models/user';
+import { getHappyWanReferenceSeconds } from '@/shared/services/happy-wan-reference';
 import { getAIService } from '@/shared/services/ai';
-import { getVideoGenerationCost, getOmniVideoCost, getFalReferenceVideoCost, getFalWanReferenceVideoCost, getFalKlingV4VideoCost } from '@/shared/lib/video-cost';
+import { getVideoGenerationCost, getOmniVideoCost, getFalReferenceVideoCost, getFalWanReferenceVideoCost, getFalKlingV4VideoCost, getHappyWanVideoCost } from '@/shared/lib/video-cost';
 
 export async function POST(request: Request) {
   try {
-    let { provider, mediaType, model, prompt, options, scene, family } =
+    let { provider, mediaType, model, prompt, options, scene, family, expectedCredits } =
       await request.json();
 
     if (!provider || !mediaType || !model) {
       throw new Error('invalid params');
+    }
+
+    // Use the same canonical endpoint for model gating, billing and the queue URL.
+    if (provider === 'fal' && (typeof model !== 'string' ||
+      !model.split('/').every((part: string) => /^[a-z0-9_-][a-z0-9._-]*$/i.test(part)))) {
+      throw new Error('Invalid fal model ID');
     }
 
     if (!prompt && !options) {
@@ -27,6 +34,7 @@ export async function POST(request: Request) {
     // fresh read: model gating, whitelist and billing keys must reflect admin
     // changes immediately (unstable_cache is per-isolate on Cloudflare)
     const configs = await getAllConfigs(true);
+    const isHappyWan = provider === 'fal' && isHappyWanReferenceEndpoint(model);
     const aiService = await getAIService(configs);
     // per-family model gating (server-side enforcement of the admin
     // multi-select in 业务素材): when the family has a non-empty checked list,
@@ -213,18 +221,15 @@ export async function POST(request: Request) {
         keep_audio: options?.keep_audio !== false,
       };
     } else if (
-      (provider === 'fal' || provider === 'baidu') &&
-      model === (configs.fal_wan_reference_model?.trim() || FAL_WAN_REFERENCE_DEFAULT_MODEL)
+      isHappyWan || ((provider === 'fal' || provider === 'baidu') &&
+      model === (configs.fal_wan_reference_model?.trim() || FAL_WAN_REFERENCE_DEFAULT_MODEL))
     ) {
-      // Wan 3.0 Reference-to-Video — dedicated whitelist so the generic fal
-      // image-to-video flow is untouched. Admin switch gates the model; the
-      // source switch (baidu_wan_source) picks the channel.
-      const configured = getFalWanReferenceModel(configs);
+      const configured = isHappyWan ? getHappyWanReferenceModel(configs) : getFalWanReferenceModel(configs);
       if (!configured || configured.value !== model) {
         throw new Error('model is not configured');
       }
       if (mediaType !== AIMediaType.VIDEO || scene !== 'video-to-video') {
-        throw new Error('Wan 3.0 Reference only supports video-to-video');
+        throw new Error(`${configured.label} only supports video-to-video`);
       }
 
       const storageOrigins = [configs.r2_domain, configs.s3_domain, configs.r2_endpoint, configs.s3_endpoint]
@@ -239,7 +244,7 @@ export async function POST(request: Request) {
 
       const videos = options?.video_input;
       if (!Array.isArray(videos) || videos.length !== 1 || typeof videos[0] !== 'string') {
-        throw new Error('Please provide exactly one reference video for Wan 3.0 Reference');
+        throw new Error(`Please provide exactly one reference video for ${configured.label}`);
       }
       validateUrl(videos[0]);
 
@@ -264,8 +269,9 @@ export async function POST(request: Request) {
       const duration = Number(options?.duration);
       // Wan 3.0 remains capped at 15s in ViralReel, even though the upstream
       // endpoint supports longer durations.
-      if (!Number.isInteger(duration) || duration < 2 || duration > 15) {
-        throw new Error('Duration must be a whole number between 2 and 15 seconds');
+      const maxDuration = isHappyWan ? 30 : 15;
+      if (!Number.isInteger(duration) || duration < 2 || duration > maxDuration) {
+        throw new Error(`Duration must be a whole number between 2 and ${maxDuration} seconds`);
       }
       if (options?.aspect_ratio && !['adaptive', '16:9', '4:3', '1:1', '3:4', '9:16'].includes(options.aspect_ratio)) {
         throw new Error('Aspect ratio must be adaptive, 16:9, 4:3, 1:1, 3:4 or 9:16');
@@ -404,12 +410,12 @@ export async function POST(request: Request) {
       };
     }
 
-    // Product duration policy: only Kling v4 and Seedance 2.5 may exceed 15s.
+    // Product duration policy: Happy-Wan, Kling v4 and Seedance 2.5 may exceed 15s.
     // Keep this server-side guard in addition to the dialog options so crafted
     // requests cannot bypass the per-model limit.
     if (mediaType === AIMediaType.VIDEO && options?.duration !== undefined && options?.duration !== null) {
       const requestedDuration = Number(options.duration);
-      const canUseLongDuration =
+      const canUseLongDuration = isHappyWan ||
         (provider === 'fal' && model === (configs.fal_kling_v4_model?.trim() || FAL_KLING_V4_DEFAULT_MODEL)) ||
         (provider === 'baidu' && model === BAIDU_SEEDANCE_MODEL);
       if (!canUseLongDuration && Number.isFinite(requestedDuration) && requestedDuration > 15) {
@@ -470,6 +476,13 @@ export async function POST(request: Request) {
               configs
             );
         options = { ...options, resolution: options?.resolution ?? '720p', duration: Number(options?.duration ?? 8) };
+      } else if (isHappyWan) {
+        const referenceSeconds = await getHappyWanReferenceSeconds(configs, familyId, options.video_input[0]);
+        costCredits = getHappyWanVideoCost(options.resolution, options.duration, referenceSeconds, configs);
+        if (costCredits !== expectedCredits) {
+          throw new Error('The Happy-Wan price has changed. Reload the generator for the current price.');
+        }
+        options = { ...options, reference_seconds: referenceSeconds };
       } else if (scene === 'video-to-video') {
         // Kling O3 Pro Reference bills per output second (admin-configured
         // credits/s); Wan 3.0 Reference and Baidu Seedance 2.5 also bill per

@@ -147,6 +147,23 @@ export function getFalKlingV4ReferenceModel(configs: Record<string, string>) {
   };
 }
 
+export const HAPPY_WAN_REFERENCE_MODEL = 'alibaba/happy-wan/reference-to-video';
+
+export function isHappyWanReferenceEndpoint(model: string) {
+  return /^alibaba\/happy-wan\/(?:[a-z0-9_-]+\/)*reference-to-video$/.test(model);
+}
+
+export function getHappyWanReferenceModel(configs: Record<string, string>) {
+  const value = configs.fal_happy_wan_model?.trim() || HAPPY_WAN_REFERENCE_MODEL;
+  if (configs.fal_happy_wan_enabled !== 'true' || !isHappyWanReferenceEndpoint(value)) return null;
+  return {
+    value,
+    label: configs.fal_happy_wan_title?.trim() || 'Happy-Wan Reference',
+    provider: 'fal',
+    scenes: ['video-to-video'],
+  };
+}
+
 export const BAIDU_SEEDANCE_MODEL = 'seedance-2.5';
 
 /**

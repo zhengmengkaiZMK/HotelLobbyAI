@@ -1,3 +1,4 @@
+import { isHappyWanReferenceEndpoint } from '@/shared/lib/ai-models';
 import { getUuid } from '@/shared/lib/hash';
 
 import { saveFiles } from '.';
@@ -442,7 +443,7 @@ export class FalProvider implements AIProvider {
     // (array), reference_image_urls (array), integer duration 2-30, optional
     // resolution tier and generated-audio switch. Map the shared option names
     // to this endpoint's contract and strip fields it does not accept.
-    if (model === 'alibaba/wan-3.0/reference-to-video') {
+    if (model === 'alibaba/wan-3.0/reference-to-video' || isHappyWanReferenceEndpoint(model)) {
       input = {
         prompt,
         ...(options.video_input && Array.isArray(options.video_input) && options.video_input.length

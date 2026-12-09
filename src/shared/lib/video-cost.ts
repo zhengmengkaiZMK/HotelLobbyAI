@@ -157,3 +157,18 @@ export function getFalKlingV4VideoCost(
   const unitPrice = Number.isFinite(rateConfigured) && rateConfigured > 0 ? rateConfigured : FAL_KLING_V4_REFERENCE_RATES[r];
   return Math.max(1, Math.ceil(unitPrice * d));
 }
+
+export const HAPPY_WAN_RATES = { '480p': 0.6, '720p': 1.2, '1080p': 2.4 } as const;
+
+export function getHappyWanVideoCost(
+  resolution: string, outputSeconds: number, referenceSeconds: number,
+  configs: Record<string, unknown>
+) {
+  if (!Object.hasOwn(HAPPY_WAN_RATES, resolution)) throw new Error('Unsupported Happy-Wan resolution');
+  if (!Number.isInteger(outputSeconds) || outputSeconds < 2 || outputSeconds > 30) throw new Error('Unsupported output duration');
+  if (!Number.isFinite(referenceSeconds) || referenceSeconds < 2 || referenceSeconds > 45) throw new Error('Unsupported reference duration');
+  const configured = Number(configs[`fal_happy_wan_credits_per_second_${resolution}`]);
+  const rate = Number.isFinite(configured) && configured > 0
+    ? configured : HAPPY_WAN_RATES[resolution as keyof typeof HAPPY_WAN_RATES];
+  return Math.ceil(rate * (outputSeconds + referenceSeconds));
+}

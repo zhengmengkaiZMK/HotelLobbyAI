@@ -7,13 +7,14 @@ import { Link, useRouter } from '@/core/i18n/navigation';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/shared/components/ui/dialog';
 import { Progress } from '@/shared/components/ui/progress';
 import { useAppContext } from '@/shared/contexts/app';
+import { useHappyWanReference } from '@/shared/hooks/use-happy-wan-reference';
 import { useIsMobile } from '@/shared/hooks/use-mobile';
-import { getRelayModels, getTaskRelayModels, getFalReferenceModel, getFalWanReferenceModel, getFalKlingV4ReferenceModel, getBaiduSeedanceModel, BAIDU_SEEDANCE_MODEL } from '@/shared/lib/ai-models';
+import { getRelayModels, getTaskRelayModels, getFalReferenceModel, getFalWanReferenceModel, getHappyWanReferenceModel, getFalKlingV4ReferenceModel, getBaiduSeedanceModel, BAIDU_SEEDANCE_MODEL } from '@/shared/lib/ai-models';
 import { track } from '@/shared/lib/analytics';
 import { RENDER_TIME } from '@/shared/lib/render-time';
 import { TemplateDef } from './templates';
 import { StarterPackDialog } from './starter-pack-dialog';
-import { getVideoGenerationCost, getOmniVideoCost, getFalReferenceVideoCost, getFalWanReferenceVideoCost, getFalKlingV4VideoCost, hasVideoPricingConfig } from '@/shared/lib/video-cost';
+import { getVideoGenerationCost, getOmniVideoCost, getFalReferenceVideoCost, getFalWanReferenceVideoCost, getHappyWanVideoCost, getFalKlingV4VideoCost, hasVideoPricingConfig } from '@/shared/lib/video-cost';
 import { checkImageSpec, measureImage, measureImageFile, formatRatio, type ImageMeta, type ImageRequirementIssue } from '@/shared/lib/image-requirements';
 import { LazyVideo, type LazyVideoHandle } from '@/shared/blocks/common/lazy-video';
 
@@ -64,6 +65,7 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
   const falRefList = falRefModel ? [falRefModel] : [];
   const falWanModel = getFalWanReferenceModel(configs);
   const falWanList = falWanModel ? [falWanModel] : [];
+  const happyWanModel = getHappyWanReferenceModel(configs);
   const falV4Model = getFalKlingV4ReferenceModel(configs);
   const falV4List = falV4Model ? [falV4Model] : [];
   const baiduSeedanceModel = getBaiduSeedanceModel(configs);
@@ -105,13 +107,16 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
     try { const v = JSON.parse(raw); return Array.isArray(v) ? v.filter((x: unknown) => typeof x === 'string') : []; } catch { return []; }
   })();
   const familyDefaultModel = (configs[`viral_family_default_model_${family}`] as string | undefined)?.trim() || '';
-  const models = relayList.length || taskRelayList.length || falRefList.length || falWanList.length || falV4List.length || baiduSeedanceList.length ? [...relayList, ...taskRelayList, ...falRefList, ...falWanList, ...falV4List, ...baiduSeedanceList] : defaults;
-  // family gating: only admin-checked models are selectable for this family;
-  // if the checked list no longer intersects the connected models (e.g. a
-  // relay source was disabled after checking), fall back to the full list so
-  // the dialog stays usable — the generate route still enforces the list
+  const connectedModels = [...relayList, ...taskRelayList, ...falRefList,
+    ...falWanList, ...falV4List, ...baiduSeedanceList];
+  const models = connectedModels.length ? connectedModels : defaults;
   const gatedModels = models.filter((m) => familyAllowedModels.includes(m.value));
-  const allowedModels = gatedModels.length ? gatedModels : models;
+  const happyWanIsAllowed = happyWanModel && (
+    familyAllowedModels.length === 0 || familyAllowedModels.includes(happyWanModel.value)
+  );
+  const allowedModels = happyWanIsAllowed
+    ? [...(familyAllowedModels.length ? gatedModels : models), happyWanModel]
+    : gatedModels.length ? gatedModels : models;
   const [selected, setSelected] = useState('');
   const selectedModel = allowedModels.find((m) => `${m.provider}:${m.value}` === selected);
   const model = selectedModel
@@ -127,18 +132,20 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
   // fal / baidu Wan 3.0 Reference: same family behavior, plus resolution tiers.
   // Upstream allows 2-30s; the dialog hides 20s and 30s until we turn them back on.
   const isFalWan = ['fal', 'baidu'].includes(model?.provider || '') && !!falWanModel && model.value === falWanModel.value;
+  const isHappyWan = model?.provider === 'fal' && !!happyWanModel && model.value === happyWanModel.value;
   // fal Kling v4 Reference: fal channel only, 720p/1080p tiers, 3-30s, no audio switch — audio is generated natively
   const isFalV4 = model?.provider === 'fal' && !!falV4Model && model.value === falV4Model.value;
   // baidu Seedance 2.5: net-new model, same dialog behavior as the Wan reference
   const isBaiduSeedance = model?.provider === 'baidu' && model.value === BAIDU_SEEDANCE_MODEL;
   // gemini-omni-1.1-flash: 3-10s, 360p/720p/1080p, reference clips capped at 10s
   const isOmni = isTaskRelay && !!model && model.value.toLowerCase().startsWith('gemini-omni');
+  const usesTemplateVideo = isHappyWan || isFalRef || isFalWan || isFalV4 || isBaiduSeedance;
   // Kling reference: output resolution follows the reference video — show only 720p
   const resolutionOptions = isFalRef
     ? ['720p']
     : isFalV4
       ? ['720p', '1080p']
-      : isFalWan || isBaiduSeedance
+      : isHappyWan || isFalWan || isBaiduSeedance
       ? ['480p', '720p', '1080p']
       : !isTaskRelay
         ? ['480p', '720p', '1080p']
@@ -189,7 +196,7 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
     activeVariant?.duration
       ? [activeVariant.duration]
       : familyFixedDurations[family] ??
-    (isFalV4 || isBaiduSeedance
+    (isHappyWan || isFalV4 || isBaiduSeedance
       ? [5, 10, 15, 20, 30]
       : isFalWan ? [5, 10, 15] : isFalRef ? [3, 5, 8, 10, 12, 15] : isOmni ? [4, 6, 8, 10] : [8, 12, 15]);
   // Omni only supports 16:9 / 9:16 / auto; Kling reference + v4 add auto + 1:1;
@@ -198,7 +205,7 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
   // to the references", so the 4:3 reference clips drive the framing. Kling v4
   // has no 4:3 enum (verified 2026-11: auto/16:9/9:16/1:1/21:9 only), so no
   // explicit 4:3 option is offered.
-  const ratioOptionsRaw = (isFalWan || isBaiduSeedance)
+  const ratioOptionsRaw = (isHappyWan || isFalWan || isBaiduSeedance)
     ? ['adaptive', '16:9', '9:16', '1:1']
     : isFalRef || isFalV4 ? ['auto', '16:9', '9:16', '1:1'] : isOmni ? ['16:9', '9:16'] : ['16:9', '9:16', '1:1'];
   // 365 Elevator: the framing follows its 4:3 reference clip, so auto must
@@ -225,6 +232,8 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
   // the legacy single-video setting; its prompt falls back to the family
   // prompt, then to the template's built-in one
   const refVideo = activeVariant?.video || familyRefVideo;
+  const reference = useHappyWanReference(isHappyWan && (embedded || open), family, refVideo);
+  const awaitingReference = isHappyWan && reference.seconds === null;
   const effectiveVariantPrompt = activeVariant ? (activeVariant.prompt || effectivePrompt) : effectivePrompt;
   // prompt is sent to the model VERBATIM — no hidden suffixes are appended.
   // The admin-configured family prompt (or the user's own edit) is the whole
@@ -348,7 +357,9 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [model?.provider, model?.value]);
   const costTier = activeResolution === '768P' ? '720p' : activeResolution === '2K' ? '1080p' : activeResolution;
-  const costCredits = isFalRef
+  const costCredits = isHappyWan
+    ? (reference.seconds === null ? 0 : getHappyWanVideoCost(activeResolution, activeDuration, reference.seconds, configs))
+    : isFalRef
     ? getFalReferenceVideoCost(activeDuration, configs)
     : isFalV4
       ? getFalKlingV4VideoCost(activeResolution, activeDuration, configs)
@@ -375,8 +386,9 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
   // the number #39 was about. A payload that merely leaves some key out is fine
   // - the server falls back the same way, so client and charge still agree.
   const creditState: 'pending' | 'known' | 'unavailable' =
+    awaitingReference ? (reference.failed ? 'unavailable' : 'pending') :
     configsStatus === 'ready'
-      ? hasVideoPricingConfig(configs)
+      ? isHappyWan || hasVideoPricingConfig(configs)
         ? 'known'
         : 'unavailable'
       : configsStatus === 'error'
@@ -510,7 +522,7 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
   async function generate() {
     // 1) must be signed in — reuse the framework sign modal
     if (!user) { track('signup_wall', { template: family, surface: 'generator' }); if (!embedded) onOpenChange(false); setIsShowSignModal(true); return; }
-    if (lock.current || !model) return;
+    if (lock.current || !model || awaitingReference) return;
     // 2) credits / plan check — not enough: send the user to the pricing page
     if ((user.credits?.remainingCredits ?? 0) < costCredits) {
       track('insufficient_credits', {
@@ -561,7 +573,7 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
     // 2b) reference models (Kling / Wan / Baidu Seedance): the family's
     // admin-configured reference video (multi-video sample or single-video
     // setting) is required — never fall back to a built-in clip silently
-    if ((isFalRef || isFalWan || isFalV4 || isBaiduSeedance) && !refVideo) {
+    if (usesTemplateVideo && !refVideo) {
       setError(text('This template has no reference video configured yet. Please try again later.', '该模板尚未配置参考视频，请稍后再试。'));
       return;
     }
@@ -603,14 +615,14 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
   // (prompt, reference video/audio, flags) is byte-identical to the request.
   function buildPayload(resolved: string[]) {
     if (!model) return null;
-    const videoInput = isFalRef || isFalWan || isFalV4 || isBaiduSeedance
+    const videoInput = usesTemplateVideo
       ? [refVideo]
       : isTaskRelay && !isOmni && refVideo
         ? [refVideo]
         : [];
     const isMinimax = isTaskRelay && model.value === 'MiniMax-H3';
     const audioRef = isMinimax && configs.minimax_h3_reference_audio_enabled !== 'false' ? familyRefAudio : '';
-    const scene = isFalRef || isFalWan || isFalV4 || isBaiduSeedance ? 'video-to-video' : 'image-to-video';
+    const scene = usesTemplateVideo ? 'video-to-video' : 'image-to-video';
     // Wan 3.0 audio: when the admin switch forbids generated audio and the
     // family has no reference audio, the audio flag is forced off.
     const wanAudioOn = familyRefAudio ? keepAudio : wanAllowGenerated && keepAudio;
@@ -618,12 +630,10 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
       ? { image_input: resolved, video_input: videoInput, duration: activeDuration, aspect_ratio: activeRatio, keep_audio: keepAudio }
       : isFalWan
         ? { image_input: resolved, video_input: videoInput, ...(familyRefAudio ? { audio_input: [familyRefAudio] } : {}), duration: activeDuration, aspect_ratio: activeRatio, resolution: activeResolution, audio: wanAudioOn }
-        : isFalV4
-          ? { image_input: resolved, video_input: videoInput, duration: activeDuration, aspect_ratio: activeRatio, resolution: activeResolution }
-          : isBaiduSeedance
+        : isFalV4 || isHappyWan || isBaiduSeedance
           ? { image_input: resolved, video_input: videoInput, duration: activeDuration, aspect_ratio: activeRatio, resolution: activeResolution }
           : { image_input: resolved, ...(videoInput.length ? { video_input: videoInput } : {}), ...(audioRef ? { audio_input: [audioRef] } : {}), duration: activeDuration, aspect_ratio: activeRatio, resolution: activeResolution };
-    return { mediaType: 'video', scene, provider: model.provider, model: model.value, prompt, options, family };
+    return { mediaType: 'video', scene, provider: model.provider, model: model.value, prompt, options, family, ...(isHappyWan ? { expectedCredits: costCredits } : {}) };
   }
   async function download() {
     setDownloading(true);
@@ -662,7 +672,7 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
     {(family !== 'tiny_desk_outstanding' && (isFalRef || (isFalWan && (familyRefAudio || wanAllowGenerated)))) && <div className="param-row"><div className="seg" aria-label={text('Audio', '音频')}><button type="button" aria-pressed={keepAudio} className={keepAudio ? 'sel' : ''} onClick={() => setKeepAudio((v) => !v)}>{keepAudio ? (isFalWan ? (familyRefAudio ? text('Use reference audio', '使用参考音频') : text('Generate audio', '生成音频')) : text('Keep original audio', '保留参考视频原声')) : text('No audio', '不带原声')}</button></div></div>}
     <div className="param-row"><div className="seg" aria-label={text('Aspect ratio', '画幅比例')}>{ratioOptions.map((v) => <button key={v} aria-pressed={activeRatio === v} className={activeRatio === v ? 'sel' : ''} onClick={() => { ratioTouched.current = true; setRatio(v); }}>{v === 'adaptive' ? text('auto', '自动') : v}</button>)}</div><div className="seg" aria-label={text('Resolution', '分辨率')}>{resolutionOptions.map((v) => { const hdLocked = isHdTier(v) && !hdAllowed; const modelLocked = !isTaskRelay && v === '1080p' && unsupported1080; return <button key={v} disabled={hdLocked || modelLocked} title={hdLocked ? text('1080p is available on the Popular plan and above', '1080p 为 Popular 及以上方案权益') : modelLocked ? text('This model supports up to 720p', '此模型最高支持720p') : undefined} aria-pressed={activeResolution === v} className={activeResolution === v ? 'sel' : ''} onClick={() => setResolution(v)}>{v}</button>; })}</div><div className="seg" aria-label={text('Duration', '视频时长')}>{durationOptions.map((v) => <button key={v} aria-pressed={activeDuration === v} className={activeDuration === v ? 'sel' : ''} onClick={() => setDuration(v)}>{text(`${v}s`, `${v} 秒`)}</button>)}</div></div>
     {configs.viral_show_model_selector !== 'false' && <details className="advanced"><summary>{text('Model', '模型')}</summary><label>{text('Model', '模型')}<select value={model ? `${model.provider}:${model.value}` : ''} onChange={(e) => setSelected(e.target.value)}>{allowedModels.map((m) => <option key={`${m.provider}:${m.value}`} value={`${m.provider}:${m.value}`}>{m.label}</option>)}</select></label></details>}</fieldset>
-    <button className="btn-gen" disabled={busy || checkingAccount || uploading.some(Boolean) || !model || !prompt.trim()} onClick={generate}>{checkingAccount ? text('Checking account…', '登录状态检查中…') : busy ? liveLabel(text('Generating…', '生成中…')) : text('Generate', '立即生成')}</button><p className="gen-hint">{text('Minimum image resolution: 300×300 or above', '图片分辨率最低要求 300×300 以上')}</p>{busy && (() => { const label = stage === 'uploading' ? text('Uploading reference photos…', '正在上传参考照片…') : stage === 'pending' ? text('Waiting in queue…', '排队等待模型…') : text('Generating your video…', '正在生成视频…'); return <div className="gen-progress" role="status"><div className="gp-row"><span>{liveLabel(label)}</span><b>{Math.round(progress)}%</b></div><Progress value={progress} className="gp-bar"/><p className="gp-hint">{text(RENDER_TIME.hint.en, RENDER_TIME.hint.zh)}</p></div>; })()}<p className="credits" data-state={creditState}>{creditState === 'known' ? <>{text(`This generation = ${costCredits} credits`, `本次生成 = ${costCredits} 积分`)}{family === 'baba_dance' && ` · ${text('the full video is 30s — the Popular credit pack is recommended', '本视频完整版共 30s，建议购买 Popular 积分包')}`}{user && ` · ${text('Balance', '余额')} ${user.credits?.remainingCredits ?? 0}`}</> : creditState === 'pending' ? text('Calculating credits…', '积分计算中…') : text('Credit settings didn’t load — the charge shows in My generations', '积分配置加载失败——实际扣费以「生成记录」为准')}</p>{!model && <p className="error">{text('No image-to-video model configured.', '尚未配置图生视频模型。')}</p>}{error && <p role="alert" className="error">{error}</p>}<div className="result-actions"><Link className="btn btn-outline" href="/activity/ai-tasks">{text('My generations', '生成记录')}</Link><Link className="btn btn-outline" href="/pricing">{text('Get credits', '购买积分')}</Link></div>
+    <button className="btn-gen" disabled={busy || checkingAccount || awaitingReference || uploading.some(Boolean) || !model || !prompt.trim()} onClick={generate}>{checkingAccount ? text('Checking account…', '登录状态检查中…') : busy ? liveLabel(text('Generating…', '生成中…')) : text('Generate', '立即生成')}</button><p className="gen-hint">{text('Minimum image resolution: 300×300 or above', '图片分辨率最低要求 300×300 以上')}</p>{busy && (() => { const label = stage === 'uploading' ? text('Uploading reference photos…', '正在上传参考照片…') : stage === 'pending' ? text('Waiting in queue…', '排队等待模型…') : text('Generating your video…', '正在生成视频…'); return <div className="gen-progress" role="status"><div className="gp-row"><span>{liveLabel(label)}</span><b>{Math.round(progress)}%</b></div><Progress value={progress} className="gp-bar"/><p className="gp-hint">{text(RENDER_TIME.hint.en, RENDER_TIME.hint.zh)}</p></div>; })()}<p className="credits" data-state={creditState}>{creditState === 'known' ? <>{text(`This generation = ${costCredits} credits`, `本次生成 = ${costCredits} 积分`)}{family === 'baba_dance' && ` · ${text('the full video is 30s — the Popular credit pack is recommended', '本视频完整版共 30s，建议购买 Popular 积分包')}`}{user && ` · ${text('Balance', '余额')} ${user.credits?.remainingCredits ?? 0}`}</> : creditState === 'pending' ? text('Calculating credits…', '积分计算中…') : awaitingReference ? <>{refVideo ? text('Could not read the reference video duration.', '无法读取参考视频时长。') : text('No reference video configured.', '该模板尚未配置参考视频。')}{refVideo && <button type="button" onClick={reference.retry}>{text('Retry', '重试')}</button>}</> : text('Credit settings didn’t load — the charge shows in My generations', '积分配置加载失败——实际扣费以「生成记录」为准')}</p>{!model && <p className="error">{text('No image-to-video model configured.', '尚未配置图生视频模型。')}</p>}{error && <p role="alert" className="error">{error}</p>}<div className="result-actions"><Link className="btn btn-outline" href="/activity/ai-tasks">{text('My generations', '生成记录')}</Link><Link className="btn btn-outline" href="/pricing">{text('Get credits', '购买积分')}</Link></div>
     {configs.debug_show_request_payload === 'true' && <div className="result-actions"><button type="button" className="btn btn-outline" style={{ fontSize: 12, opacity: .7 }} onClick={() => { if (debugOpen) { setDebugOpen(false); return; } setDebugPayload(JSON.stringify(buildPayload(images.slice(0, slotCount).filter(Boolean) as string[]), null, 2)); setDebugOpen(true); }}>{text('Debug: request payload', '调试：查看 Request 参数')}</button></div>}
     {configs.debug_show_request_payload === 'true' && debugOpen && <pre style={{ maxHeight: 260, overflow: 'auto', fontSize: 11, lineHeight: 1.5, background: 'rgba(127,127,127,.12)', padding: '8px 10px', borderRadius: 8, whiteSpace: 'pre-wrap', wordBreak: 'break-all', textAlign: 'left', margin: 0 }}>{debugPayload}</pre>}
     </div></div>;

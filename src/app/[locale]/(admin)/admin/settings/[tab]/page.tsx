@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PERMISSIONS, requireAllPermissions } from '@/core/rbac';
 import { Header, Main, MainHeader } from '@/shared/blocks/dashboard';
 import { FormCard } from '@/shared/blocks/form';
-import { getChatModels, parseModelList, getRelayModels, getTaskRelayModels, getFalReferenceModel, getFalWanReferenceModel, getFalKlingV4ReferenceModel, getBaiduSeedanceModel } from '@/shared/lib/ai-models';
+import { getChatModels, parseModelList, getRelayModels, getTaskRelayModels, getFalReferenceModel, getFalWanReferenceModel, getHappyWanReferenceModel, isHappyWanReferenceEndpoint, getFalKlingV4ReferenceModel, getBaiduSeedanceModel } from '@/shared/lib/ai-models';
 import { getConfigsFresh, saveConfigs } from '@/shared/models/config';
 import { getUserInfo } from '@/shared/models/user';
 import {
@@ -42,6 +42,7 @@ export default async function SettingsPage({
   // → Baidu Seedance)
   const falRefOption = getFalReferenceModel(configs);
   const falWanOption = getFalWanReferenceModel(configs);
+  const happyWanOption = getHappyWanReferenceModel(configs);
   const falV4Option = getFalKlingV4ReferenceModel(configs);
   const baiduSeedanceOption = getBaiduSeedanceModel(configs);
   const videoModelOptions = [
@@ -51,6 +52,7 @@ export default async function SettingsPage({
     ...(falWanOption ? [falWanOption] : []),
     ...(falV4Option ? [falV4Option] : []),
     ...(baiduSeedanceOption ? [baiduSeedanceOption] : []),
+    ...(happyWanOption ? [happyWanOption] : []),
   ].map((m) => ({ title: m.label, value: m.value }));
   const familyModelSettingNames = new Set([
     'viral_family_models_hotel',
@@ -164,6 +166,11 @@ export default async function SettingsPage({
     data.forEach((value, name) => {
       if (allowedNames.includes(name) && typeof value === 'string') updates[name] = value;
     });
+
+    const happyWanEndpoint = updates.fal_happy_wan_model?.trim();
+    if (happyWanEndpoint && !isHappyWanReferenceEndpoint(happyWanEndpoint)) {
+      throw new Error('请填写 Alibaba Happy-Wan 的 Reference to Video 模型 ID');
+    }
 
     if ('chat_models' in updates) getChatModels(updates.chat_models);
     for (const media of ['image', 'video'] as const) {
