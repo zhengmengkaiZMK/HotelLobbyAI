@@ -36,6 +36,20 @@ export interface TrendingTemplate {
 
 export const TRENDING_TEMPLATES: TrendingTemplate[] = [
   {
+    id: 'wow-you-can-really-dance-ai',
+    name: ['Wow You Can Really Dance AI', 'Wow You Can Really Dance AI 对唱'],
+    pitch: [
+      'The night-platform skit to "Coincidance": two people sing "wow, you can really dance" to each other while a third quietly dances with a briefcase behind them. Three photos, full 22-second 16:9 clip.',
+      '《Coincidance》的夜晚站台短剧：两个人互唱「wow, you can really dance」，第三个人在身后拎着公文包悄悄跳舞。三张照片，完整 22 秒 16:9。',
+    ],
+    href: '/wow-you-can-really-dance-ai',
+    colors: ['#dbeafe', '#0f172a'],
+    badge: 'hot',
+    vibes: ['meme'],
+    poster: '/templates/wow-night-trio-poster.jpg',
+    video: '/templates/wow-night-trio.mp4',
+  },
+  {
     id: 'to-me-my-x-men-ai',
     name: ['To Me My X-Men AI', 'To Me My X-Men AI 召集令'],
     pitch: [

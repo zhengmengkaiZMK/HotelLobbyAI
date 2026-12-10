@@ -42,6 +42,7 @@ const staticRoutes = [
   { path: '/dance-with-santa-ai-template', priority: 0.9, changeFrequency: 'weekly' as const },
   ...DANCE_WITH_SANTA_LONG_TAIL_ROUTES,
   { path: '/gta-5-goodbye-ai-template', priority: 0.9, changeFrequency: 'weekly' as const },
+  { path: '/wow-you-can-really-dance-ai', priority: 0.9, changeFrequency: 'weekly' as const },
   { path: '/to-me-my-x-men-ai', priority: 0.9, changeFrequency: 'weekly' as const },
   { path: '/home-alone-new-york-prank', priority: 0.9, changeFrequency: 'weekly' as const },
   { path: '/damon-salvatore-trend', priority: 0.9, changeFrequency: 'weekly' as const },
