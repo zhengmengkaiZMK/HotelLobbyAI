@@ -1,3 +1,5 @@
+import { publicTaskOptions, readShareOptions } from '@/shared/lib/video-share';
+import { prepareVideoShare, scheduleShareWork } from '@/shared/models/video-share';
 import { respData, respErr } from '@/shared/lib/resp';
 import {
   findAITaskById,
@@ -6,6 +8,14 @@ import {
 } from '@/shared/models/ai_task';
 import { getUserInfo } from '@/shared/models/user';
 import { getAIService } from '@/shared/services/ai';
+
+async function respondWithTask(task: NonNullable<Awaited<ReturnType<typeof findAITaskById>>>) {
+  if (task.mediaType === 'video' && task.status === 'success' && readShareOptions(task.options).family) {
+    await scheduleShareWork(() => prepareVideoShare(task));
+  }
+  const options = publicTaskOptions(task.options);
+  return respData(options === task.options ? task : { ...task, options });
+}
 
 export async function POST(req: Request) {
   try {
@@ -32,7 +42,7 @@ export async function POST(req: Request) {
       if (['failed', 'canceled'].includes(task.status) && task.creditId) {
         await updateAITaskById(task.id, { status: task.status, creditId: task.creditId });
       }
-      return respData(task);
+      return respondWithTask(task);
     }
 
     const aiService = await getAIService();
@@ -71,7 +81,7 @@ export async function POST(req: Request) {
     task.taskInfo = updateAITask.taskInfo || null;
     task.taskResult = updateAITask.taskResult || null;
 
-    return respData(task);
+    return respondWithTask(task);
   } catch (e: any) {
     console.log('ai query failed', e);
     return respErr(e.message);

@@ -11,6 +11,7 @@ import {
 } from '@/extensions/payment/types';
 import { getSnowId, getUuid } from '@/shared/lib/hash';
 import { Configs, getAllConfigs } from '@/shared/models/config';
+import { recordSharePurchase, scheduleShareWork } from '@/shared/models/video-share';
 
 import {
   calculateCreditExpirationTime,
@@ -136,6 +137,7 @@ export async function handleCheckoutSuccess({
 
   // Idempotency check: if order is already paid, skip processing
   if (order.status === OrderStatus.PAID) {
+    await scheduleShareWork(() => recordSharePurchase(orderNo, order.userId));
     console.log(`Order ${orderNo} is already paid, skipping`);
     return;
   }
@@ -252,6 +254,7 @@ export async function handleCheckoutSuccess({
       newSubscription,
       newCredit,
     });
+    await scheduleShareWork(() => recordSharePurchase(orderNo, order.userId));
   } else if (
     session.paymentStatus === PaymentStatus.FAILED ||
     session.paymentStatus === PaymentStatus.CANCELED
@@ -389,6 +392,7 @@ export async function handlePaymentSuccess({
       newSubscription,
       newCredit,
     });
+    await scheduleShareWork(() => recordSharePurchase(orderNo, order.userId));
   } else {
     throw new Error('unknown payment status');
   }

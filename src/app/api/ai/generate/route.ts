@@ -4,6 +4,9 @@ import { getRelayModels, getTaskRelayModels, getFalReferenceModel, getFalWanRefe
 import { getAllConfigs } from '@/shared/models/config';
 import { getUuid } from '@/shared/lib/hash';
 import { canUse1080p } from '@/shared/lib/plan-entitlements';
+import { getCookieFromHeader } from '@/shared/lib/cookie';
+import { addShareFamily, SHARE_COOKIE } from '@/shared/lib/video-share';
+import { prepareVideoShare, recordAttributedEvent, scheduleShareWork, sharingEnabled } from '@/shared/models/video-share';
 import { respData, respErr } from '@/shared/lib/resp';
 import { createAITask, NewAITask } from '@/shared/models/ai_task';
 import { getRemainingCredits } from '@/shared/models/credit';
@@ -556,7 +559,20 @@ export async function POST(request: Request) {
       taskInfo: result.taskInfo ? JSON.stringify(result.taskInfo) : null,
       taskResult: result.taskResult ? JSON.stringify(result.taskResult) : null,
     };
-    await createAITask(newAITask);
+    const savedTask = mediaType === AIMediaType.VIDEO && familyId && sharingEnabled()
+      ? { ...newAITask, options: addShareFamily(newAITask.options ?? null, familyId) }
+      : newAITask;
+    await createAITask(savedTask);
+
+    if (mediaType === AIMediaType.VIDEO) {
+      const source = getCookieFromHeader(request.headers.get('cookie'), SHARE_COOKIE);
+      if (source) {
+        await scheduleShareWork(() => recordAttributedEvent(source, 'generate_from_share', newAITask.id, user.id, costCredits));
+      }
+      if (familyId && savedTask.status === 'success') {
+        await scheduleShareWork(() => prepareVideoShare({ ...savedTask, options: savedTask.options ?? null }));
+      }
+    }
 
     return respData(newAITask);
   } catch (e: any) {

@@ -84,6 +84,11 @@
           "icon": "Brain"
         },
         {
+          "title": "Sharing analytics",
+          "url": "/admin/share-stats",
+          "icon": "Share2"
+        },
+        {
           "title": "AI Chats",
           "url": "/admin/chats",
           "icon": "MessageCircle"

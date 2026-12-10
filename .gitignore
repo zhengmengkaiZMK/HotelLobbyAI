@@ -59,6 +59,8 @@ src/config/db/migrations*
 .test
 
 *.sql
+!src/config/db/migrations_d1/
+!src/config/db/migrations_d1/0002_video_share.sql
 .source
 
 .chats

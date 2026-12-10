@@ -4,6 +4,8 @@ import { db } from '@/core/db';
 import { aiTask } from '@/config/db/schema';
 import { AITaskStatus } from '@/extensions/ai';
 import { updateAITaskById } from '@/shared/models/ai_task';
+import { readShareOptions } from '@/shared/lib/video-share';
+import { prepareVideoShare, scheduleShareWork } from '@/shared/models/video-share';
 
 
 async function findTaskByProviderId(taskId: string, provider: string) {
@@ -55,6 +57,9 @@ export async function POST(
       creditId: task.creditId,
     });
 
+    if (succeeded && task.mediaType === 'video' && readShareOptions(task.options).family) {
+      await scheduleShareWork(() => prepareVideoShare({ ...task, status }));
+    }
     return Response.json({ ok: true });
   } catch (error: any) {
     console.error('fal webhook failed', error);

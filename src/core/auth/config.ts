@@ -1,6 +1,8 @@
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { oneTap } from 'better-auth/plugins';
 import { getLocale } from 'next-intl/server';
+import { SHARE_COOKIE } from '@/shared/lib/video-share';
+import { recordAttributedEvent, scheduleShareWork } from '@/shared/models/video-share';
 
 import { db } from '@/core/db';
 import { envConfigs } from '@/config';
@@ -131,7 +133,7 @@ export async function getAuthOptions(configs: Record<string, string>) {
             }
             return user;
           },
-          after: async (user: any) => {
+          after: async (user: any, ctx: any) => {
             try {
               if (!user.id) {
                 throw new Error('user id is required');
@@ -145,6 +147,10 @@ export async function getAuthOptions(configs: Record<string, string>) {
             } catch (e) {
               console.log('grant credits or role for new user failed', e);
             }
+            await scheduleShareWork(async () => {
+              const source = getCookieFromCtx(ctx, SHARE_COOKIE);
+              if (source && user.id) await recordAttributedEvent(source, 'signup_from_share', user.id, user.id);
+            });
           },
         },
       },

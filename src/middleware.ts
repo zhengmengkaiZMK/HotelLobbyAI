@@ -63,8 +63,6 @@ function reportCrawlerHit(request: NextRequest, event: NextFetchEvent) {
 const GONE_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page removed</title><meta name="robots" content="noindex"></head><body style="margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;background:#fff;color:#111"><main style="max-width:32rem;padding:2rem;text-align:center"><h1 style="font-size:1.25rem;font-weight:500;margin:0 0 .75rem">This page has been removed</h1><p style="font-size:.9375rem;line-height:1.6;color:#555;margin:0 0 1.5rem">We retired this page because it repeated a template page without adding anything. Everything we still publish is listed on the homepage.</p><a href="/" style="display:inline-block;padding:.625rem 1.25rem;border:1px solid #111;border-radius:999px;color:#111;text-decoration:none;font-size:.9375rem">Go to ViralReel</a></main></body></html>`;
 
 export async function middleware(request: NextRequest, event: NextFetchEvent) {
-  reportCrawlerHit(request, event);
-
   const { pathname } = request.nextUrl;
 
   // Resolve locale before anything else: the prune lists are keyed by bare slug.
@@ -73,6 +71,17 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
   const barePath = hasLocale
     ? pathname.slice(firstSegment.length + 1) || '/'
     : pathname;
+
+  if (barePath === '/v' || barePath.startsWith('/v/')) {
+    const response = intlMiddleware(request);
+    for (const header of ['Cache-Control', 'CDN-Cache-Control', 'Cloudflare-CDN-Cache-Control']) {
+      response.headers.set(header, 'private, no-store');
+    }
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return response;
+  }
+
+  reportCrawlerHit(request, event);
 
   // Content pruning. Runs before i18n so retired URLs never render, never hit
   // ISR, and never cost a worker invocation on a full page.

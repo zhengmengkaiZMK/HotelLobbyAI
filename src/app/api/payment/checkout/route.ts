@@ -4,8 +4,10 @@ import {
   PaymentPrice,
   PaymentType,
 } from '@/extensions/payment/types';
+import { getCookieFromHeader } from '@/shared/lib/cookie';
 import { getSnowId, getUuid } from '@/shared/lib/hash';
 import { respData, respErr } from '@/shared/lib/resp';
+import { SHARE_COOKIE } from '@/shared/lib/video-share';
 import { getAllConfigs } from '@/shared/models/config';
 import {
   createOrder,
@@ -15,6 +17,7 @@ import {
 } from '@/shared/models/order';
 import { getUserInfo } from '@/shared/models/user';
 import { getCurrentSubscription } from '@/shared/models/subscription';
+import { recordAttributedEvent, safeShareWork } from '@/shared/models/video-share';
 import {
   CREDITS_TOPUP_PRODUCT_ID,
   getCreditsPerUsd,
@@ -326,6 +329,10 @@ export async function POST(req: Request) {
 
     // create order
     await createOrder(order);
+    const source = getCookieFromHeader(req.headers.get('cookie'), SHARE_COOKIE);
+    if (source) {
+      await safeShareWork(() => recordAttributedEvent(source, 'checkout_from_share', order.orderNo, order.userId));
+    }
 
     try {
       // create payment

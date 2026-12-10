@@ -1,5 +1,8 @@
 import { getTranslations } from 'next-intl/server';
 
+import { HistoryLink } from '@/shared/blocks/share/history-link';
+import { activeShareIds } from '@/shared/models/video-share';
+
 import { Video } from 'lucide-react';
 
 import { AITaskStatus } from '@/extensions/ai';
@@ -124,6 +127,8 @@ export default async function AiTasksPage({
     mediaType: type,
   });
 
+  const links = await activeShareIds(user.id, aiTasks.map((task) => task.id));
+
   const table: Table = {
     title: t('list.title'),
     columns: [
@@ -182,7 +187,10 @@ export default async function AiTasksPage({
       {
         name: 'status',
         title: t('fields.status'),
-        callback: (item: AITask) => <StatusBadge status={item.status} t={t} />,
+        callback: (item: AITask) => {
+          const shareId = links.get(item.id);
+          return <div><StatusBadge status={item.status} t={t} />{shareId && <HistoryLink id={shareId} />}</div>;
+        },
       },
       { name: 'mediaType', title: t('fields.media_type'), type: 'label' },
       // provider / model deliberately omitted: users only need to know what was
