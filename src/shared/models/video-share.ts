@@ -102,7 +102,7 @@ export async function setVideoShareEnabled(share: Share, enabled: boolean) {
   return updated ?? null;
 }
 
-export async function loadPublicShare(id: string) {
+async function loadShare(id: string, ownerId?: string) {
   if (!sharingEnabled() || !isShareId(id)) return null;
   try {
     const [result] = await db().select({
@@ -115,11 +115,19 @@ export async function loadPublicShare(id: string) {
       task: aiTask,
     }).from(videoShare).innerJoin(aiTask,
       and(eq(videoShare.taskId, aiTask.id), eq(videoShare.userId, aiTask.userId))
-    ).where(and(eq(videoShare.id, id), eq(videoShare.enabled, true), eq(aiTask.status, 'success'), eq(aiTask.mediaType, 'video'))).limit(1);
+    ).where(and(eq(videoShare.id, id), ownerId ? eq(videoShare.userId, ownerId) : eq(videoShare.enabled, true), eq(aiTask.status, 'success'), eq(aiTask.mediaType, 'video'))).limit(1);
     return result?.templateSlug && !result.task.deletedAt ? result : null;
   } catch {
     return null;
   }
+}
+
+export function loadPublicShare(id: string) {
+  return loadShare(id);
+}
+
+export function loadOwnerShare(id: string, ownerId: string) {
+  return loadShare(id, ownerId);
 }
 
 type ShareEvent = 'reshare_click' | 'share_click' | 'share_page_view' | 'share_cta_click' | 'signup_from_share' |

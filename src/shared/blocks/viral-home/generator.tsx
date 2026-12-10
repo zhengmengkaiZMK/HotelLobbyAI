@@ -13,6 +13,7 @@ import { useHappyWanReference } from '@/shared/hooks/use-happy-wan-reference';
 import { useIsMobile } from '@/shared/hooks/use-mobile';
 import { getRelayModels, getTaskRelayModels, getFalReferenceModel, getFalWanReferenceModel, getHappyWanReferenceModel, getFalKlingV4ReferenceModel, getBaiduSeedanceModel, BAIDU_SEEDANCE_MODEL } from '@/shared/lib/ai-models';
 import { track } from '@/shared/lib/analytics';
+import { isShareId } from '@/shared/lib/video-share';
 import { RENDER_TIME } from '@/shared/lib/render-time';
 import { TemplateDef } from './templates';
 import { StarterPackDialog } from './starter-pack-dialog';
@@ -403,6 +404,8 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
   const [stage, setStage] = useState<'uploading' | 'pending' | 'processing' | null>(null);
   const [result, setResult] = useState<string>('');
   const [sharedTaskId, setSharedTaskId] = useState('');
+  const [restoreState, setRestoreState] = useState<'loading' | 'signin' | 'unavailable'>();
+  const [restoreLoginLink, setRestoreLoginLink] = useState('');
   const [error, setError] = useState('');
   const [downloading, setDownloading] = useState(false);
   const [previewMuted, setPreviewMuted] = useState(true);
@@ -428,6 +431,41 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
     previewRef.current?.playFromGesture({ muted: next });
   };
   const lock = useRef(false);
+  const generatedHere = useRef(false);
+  useEffect(() => {
+    if (!embedded || generatedHere.current) return;
+    const id = new URLSearchParams(window.location.search).get('result');
+    if (!id || !isShareId(id)) return;
+
+    const controller = new AbortController();
+    setRestoreState('loading');
+    const params = new URLSearchParams({ path: pagePath });
+    async function restore() {
+      try {
+        const response = await fetch('/api/share/' + id + '/result?' + params, {
+          signal: controller.signal,
+          cache: 'no-store',
+        });
+        if (controller.signal.aborted || generatedHere.current) return;
+        if (response.status === 401) {
+          const callback = window.location.pathname + window.location.search + '#generator';
+          setRestoreLoginLink((zh ? '/zh' : '') + '/sign-in?' + new URLSearchParams({ callbackUrl: callback }));
+          setRestoreState('signin');
+          return;
+        }
+        if (!response.ok) throw new Error('Saved video unavailable');
+        const { taskId, videoUrl } = await response.json();
+        if (controller.signal.aborted || generatedHere.current) return;
+        setSharedTaskId(taskId);
+        setResult(videoUrl);
+        setRestoreState(undefined);
+      } catch {
+        if (!controller.signal.aborted && !generatedHere.current) setRestoreState('unavailable');
+      }
+    }
+    void restore();
+    return () => controller.abort();
+  }, [embedded, pagePath, zh, user?.id]);
   const creditsRef = useRef(fetchUserCredits);
   creditsRef.current = fetchUserCredits;
   // progress creeps smoothly toward the cap of the current stage between polls
@@ -583,6 +621,8 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
       return;
     }
     // 3) all checks passed — start generation
+    generatedHere.current = true;
+    setRestoreState(undefined);
     lock.current = true; setBusy(true); setError(''); setResult(''); setSharedTaskId('');
     setProgress(8); setStage('uploading');
     try {
@@ -672,6 +712,11 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
   ) : null;
   const panel = <div className="gen-modal">
     <div className={`gen-left${sampleRail ? ' mv' : ''}${family === 'to_me_my_x_men_ai' ? ' gen-left-full' : ''}`}>{embedded ? <h2>{template.name[zh ? 1 : 0]}</h2> : <DialogTitle>{template.name[zh ? 1 : 0]}</DialogTitle>}<div className={sampleRail ? 'mv-wrap' : undefined}>{sampleRail}<div className="gp-video">{result ? <video ref={resultRef} src={result} controls autoPlay playsInline /> : activePreviewVideo ? <LazyVideo ref={previewRef} src={activePreviewVideo} poster={activePoster ?? undefined} priority muted={previewMuted} loop style={{ background: `linear-gradient(135deg, ${template.colors[0]}, ${template.colors[1]})` }}/> : <div className="gp-placeholder" style={{ width: '100%', height: '100%', minHeight: 380, display: 'grid', placeItems: 'center', background: `linear-gradient(135deg, ${template.colors[0]}, ${template.colors[1]})` }} role="img" aria-label={text('Preview media not available yet', '预览媒体暂未提供')}><span style={{ color: '#fff', background: '#0008', padding: '8px 14px', borderRadius: 8 }}>{text('Preview coming soon', '预览即将提供')}</span></div>}{!result && <><span className="gp-badge">{activeVariant ? `${text('REFERENCE VIDEO', '参考视频')}${activeVariant.label ? ` · ${activeVariant.label}` : ''}` : previewVideo ? text('TEMPLATE PREVIEW', '模板示意') : text('PREVIEW COMING SOON', '预览待上线')}</span>{(previewVideo || activeVariant) && <span className="gp-sound" role="button" tabIndex={0} aria-label={previewMuted ? text('Unmute video', '开启声音') : text('Mute video', '关闭声音')} onClick={togglePreviewSound} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') togglePreviewSound(); }}>{previewMuted ? <VolumeX size={15}/> : <Volume2 size={15}/>}</span>}</>}</div>{sampleRail && !result && <p className="mv-hint">{text('Your photos replace the people in the sample — its motion, camera and sound are kept.', '你的照片会替换样本中的人物，动作、镜头和声音都会保留。')}</p>}</div>{result && <div className="result-actions"><button className="btn btn-primary" disabled={downloading} onClick={download}><Download size={16}/>{text('Download', '下载视频')}</button></div>}
+      {restoreState && <p className="gen-hint" role="status">
+        {restoreState === 'loading' && text('Loading your saved video…', '正在加载你的成片…')}
+        {restoreState === 'unavailable' && text('This result is unavailable for this account or template.', '当前账号或模板无法打开这条成片。')}
+        {restoreState === 'signin' && <a className="underline" href={restoreLoginLink}>{text('Sign in to view your result', '登录后查看你的成片')}</a>}
+      </p>}
       {result && sharedTaskId && <ShareBar key={sharedTaskId} taskId={sharedTaskId} path={pagePath} family={family} name={template.name[0]} zh={zh} />}
     </div>
     <div className="gen-right"><p className="g-label">{text('Upload Image', '上传照片')}</p><fieldset disabled={busy} className="border-0 p-0"><div className={`up-row ${slotCount >= 5 ? 'up-row-compact' : ''}`}>{Array.from({ length: slotCount }).map((_, index) => <label key={index} className={`up-card ${images[index] ? 'upfilled' : ''}`} style={single && index > 0 ? { opacity: .4, pointerEvents: 'none' } : undefined}><input className="sr-only" type="file" accept="image/jpeg,image/png,image/webp" disabled={uploading[index] || (single && index === 1)} onChange={(e) => { void upload(e.target.files?.[0], index); e.target.value = ''; }}/><div className="up-ph">{images[index] ? <img src={images[index]!} alt={text('Reference image', '参考图片')}/> : (template.uploadHints?.[index] ?? template.uploadHint) ? <><img className="up-hint" src={(template.uploadHints?.[index] ?? template.uploadHint)!} alt={text('Example photo — upload one like this', '示例照片——传一张类似的')}/><span className="up-hint-tag">{text('Example', '示例')}</span></> : <Camera size={28}/>}</div><span className="up-txt"><b>{single ? text('Reference image', '参考图片') : maxSlots === 1 && !activeVariant ? text(family === 'bulin_47' || family === 'ozil_goal' || family === 'hit_the_road_dude' || family === 'bicep_heart' || family === 'hand_of_god' || family === 'aura_farming' || family === 'vossi_bop_dance' || family === 'grandpa_dinner' || family === 'santa_nice_list' || family === 'dance_with_santa' || family === 'give_it_all_ai' || family === 'gta5_goodbye' || family === 'gta6_trailer_ai' || family === 'gta6_wanted_level' || family === 'gta6_vice_city_story' || family === 'gta6_nightclub' ? 'Your photo' : family === 'cat_clapping' ? 'Your cat' : 'Main dancer photo', family === 'bulin_47' || family === 'ozil_goal' || family === 'hit_the_road_dude' || family === 'bicep_heart' || family === 'hand_of_god' || family === 'aura_farming' || family === 'vossi_bop_dance' || family === 'grandpa_dinner' || family === 'santa_nice_list' || family === 'dance_with_santa' || family === 'give_it_all_ai' || family === 'gta5_goodbye' || family === 'gta6_trailer_ai' || family === 'gta6_wanted_level' || family === 'gta6_vice_city_story' || family === 'gta6_nightclub' ? '你的照片' : family === 'cat_clapping' ? '你的猫' : '领舞主角照片') : family === 'gangstas_paradise' ? text(index === 0 ? 'Rapper photo' : 'Singer photo', index === 0 ? '说唱者照片' : '演唱者照片') : family === 'gta6_lovers_on_the_run' || family === 'gta6_getaway_duo' ? text(['Driver photo', 'Passenger photo'][index] ?? `Photo ${index + 1}`, ['司机照片', family === 'gta6_getaway_duo' ? '搭档照片' : '副驾照片'][index] ?? `照片 ${index + 1}`) : family === 'elevator_365' ? text(['Elevator singer', 'Walk-in guest'][index] ?? `Photo ${index + 1}`, ['电梯里唱歌的人', '走进去的人'][index] ?? `照片 ${index + 1}`) : activeVariant ? text(`Photo ${index + 1}`, `照片 ${index + 1}`) : family === 'cat_clapping' ? text(index === 0 ? 'Your photo' : 'Your cat', index === 0 ? '你的照片' : '你的猫') : family === 'tiny_desk_outstanding' ? text(['Center Lead', 'Left Role', 'Right Role'][index] ?? `Performer ${index + 1}`, ['中间主角', '左边角色', '右边角色'][index] ?? `主角 ${index + 1}`) : family === 'never_let_her_pay' ? text(index === 0 ? 'The diner (star)' : 'The waiter', index === 0 ? '买单的主角' : '餐厅服务员') : family === 'alors_on_danse' ? text(['Keyboard Player', 'Dance Partner'][index] ?? `Performer ${index + 1}`, ['弹键盘的人', '伴舞的人'][index] ?? `主角 ${index + 1}`) : family === 'baba_dance' ? text(['Left Dancer', 'Right Dancer'][index] ?? `Dancer ${index + 1}`, ['左舞者', '右舞者'][index] ?? `舞者 ${index + 1}`) : family === 'fancy_cafe' ? text(['Left role (Man)', 'Right role (Woman)'][index] ?? `Performer ${index + 1}`, ['左边角色（男士）', '右边角色（女士）'][index] ?? `主角 ${index + 1}`) : family === 'pimpwalk_entrance' ? text(['Who walks in', 'Who holds the door'][index] ?? `Performer ${index + 1}`, ['进门的人', '拉门的人'][index] ?? `主角 ${index + 1}`) : family === 'wassup_in_a_minute' ? text(`Character ${index + 1}`, `角色 ${index + 1}`) : family === 'huss_huss_huss' ? text(['Left dancer photo', 'Right dancer photo'][index] ?? `Dancer ${index + 1}`, ['左边舞者照片', '右边舞者照片'][index] ?? `舞者 ${index + 1}`) : family === 'to_me_my_x_men_ai' ? text(['Your photo (the caller)', 'First hero photo', 'Second hero photo', 'Third hero photo', 'Fourth hero photo', 'Fifth hero photo', 'Sixth hero photo'][index] ?? `Hero ${index + 1} photo`, ['召集者照片（你）', '第一顺位英雄照片', '第二顺位英雄照片', '第三顺位英雄照片', '第四顺位英雄照片', '第五顺位英雄照片', '第六顺位英雄照片'][index] ?? `英雄 ${index + 1} 照片`): family === 'home_alone_new_york_prank' ? text(['Your photo (the star)', 'Left supporting role photo', 'Right supporting role photo'][index] ?? `Photo ${index + 1}`, ['主角照片（你）', '左边配角照片', '右边配角照片'][index] ?? `照片 ${index + 1}`): family === 'damon_salvatore_trend' ? text(['Your photo (the lead)', 'The man who turns (pew)', 'Pew guest photo'][index] ?? `Photo ${index + 1}`, ['主角照片（你）', '教堂里回头的人', '长椅来宾照片'][index] ?? `照片 ${index + 1}`) : text(`Performer ${index + 1}`, `主角 ${index === 0 ? 'A' : 'B'}`)}</b><small>{uploading[index] ? text('Uploading…', '上传中…') : images[index] ? (custom[index] ? text('uploaded · tap to replace', '已上传 · 点击更换') : text('template cast · tap to replace', '模板角色 · 点击更换')) : text('tap to upload', '点击上传')}</small></span></label>)}</div>
