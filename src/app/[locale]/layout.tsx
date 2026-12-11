@@ -182,7 +182,7 @@ export default async function LocaleLayout({
             <AppContextProvider>
               {children}
               <BlackFridayModal />
-              <Toaster position="top-center" richColors />
+              <Toaster position="top-center" richColors className="notranslate" />
             </AppContextProvider>
           </ThemeProvider>
         </NextIntlClientProvider>

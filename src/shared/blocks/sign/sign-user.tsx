@@ -194,7 +194,7 @@ export function SignUser({
   return (
     <>
       {isCheckSign || !mounted ? (
-        <div>
+        <div className="notranslate">
           <Loader2 className="size-4 animate-spin" />
         </div>
       ) : displayUser ? (
@@ -202,7 +202,7 @@ export function SignUser({
           <DropdownMenuTrigger asChild>
             <Button
               variant="ghost"
-              className="relative h-10 w-10 rounded-full p-0"
+              className="relative h-10 w-10 rounded-full p-0 notranslate"
             >
               <Avatar>
                 <AvatarImage
@@ -213,7 +213,7 @@ export function SignUser({
               </Avatar>
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent>
+          <DropdownMenuContent className="notranslate">
             {userNav?.show_name && (
               <>
                 <DropdownMenuItem asChild>

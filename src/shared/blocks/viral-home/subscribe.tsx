@@ -148,7 +148,7 @@ export function SubscribeView({
                   </ul>
                   <button
                     disabled={loading}
-                    className={`btn ${item.is_featured || (!featured && i === 1) ? 'btn-primary' : 'btn-outline'}`}
+                    className={`btn notranslate ${item.is_featured || (!featured && i === 1) ? 'btn-primary' : 'btn-outline'}`}
                     onClick={() => buy(item)}
                   >
                     {loading

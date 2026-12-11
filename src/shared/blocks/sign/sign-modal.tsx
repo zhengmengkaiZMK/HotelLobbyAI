@@ -105,7 +105,7 @@ export function SignModal({ callbackUrl = '/' }: { callbackUrl?: string }) {
   if (isDesktop) {
     return (
       <Dialog open={isShowSignModal} onOpenChange={handleOpenChange}>
-        <DialogContent className="sm:max-w-[425px]">
+        <DialogContent className="sm:max-w-[425px] notranslate">
           <DialogHeader>
             <DialogTitle>{title}</DialogTitle>
             <DialogDescription>{description}</DialogDescription>
@@ -123,6 +123,7 @@ export function SignModal({ callbackUrl = '/' }: { callbackUrl?: string }) {
       repositionInputs={false}
     >
       <DrawerContent
+        className="notranslate"
         style={
           kbHeight > 0
             ? {

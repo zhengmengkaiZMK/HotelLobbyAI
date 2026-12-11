@@ -133,7 +133,7 @@ export function SignIn({
   };
 
   return (
-    <Card className="mx-auto w-full md:max-w-md">
+    <Card className="mx-auto w-full notranslate md:max-w-md">
       <CardHeader>
         <CardTitle className="text-lg md:text-xl">
           <h1>{t('sign_in_title')}</h1>

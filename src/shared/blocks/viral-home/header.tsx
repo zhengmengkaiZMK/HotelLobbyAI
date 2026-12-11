@@ -92,11 +92,11 @@ export function ViralHeader({ onStart }: { onStart: () => void }) {
   };
   const GenerationsLink = ({ onClose }: { onClose?: () => void }) =>
     user ? (
-      <Link href="/activity/ai-tasks" onClick={onClose}>
+      <Link href="/activity/ai-tasks" onClick={onClose} className="notranslate">
         {generationsLabel}
       </Link>
     ) : (
-      <button type="button" className="menu-link" onClick={onClose ?? openGenerations}>
+      <button type="button" className="menu-link notranslate" onClick={onClose ?? openGenerations}>
         {generationsLabel}
       </button>
     );
@@ -168,7 +168,7 @@ export function ViralHeader({ onStart }: { onStart: () => void }) {
             <Suspense fallback={null}>
               <LocaleSelector type="button" />
             </Suspense>
-            <div className="signin">
+            <div className="signin notranslate">
               <SignUser
                 userNav={{
                   show_name: true,
@@ -235,14 +235,14 @@ export function ViralHeader({ onStart }: { onStart: () => void }) {
                   )
                 )}
                 {user ? (
-                  <Link href="/activity/ai-tasks" onClick={closeMobileMenu}>
+                  <Link href="/activity/ai-tasks" onClick={closeMobileMenu} className="notranslate">
                     <Video size={15} aria-hidden="true" />
                     {generationsLabel}
                   </Link>
                 ) : (
                   <button
                     type="button"
-                    className="menu-link"
+                    className="menu-link notranslate"
                     onClick={(e) => {
                       closeMobileMenu(e);
                       setIsShowSignModal(true);

@@ -124,7 +124,7 @@ export function TopupCard({
 
   return (
     <div
-      className={`w-full overflow-hidden rounded-lg border bg-card text-card-foreground ${className}`}
+      className={`w-full overflow-hidden rounded-lg border bg-card text-card-foreground notranslate ${className}`}
     >
       <div className="border-b px-6 py-5">
         <div className="flex items-center gap-2">

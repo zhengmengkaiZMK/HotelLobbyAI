@@ -172,7 +172,7 @@ export function PricingSection({
                   </ul>
                   <button
                     disabled={loading}
-                    className={`btn ${featured ? 'btn-primary' : 'btn-outline'}`}
+                    className={`btn notranslate ${featured ? 'btn-primary' : 'btn-outline'}`}
                     onClick={() => buy(item)}
                   >
                     {showingPacks
