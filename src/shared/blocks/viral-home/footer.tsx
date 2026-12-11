@@ -54,6 +54,10 @@ export function ViralFooter() {
     chips?: { href: string; label: readonly [string, string] }[];
   }[] = [
     {
+      href: '/elf-on-the-shelf-ai',
+      label: ['Elf on the Shelf AI', 'Elf on the Shelf AI 床边精灵'],
+    },
+    {
       href: '/wow-you-can-really-dance-ai',
       label: ['Wow You Can Really Dance AI', 'Wow You Can Really Dance AI 对唱'],
       chips: [{ href: '/blog/how-to-make-wow-you-can-really-dance-ai-video', label: [t('How-to', '教程'), t('How-to', '教程')] }],

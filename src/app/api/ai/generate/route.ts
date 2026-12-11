@@ -44,6 +44,10 @@ export async function POST(request: Request) {
     // the requested model must be in it — blocks bypassing the dialog filter.
     // Unset/empty list = allow all (same fallback as the dialog).
     const familyId = typeof family === 'string' && /^[a-z0-9_]{1,64}$/.test(family) ? family : '';
+    if (familyId === 'elf_on_the_shelf_ai' &&
+      (!Array.isArray(options?.image_input) || options.image_input.length !== 1)) {
+      throw new Error('Elf on the Shelf AI requires one portrait');
+    }
     if (familyId) {
       let familyAllowed: string[] = [];
       const allowedRaw = configs[`viral_family_models_${familyId}`];

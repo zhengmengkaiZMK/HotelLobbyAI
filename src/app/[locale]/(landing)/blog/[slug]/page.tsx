@@ -1,3 +1,4 @@
+import { elfArticleSlugs } from '@/shared/blocks/elf-on-the-shelf-ai/template';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
@@ -34,11 +35,12 @@ export async function generateMetadata({
     title: `${post.title} | ${t('title')}`,
     description: post.description,
     // 中文博客文章不进索引（避免与英文原文内容重复；用户明确要求）
-    ...(locale === 'zh'
+    ...(locale === 'zh' && !elfArticleSlugs.includes(slug)
       ? { robots: { index: false as const, follow: true as const } }
       : {}),
     alternates: {
       canonical: canonicalUrl,
+      ...(elfArticleSlugs.includes(slug) && { languages: { en: `${envConfigs.app_url}/blog/${slug}`, zh: `${envConfigs.app_url}/zh/blog/${slug}` } }),
     },
     openGraph: {
       type: 'article' as const,

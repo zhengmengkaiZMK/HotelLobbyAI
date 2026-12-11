@@ -36,6 +36,16 @@ export interface TrendingTemplate {
 
 export const TRENDING_TEMPLATES: TrendingTemplate[] = [
   {
+    id: 'elf-on-the-shelf-ai',
+    name: ['Elf on the Shelf AI', 'Elf on the Shelf AI 床边精灵'],
+    pitch: ['Cast one photo as the sleeper in a bedside elf film.', '用一张照片饰演熟睡者，看精灵爬上肩头。'],
+    href: '/elf-on-the-shelf-ai',
+    vibes: ['meme'],
+    poster: '/templates/elf-bedtime-poster.jpg',
+    video: '/templates/elf-bedtime.mp4',
+    colors: ['#8e313a', '#394b40'],
+  },
+  {
     id: 'wow-you-can-really-dance-ai',
     name: ['Wow You Can Really Dance AI', 'Wow You Can Really Dance AI 对唱'],
     pitch: [
