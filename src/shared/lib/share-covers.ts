@@ -66,6 +66,7 @@ const covers = new Set([
   'wassup-jersey',
   'wassup-money',
   'wassup-puffer',
+  'waterfall-bob-haircut',
   'window-peeper-ai',
 ]);
 

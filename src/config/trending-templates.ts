@@ -36,6 +36,16 @@ export interface TrendingTemplate {
 
 export const TRENDING_TEMPLATES: TrendingTemplate[] = [
   {
+    id: 'waterfall-bob-haircut',
+    name: ['Waterfall Bob Haircut', 'Waterfall Bob Haircut 瀑布波波头'],
+    pitch: ['Try a shoulder-skimming bob with one portrait.', '用一张照片试试肩上微卷的瀑布波波头。'],
+    href: '/waterfall-bob-haircut',
+    vibes: ['classic'],
+    poster: '/templates/waterfall-bob-haircut-poster.jpg',
+    video: '/templates/waterfall-bob-haircut.mp4',
+    colors: ['#644230', '#eec59d'],
+  },
+  {
     id: 'gta-6-intro',
     name: ['GTA 6 Intro', 'GTA 6 Intro 入场短片'],
     pitch: ['Give five friends an Avengers-style entrance.', '用五张照片做《复仇者联盟》式出场。'],

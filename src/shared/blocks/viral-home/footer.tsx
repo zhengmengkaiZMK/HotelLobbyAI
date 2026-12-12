@@ -54,6 +54,11 @@ export function ViralFooter() {
     chips?: { href: string; label: readonly [string, string] }[];
   }[] = [
     {
+      href: '/waterfall-bob-haircut',
+      label: ['Waterfall Bob Haircut', '瀑布波波头'],
+      chips: [{ href: '/blog/how-to-make-a-waterfall-bob-haircut-video', label: [t('How-to', '教程'), t('How-to', '教程')] }],
+    },
+    {
       href: '/elf-on-the-shelf-ai',
       label: ['Elf on the Shelf AI', 'Elf on the Shelf AI 床边精灵'],
     },

@@ -1,3 +1,4 @@
+import { bobArticles } from '@/shared/blocks/waterfall-bob-haircut/template';
 import { gtaIntroArticleSlugs } from '@/shared/blocks/gta-6-intro/templates';
 import { elfArticleSlugs } from '@/shared/blocks/elf-on-the-shelf-ai/template';
 import { notFound } from 'next/navigation';
@@ -31,7 +32,7 @@ export async function generateMetadata({
 
   const ogImage = post.image ? `${envConfigs.app_url}${post.image}` : undefined;
   const isoDate = post.published_at || undefined;
-  const indexBothLocales = [...elfArticleSlugs, ...gtaIntroArticleSlugs].includes(slug);
+  const indexBothLocales = [...elfArticleSlugs, ...gtaIntroArticleSlugs, ...bobArticles].includes(slug);
 
   return {
     title: `${post.title} | ${t('title')}`,

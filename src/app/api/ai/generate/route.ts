@@ -1,3 +1,4 @@
+import { bobDuration, bobFamily } from '@/shared/blocks/waterfall-bob-haircut/template';
 import { gtaIntroDuration, gtaIntroFamily, gtaIntroSlots } from '@/shared/blocks/gta-6-intro/templates';
 import { envConfigs } from '@/config';
 import { AIMediaType } from '@/extensions/ai';
@@ -48,6 +49,22 @@ export async function POST(request: Request) {
     if (familyId === 'elf_on_the_shelf_ai' &&
       (!Array.isArray(options?.image_input) || options.image_input.length !== 1)) {
       throw new Error('Elf on the Shelf AI requires one portrait');
+    }
+    if (familyId === bobFamily) {
+      if (mediaType !== AIMediaType.VIDEO || !Array.isArray(options?.image_input) ||
+          options.image_input.length !== 1 || !options.image_input[0]) {
+        throw new Error('Waterfall Bob Haircut requires one portrait');
+      }
+      if (Number(options.duration) !== bobDuration) {
+        throw new Error('Waterfall Bob Haircut requires a five-second video');
+      }
+      if (scene === 'video-to-video' || options.video_input?.length) {
+        const reference = configs[`viral_family_reference_video_${bobFamily}`]?.trim();
+        if (!reference || !Array.isArray(options.video_input) ||
+            options.video_input.length !== 1 || options.video_input[0] !== reference) {
+          throw new Error('Select the configured Waterfall Bob Haircut reference video');
+        }
+      }
     }
     if (familyId === gtaIntroFamily) {
       if (mediaType !== AIMediaType.VIDEO || scene !== 'video-to-video' ||
