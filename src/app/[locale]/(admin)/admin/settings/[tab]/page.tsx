@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PERMISSIONS, requireAllPermissions } from '@/core/rbac';
 import { Header, Main, MainHeader } from '@/shared/blocks/dashboard';
 import { FormCard } from '@/shared/blocks/form';
-import { getChatModels, parseModelList, getRelayModels, getTaskRelayModels, getFalReferenceModel, getFalWanReferenceModel, getHappyWanReferenceModel, isHappyWanReferenceEndpoint, getFalKlingV4ReferenceModel, getBaiduSeedanceModel } from '@/shared/lib/ai-models';
+import { getGtaIntroReferenceModels, getChatModels, parseModelList, getRelayModels, getTaskRelayModels, getFalReferenceModel, getFalWanReferenceModel, getHappyWanReferenceModel, isHappyWanReferenceEndpoint, getFalKlingV4ReferenceModel, getBaiduSeedanceModel } from '@/shared/lib/ai-models';
 import { getConfigsFresh, saveConfigs } from '@/shared/models/config';
 import { getUserInfo } from '@/shared/models/user';
 import {
@@ -140,8 +140,12 @@ export default async function SettingsPage({
   'viral_family_default_model_gta6_nightclub',
   'viral_family_default_model_gta6_getaway_duo',
 ]);
+  const gtaIntroModelOptions = getGtaIntroReferenceModels(configs)
+    .map((model) => ({ title: model.label, value: model.value }));
   for (const setting of settings) {
-    if (familyModelSettingNames.has(setting.name)) {
+    if (['viral_family_models_gta6_intro', 'viral_family_default_model_gta6_intro'].includes(setting.name)) {
+      setting.options = gtaIntroModelOptions;
+    } else if (familyModelSettingNames.has(setting.name)) {
       setting.options = videoModelOptions;
     }
   }

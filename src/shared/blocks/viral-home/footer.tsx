@@ -104,6 +104,7 @@ export function ViralFooter() {
         { href: '/gta-6-trailer-ai', label: ['Trailer AI', 'Trailer AI 预告片'] },
         { href: '/gta-6-wanted-level', label: ['Wanted Level', 'Wanted Level 五星通缉'] },
         { href: '/gta-6-lovers-on-the-run', label: ['Lovers on the Run', 'Lovers 亡命情侣'] },
+        { href: '/gta-6-intro', label: ['GTA 6 Intro', 'GTA 6 Intro 入场短片'] },
         { href: '/gta-6-vice-city-story', label: ['Vice City Story', 'Vice City Story 都市故事'] },
         { href: '/gta-6-nightclub', label: ['Nightclub', 'Nightclub 夜店之夜'] },
         { href: '/gta-6-getaway-duo', label: ['Getaway Duo', 'Getaway Duo 双人逃亡'] },

@@ -1,6 +1,7 @@
+import { gtaIntroDuration, gtaIntroFamily, gtaIntroSlots } from '@/shared/blocks/gta-6-intro/templates';
 import { envConfigs } from '@/config';
 import { AIMediaType } from '@/extensions/ai';
-import { getRelayModels, getTaskRelayModels, getFalReferenceModel, getFalWanReferenceModel, getHappyWanReferenceModel, isHappyWanReferenceEndpoint, getFalKlingV4ReferenceModel, getBaiduSeedanceModel, BAIDU_SEEDANCE_MODEL, FAL_KLING_REFERENCE_DEFAULT_MODEL, FAL_WAN_REFERENCE_DEFAULT_MODEL, FAL_KLING_V4_DEFAULT_MODEL } from '@/shared/lib/ai-models';
+import { getGtaIntroReferenceModels, getRelayModels, getTaskRelayModels, getFalReferenceModel, getFalWanReferenceModel, getHappyWanReferenceModel, isHappyWanReferenceEndpoint, getFalKlingV4ReferenceModel, getBaiduSeedanceModel, BAIDU_SEEDANCE_MODEL, FAL_KLING_REFERENCE_DEFAULT_MODEL, FAL_WAN_REFERENCE_DEFAULT_MODEL, FAL_KLING_V4_DEFAULT_MODEL } from '@/shared/lib/ai-models';
 import { getAllConfigs } from '@/shared/models/config';
 import { getUuid } from '@/shared/lib/hash';
 import { canUse1080p } from '@/shared/lib/plan-entitlements';
@@ -47,6 +48,23 @@ export async function POST(request: Request) {
     if (familyId === 'elf_on_the_shelf_ai' &&
       (!Array.isArray(options?.image_input) || options.image_input.length !== 1)) {
       throw new Error('Elf on the Shelf AI requires one portrait');
+    }
+    if (familyId === gtaIntroFamily) {
+      if (mediaType !== AIMediaType.VIDEO || scene !== 'video-to-video' ||
+        !getGtaIntroReferenceModels(configs).some((item) => item.provider === provider && item.value === model)) {
+        throw new Error('Select a GTA 6 Intro reference-video model');
+      }
+      if (!Array.isArray(options?.image_input) || options.image_input.length !== gtaIntroSlots) {
+        throw new Error('GTA 6 Intro requires five reference photos');
+      }
+      if (Number(options.duration) !== gtaIntroDuration) {
+        throw new Error('GTA 6 Intro uses an 11-second output');
+      }
+      const referenceVideo = configs[`viral_family_reference_video_${gtaIntroFamily}`]?.trim();
+      if (!referenceVideo || !Array.isArray(options.video_input) ||
+          options.video_input.length !== 1 || options.video_input[0] !== referenceVideo) {
+        throw new Error('Select the configured GTA 6 Intro reference video');
+      }
     }
     if (familyId) {
       let familyAllowed: string[] = [];

@@ -180,3 +180,13 @@ export function getBaiduSeedanceModel(configs: Record<string, string>) {
     scenes: ['video-to-video'],
   };
 }
+
+/** Reference models that accept at least five images and an 11-second clip. */
+export function getGtaIntroReferenceModels(configs: Record<string, string>) {
+  return [
+    getFalKlingV4ReferenceModel(configs),
+    getFalWanReferenceModel(configs),
+    getBaiduSeedanceModel(configs),
+    getHappyWanReferenceModel(configs),
+  ].filter((model) => model !== null);
+}

@@ -34,6 +34,7 @@ const covers = new Set([
   'gangstas-paradise-ai',
   'give-it-all-ai',
   'grandpa-said-hed-handle-dinner-ai',
+  'gta-6-intro',
   'gta-6-getaway-duo',
   'gta-6-lovers-on-the-run',
   'gta-6-nightclub',

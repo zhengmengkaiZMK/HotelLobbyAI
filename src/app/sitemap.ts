@@ -1,3 +1,4 @@
+import { gtaIntroArticleSlugs, gtaIntroPath } from '@/shared/blocks/gta-6-intro/templates';
 import { elfArticleSlugs } from '@/shared/blocks/elf-on-the-shelf-ai/template';
 import type { MetadataRoute } from 'next';
 
@@ -43,6 +44,7 @@ const staticRoutes = [
   { path: '/dance-with-santa-ai-template', priority: 0.9, changeFrequency: 'weekly' as const },
   ...DANCE_WITH_SANTA_LONG_TAIL_ROUTES,
   { path: '/gta-5-goodbye-ai-template', priority: 0.9, changeFrequency: 'weekly' as const },
+  { path: gtaIntroPath, priority: 0.9, changeFrequency: 'weekly' as const },
   { path: '/elf-on-the-shelf-ai', priority: 0.9, changeFrequency: 'weekly' as const },
   { path: '/wow-you-can-really-dance-ai', priority: 0.9, changeFrequency: 'weekly' as const },
   { path: '/to-me-my-x-men-ai', priority: 0.9, changeFrequency: 'weekly' as const },
@@ -147,7 +149,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         if (!post.url) continue;
         if (isHiddenFromBlog(post)) continue;
         // 中文博客 noindex（用户要求），同步从 sitemap 移除，避免混合信号
-        if (locale === 'zh' && !elfArticleSlugs.includes(post.slug ?? '')) continue;
+        if (locale === 'zh' && ![...elfArticleSlugs, ...gtaIntroArticleSlugs].includes(post.slug ?? '')) continue;
         const url = localePath(locale, post.url);
         if (!url.startsWith('https://') && !url.startsWith('http://localhost')) continue;
         entries.push({

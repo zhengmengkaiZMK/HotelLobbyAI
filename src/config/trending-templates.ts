@@ -36,6 +36,16 @@ export interface TrendingTemplate {
 
 export const TRENDING_TEMPLATES: TrendingTemplate[] = [
   {
+    id: 'gta-6-intro',
+    name: ['GTA 6 Intro', 'GTA 6 Intro 入场短片'],
+    pitch: ['Give five friends an Avengers-style entrance.', '用五张照片做《复仇者联盟》式出场。'],
+    href: '/gta-6-intro',
+    vibes: ['gta6', 'meme'],
+    poster: '/templates/gta-6-intro/avengers-poster.jpg',
+    video: '/templates/gta-6-intro/avengers.mp4',
+    colors: ['#58375f', '#f9af82'],
+  },
+  {
     id: 'elf-on-the-shelf-ai',
     name: ['Elf on the Shelf AI', 'Elf on the Shelf AI 床边精灵'],
     pitch: ['Cast one photo as the sleeper in a bedside elf film.', '用一张照片饰演熟睡者，看精灵爬上肩头。'],

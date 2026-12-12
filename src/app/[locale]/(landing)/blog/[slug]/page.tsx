@@ -1,3 +1,4 @@
+import { gtaIntroArticleSlugs } from '@/shared/blocks/gta-6-intro/templates';
 import { elfArticleSlugs } from '@/shared/blocks/elf-on-the-shelf-ai/template';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -30,17 +31,18 @@ export async function generateMetadata({
 
   const ogImage = post.image ? `${envConfigs.app_url}${post.image}` : undefined;
   const isoDate = post.published_at || undefined;
+  const indexBothLocales = [...elfArticleSlugs, ...gtaIntroArticleSlugs].includes(slug);
 
   return {
     title: `${post.title} | ${t('title')}`,
     description: post.description,
     // 中文博客文章不进索引（避免与英文原文内容重复；用户明确要求）
-    ...(locale === 'zh' && !elfArticleSlugs.includes(slug)
+    ...(locale === 'zh' && !indexBothLocales
       ? { robots: { index: false as const, follow: true as const } }
       : {}),
     alternates: {
       canonical: canonicalUrl,
-      ...(elfArticleSlugs.includes(slug) && { languages: { en: `${envConfigs.app_url}/blog/${slug}`, zh: `${envConfigs.app_url}/zh/blog/${slug}` } }),
+      ...(indexBothLocales && { languages: { en: `${envConfigs.app_url}/blog/${slug}`, zh: `${envConfigs.app_url}/zh/blog/${slug}` } }),
     },
     openGraph: {
       type: 'article' as const,
