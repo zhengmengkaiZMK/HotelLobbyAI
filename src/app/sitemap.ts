@@ -50,6 +50,7 @@ const staticRoutes = [
   { path: '/elf-on-the-shelf-ai', priority: 0.9, changeFrequency: 'weekly' as const },
   { path: '/wow-you-can-really-dance-ai', priority: 0.9, changeFrequency: 'weekly' as const },
   { path: '/to-me-my-x-men-ai', priority: 0.9, changeFrequency: 'weekly' as const },
+  { path: '/headbop-ai', priority: 0.9, changeFrequency: 'weekly' as const },
   { path: '/home-alone-new-york-prank', priority: 0.9, changeFrequency: 'weekly' as const },
   { path: '/damon-salvatore-trend', priority: 0.9, changeFrequency: 'weekly' as const },
   { path: '/huss-huss-huss-ai-template', priority: 0.9, changeFrequency: 'weekly' as const },

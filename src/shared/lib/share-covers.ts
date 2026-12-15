@@ -59,6 +59,7 @@ const covers = new Set([
   'santa-nice-list-ai',
   'tiny-desk-outstanding-ai',
   'to-me-my-x-men',
+  'headbop-ai',
   'vossi-bop-dance-ai',
   'wassup-blackout',
   'wassup-heavy',

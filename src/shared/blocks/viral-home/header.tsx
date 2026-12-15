@@ -26,6 +26,7 @@ import './home.css';
 // ozil, hotel) are still listed in the footer links and on the homepage
 // trending hub.
 const TRENDING_NAV_ORDER = [
+  'headbop-ai',
   'waterfall-bob-haircut',
   'gta-6-intro',
   'elf-on-the-shelf-ai',

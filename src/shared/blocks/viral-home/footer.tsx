@@ -54,6 +54,11 @@ export function ViralFooter() {
     chips?: { href: string; label: readonly [string, string] }[];
   }[] = [
     {
+      href: '/headbop-ai',
+      label: ['Headbop AI', 'Headbop AI 双人点头'],
+      chips: [{ href: '/blog/how-to-make-headbop-ai-video', label: [t('How-to', '教程'), t('How-to', '教程')] }],
+    },
+    {
       href: '/waterfall-bob-haircut',
       label: ['Waterfall Bob Haircut', '瀑布波波头'],
       chips: [{ href: '/blog/how-to-make-a-waterfall-bob-haircut-video', label: [t('How-to', '教程'), t('How-to', '教程')] }],

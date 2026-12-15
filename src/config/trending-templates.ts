@@ -36,6 +36,20 @@ export interface TrendingTemplate {
 
 export const TRENDING_TEMPLATES: TrendingTemplate[] = [
   {
+    id: 'headbop-ai',
+    name: ['Headbop AI', 'Headbop AI 双人点头'],
+    pitch: [
+      'Two photos, one beat: sticker-cut heads in pink and lavender headphones nod together for 5 seconds.',
+      '两张照片、一个节拍：粉色和浅紫耳机的贴纸头像一起点头，5 秒。',
+    ],
+    href: '/headbop-ai',
+    badge: 'hot',
+    vibes: ['meme', 'couples'],
+    poster: '/templates/headbop-duo-sync-poster.jpg',
+    video: '/templates/headbop-duo-sync.mp4',
+    colors: ['#f9a8d4', '#7c3aed'],
+  },
+  {
     id: 'waterfall-bob-haircut',
     name: ['Waterfall Bob Haircut', 'Waterfall Bob Haircut 瀑布波波头'],
     pitch: ['Try a shoulder-skimming bob with one portrait.', '用一张照片试试肩上微卷的瀑布波波头。'],
