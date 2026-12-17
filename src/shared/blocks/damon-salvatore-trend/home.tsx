@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useEffect, type CSSProperties, type ReactNode } from 'react';
 import { ArrowRight, Check, Flame, ImagePlus, Music, Play, Sparkles, Users, Video } from 'lucide-react';
 import { useLocale } from 'next-intl';
@@ -45,7 +46,7 @@ export function DamonSalvatoreTrendHome({ creditsPerUsd = 12, videoCosts = getVi
     [Video, t('Works for guys and girls alike', '男生女生都能玩'), t('The AI follows the face in your photo, so a woman\'s portrait walks the aisle the same way — the girl versions in school uniforms and cardigans are among the most-shared takes of the whole trend.', 'AI 跟随照片里的脸，女生的照片一样能走进教堂——校服版和开衫版的女生翻拍正是整个趋势里传播最广的版本之一。')],
   ] as const;
   const steps = DAMON_SALVATORE_HOW_TO_STEPS.map((step) => [zh ? step.name.zh : step.name.en, zh ? step.text.zh : step.text.en] as const);
-  const faq = DAMON_SALVATORE_FAQ[zh ? 'zh' : 'en'];
+  const faq = appendGuaranteeFaq(DAMON_SALVATORE_FAQ[zh ? 'zh' : 'en'], zh);
   const howToJsonLd = buildHowToJsonLdFromSteps({
     name: t('How to make a Damon Salvatore Trend AI video', '如何制作 Damon Salvatore Trend AI 视频'),
     description: t('Upload three photos into the lead and pew slots, keep the fixed 17-second 1:1 settings, generate the church walk-in with the smirk, download the MP4, and label the post as AI.', '把三张照片传进主角位和长椅位，保持固定 17 秒 1:1 设置，生成教堂进门加坏笑的视频，下载 MP4，发布时标注 AI。'),

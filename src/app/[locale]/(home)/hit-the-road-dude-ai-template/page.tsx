@@ -1,3 +1,4 @@
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { setRequestLocale } from 'next-intl/server';
 
 import { envConfigs } from '@/config';
@@ -60,7 +61,7 @@ export default async function HitTheRoadDudeAiTemplatePage({ params }: { params:
   const creditsPerUsd = await getCreditsPerUsdFromConfigs();
   const videoCosts = getVideoCostTable(await getAllConfigs());
   const pageUrl = zh ? `${envConfigs.app_url}/zh/hit-the-road-dude-ai-template` : `${envConfigs.app_url}/hit-the-road-dude-ai-template`;
-  const faq = getHitTheRoadDudeFaq(zh, { videoCosts, creditsPerUsd });
+  const faq = appendGuaranteeFaq(getHitTheRoadDudeFaq(zh, { videoCosts, creditsPerUsd }), zh);
   const faqJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',

@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useEffect, useState, type CSSProperties } from 'react';
 import { ArrowRight, Car, Hand, Smartphone, Video } from 'lucide-react';
 import { useLocale } from 'next-intl';
@@ -53,7 +54,7 @@ export function HitTheRoadDudeHome({
     [Smartphone, t('Vertical and ready to post', '竖屏，方便发布'), t('Starts at 9:16 for short-form video platforms.', '默认 9:16，适合短视频平台。')],
   ] as const;
   const steps = HIT_THE_ROAD_HOW_TO_STEPS.map((step) => [zh ? step.name.zh : step.name.en, zh ? step.text.zh : step.text.en] as const);
-  const faq = getHitTheRoadDudeFaq(zh, { videoCosts, creditsPerUsd });
+  const faq = appendGuaranteeFaq(getHitTheRoadDudeFaq(zh, { videoCosts, creditsPerUsd }), zh);
   const howToJsonLd = buildHowToJsonLdFromSteps({
     name: t('How to make a Hit the Road Dude AI video', '如何制作 Hit the Road Dude AI 视频'),
     description: t('Upload one photo on ViralReel, generate a fictional white-pickup clip, download the MP4, then add the trend sound and the AI label on TikTok, Reels, or Shorts.', '在 ViralReel 上传一张照片，生成虚构的白色皮卡短片，下载 MP4，再在 TikTok、Reels 或 Shorts 上加上热梗原声和 AI 标注。'),

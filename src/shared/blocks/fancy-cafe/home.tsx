@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowRight, Coffee, Dog, Flame, ImagePlus, Maximize, Play, Smartphone, Users } from 'lucide-react';
 import { useLocale } from 'next-intl';
@@ -51,7 +52,7 @@ export function FancyCafeHome({ creditsPerUsd = 12, videoCosts = getVideoCostTab
     [Smartphone, t('15 seconds, 9:16, sound on','15 秒、9:16、带声音'), t('The page opens on 9:16 with the length fixed at 15 seconds — the full scene from the perch to the climb-down. Post it with the POV caption and the trend sound in TikTok, Reels, or Shorts.','页面默认 9:16，时长固定 15 秒——从坐上桌到爬下来的完整一幕。配 POV 文案，在 TikTok、Reels 或 Shorts 里加热梗原声。')],
   ] as const;
   const steps = FANCY_CAFE_HOW_TO_STEPS.map((step) => [zh ? step.name.zh : step.name.en, zh ? step.text.zh : step.text.en] as const);
-  const faq = getFancyCafeFaq(zh, { creditsPerUsd, videoCosts });
+  const faq = appendGuaranteeFaq(getFancyCafeFaq(zh, { creditsPerUsd, videoCosts }), zh);
   const quickAnswers = [
     [t('What is it?', '这是什么？'), t('A 15-second TikTok scene posted by @leehoustonx on 1 November 2026: a man perches on a tiny cafe table as if it were a stool, until a woman puts her cup on it. 9.8M plays in two days.','2026 年 11 月 1 日 @leehoustonx 发的 15 秒 TikTok 场景：男人把咖啡馆小桌当凳子坐，直到有人把咖啡放上桌。两天播放 980 万。')],
     [t('How do I make one?', '怎么做？'), t('2 full-body photos and 1 of 6 cafe clips. The browser export is 15 seconds at 9:16, with no app.','2 张全身照，6 条咖啡馆片段里选 1 条。浏览器导出 15 秒 9:16，不用装 App。')],

@@ -1,3 +1,4 @@
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { ArrowRight, Camera, Film, Scissors } from 'lucide-react';
 import { setRequestLocale } from 'next-intl/server';
 
@@ -151,7 +152,7 @@ export default async function WaterfallBobPage({ params }: Props) {
   ];
   const kling = getFalKlingV4VideoCost('720p', bobDuration);
   const wan = getHappyWanVideoCost('720p', bobDuration, bobSampleSeconds, {});
-  const faq = [
+  const faq = appendGuaranteeFaq([
     [
       t('What is a waterfall bob haircut?', '瀑布波波头是什么发型？'),
       t(
@@ -220,7 +221,7 @@ export default async function WaterfallBobPage({ params }: Props) {
         '可以。保存末帧，指出你喜欢的长度，再问发型师自然吹干后发尾会停在哪里、波纹需要多少打理。最好再带一张平时发型的照片作对照。'
       ),
     ],
-  ];
+  ], zh);
 
   const reference =
     'https://www.makeviral.ai/templates/ai-waterfall-bob-haircut';

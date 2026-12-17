@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useEffect, type CSSProperties, type ReactNode } from 'react';
 import { ArrowRight, Check, Flame, Music, Play, Sparkles, Users, Video } from 'lucide-react';
 import { useLocale } from 'next-intl';
@@ -45,7 +46,7 @@ export function HomeAloneNewYorkPrankHome({ creditsPerUsd = 12, videoCosts = get
     [Video, t('Kids, adults and even dogs', '小孩、大人甚至狗狗都能上'), t('The AI follows the face in your photo. The most-shared versions are the kid ones — a baby in a sweatsuit, a toddler in a parka, a girl in a pink coat — and a dog takes the star\'s place too, barking at the burglars before trotting off.', 'AI 跟随照片里的脸。传播最广的正是小孩版——穿运动服的婴儿、穿派克大衣的幼儿、穿粉外套的小女孩——狗狗也能替你站中间，冲笨贼叫两声再迈步离场。')],
   ] as const;
   const steps = HOME_ALONE_HOW_TO_STEPS.map((step) => [zh ? step.name.zh : step.name.en, zh ? step.text.zh : step.text.en] as const);
-  const faq = HOME_ALONE_FAQ[zh ? 'zh' : 'en'];
+  const faq = appendGuaranteeFaq(HOME_ALONE_FAQ[zh ? 'zh' : 'en'], zh);
   const howToJsonLd = buildHowToJsonLdFromSteps({
     name: t('How to make a Home Alone New York Prank AI video', '如何制作 Home Alone New York Prank AI 视频'),
     description: t('Upload a head-to-toe photo into the star slot, keep the fixed 10-second 9:16 settings, generate the snowy crosswalk gag, and download the MP4.', '把全身照传进主角位，保持固定 10 秒 9:16 设置，生成雪街整蛊视频，下载 MP4。'),

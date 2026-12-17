@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowRight, Flame, ImagePlus, Maximize, Music, Play, Smartphone, Users, Video } from 'lucide-react';
 import { useLocale } from 'next-intl';
@@ -48,7 +49,7 @@ export function AlorsOnDanseHome({ creditsPerUsd = 12, videoCosts = getVideoCost
     [Smartphone, t('~30 seconds, 16:9, ready to post', '约 30 秒，16:9，拿去就能发'), t('The studio versions are landscape, and the template opens on 16:9 with the length fixed at about 30 seconds. Add the trend sound in TikTok when you post.','白棚版本是横屏构图，模板默认 16:9、时长固定约 30 秒。发布时在 TikTok 加趋势原声。')],
   ] as const;
   const steps = ALORS_ON_DANSE_HOW_TO_STEPS.map((step) => [zh ? step.name.zh : step.name.en, zh ? step.text.zh : step.text.en] as const);
-  const faq = getAlorsOnDanseFaq(zh, { videoCosts, creditsPerUsd });
+  const faq = appendGuaranteeFaq(getAlorsOnDanseFaq(zh, { videoCosts, creditsPerUsd }), zh);
   const howToJsonLd = buildHowToJsonLdFromSteps({
     name: t('How to make an Alors On Danse AI video', '如何制作 Alors On Danse AI 视频'),
     description: t('Upload two photos on ViralReel, pick one of seven studio versions, download the ~30-second MP4, then add the trend sound and the AI label.', '在 ViralReel 上传两张照片，七个白棚版本任选，下载约 30 秒的 MP4，再加上趋势原声和 AI 标注。'),

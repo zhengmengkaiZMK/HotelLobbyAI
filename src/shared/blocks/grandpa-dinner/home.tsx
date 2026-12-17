@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowRight, Check, Fish, Flame, ImagePlus, Maximize, Music, Play, Smartphone, Users, Video } from 'lucide-react';
 import { useLocale } from 'next-intl';
@@ -48,7 +49,7 @@ export function GrandpaDinnerHome({ creditsPerUsd = 12, videoCosts = getVideoCos
     [Video, t('Download Without a Watermark', '无水印下载'), t('Save the finished MP4 without a ViralReel watermark. If a generation fails or is canceled, the credits are refunded automatically.', '下载不带 ViralReel 水印的 MP4 成片。生成失败或取消时积分会自动退回。')],
   ] as const;
   const steps = GRANDPA_DINNER_HOW_TO_STEPS.map((step) => [zh ? step.name.zh : step.name.en, zh ? step.text.zh : step.text.en] as const);
-  const faq = GRANDPA_DINNER_FAQ[zh ? 'zh' : 'en'];
+  const faq = appendGuaranteeFaq(GRANDPA_DINNER_FAQ[zh ? 'zh' : 'en'], zh);
   const howToJsonLd = buildHowToJsonLdFromSteps({
     name: t("How to Make a Grandpa Said He'd Handle Dinner AI Video", '怎么用 AI 做一条 Grandpa Said He\'d Handle Dinner 视频'),
     description: t('Pick a dinner character, upload one photo, generate the fixed 10-second 9:16 clip, download the MP4, then add the trend sound and the AI label.', '选一个晚餐角色，上传一张照片，生成固定 10 秒的 9:16 视频，下载 MP4，再加热梗原声和 AI 标注。'),

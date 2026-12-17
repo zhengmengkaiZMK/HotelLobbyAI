@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowRight, Flame, ImagePlus, Maximize, Music, PawPrint, Play, Smartphone, Timer, Video } from 'lucide-react';
 import { useLocale } from 'next-intl';
@@ -58,7 +59,7 @@ export function BicepHeartHome({ creditsPerUsd = 12, videoCosts = getVideoCostTa
     t('Failed renders are refunded automatically', '渲染失败自动退还积分') + ' — ' + t('and the MP4 is silent by design: add the trend sound in TikTok, Reels, or Shorts', '且 MP4 默认无声：在 TikTok、Reels 或 Shorts 里加热梗原声'),
   ] as const;
   const steps = BICEP_HEART_HOW_TO_STEPS.map((step) => [zh ? step.name.zh : step.name.en, zh ? step.text.zh : step.text.en] as const);
-  const faq = BICEP_HEART_FAQ[zh ? 'zh' : 'en'];
+  const faq = appendGuaranteeFaq(BICEP_HEART_FAQ[zh ? 'zh' : 'en'], zh);
   const howToJsonLd = buildHowToJsonLdFromSteps({
     name: t('How to make a bicep heart trend AI video', '如何制作 bicep heart trend 视频'),
     description: t('Pick a set, upload one photo, download the 7-second MP4, then add the trend sound and the AI label. ViralReel does not license the trend audio.', '选一套阵容，上传一张照片，下载 7 秒 MP4，再加热梗原声和 AI 标注。ViralReel 不授权热梗音频。'),

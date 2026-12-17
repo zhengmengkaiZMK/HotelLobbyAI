@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowRight, Flame, Maximize, Mic, PartyPopper, Play, Users, Video } from 'lucide-react';
 import { useLocale } from 'next-intl';
@@ -45,7 +46,7 @@ export function BurningBridgesHome({ creditsPerUsd = 12, videoCosts = getVideoCo
     [Mic, t('No prompt to write','不用写提示词'), t('The party, the crowd and the cup are already in the template. Upload a photo and pick the ratio.','派对、人群和杯子已经在模板里。上传照片、选好画幅就行。')],
   ] as const;
   const steps = [[t('Pick a template','选择模板'),t('Six tuned variants of the same viral party scene — pick the one that fits your photo.','同一爆火派现场的六个精调变体——选一个最适合你照片的。')],[t('Upload one photo','上传一张照片'),t('A clear front-facing shot works best. The Dance Duo template takes two, one per dancer.','清晰正脸照效果最好。双人共舞模板需两张，每位舞者一张。')],[t('Set ratio, resolution, length','选画幅、清晰度和时长'),t('16:9 matches the original party. Switch to 9:16 for TikTok, Reels and Shorts. The credit cost updates before you generate.','16:9 对应原片的宽画幅。发 TikTok、Reels 和 Shorts 时改成 9:16。积分会在生成前更新。')],[t('Download & post','下载并发布'),t('Export and add the original Burning Bridges audio in TikTok or Reels so the algorithm groups you with the trend.','导出后在 TikTok 或 Reels 添加 Burning Bridges 原声，让算法把你归入同款热点。')]];
-  const faq = BB_FAQ[zh ? 'zh' : 'en'];
+  const faq = appendGuaranteeFaq(BB_FAQ[zh ? 'zh' : 'en'], zh);
     const howToJsonLd = buildHowToJsonLdFromSteps({
     name: t('How to make a Burning Bridges AI video', '如何制作 Burning Bridges AI 视频'),
     description: t('From one photo to a postable video in about a minute — no app, no editing skills.', '从一张照片到可发布视频只要一分钟——不用装 App，不用会剪辑。'),

@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowRight, Check, Flame, ImagePlus, Maximize, Music, Play, Smartphone, Users, Video } from 'lucide-react';
 import { useLocale } from 'next-intl';
@@ -48,7 +49,7 @@ export function VossiBopHome({ creditsPerUsd = 12, videoCosts = getVideoCostTabl
     [Video, t('Download Your Creation', '下载你的成片'), t('Save the finished MP4 without a watermark and use it in your own edits or post it as-is.', '下载无水印 MP4，可以继续加工，也可以直接发布。')],
   ] as const;
   const steps = VOSSI_BOP_HOW_TO_STEPS.map((step) => [zh ? step.name.zh : step.name.en, zh ? step.text.zh : step.text.en] as const);
-  const faq = VOSSI_BOP_FAQ[zh ? 'zh' : 'en'];
+  const faq = appendGuaranteeFaq(VOSSI_BOP_FAQ[zh ? 'zh' : 'en'], zh);
   const howToJsonLd = buildHowToJsonLdFromSteps({
     name: t('How to Make a Vossi Bop Dance Video with AI', '怎么用 AI 做一条 Vossi Bop 舞蹈视频'),
     description: t('Pick a bridge set, upload one photo, generate the fixed 10-second 9:16 clip, download the MP4, then add the trend sound and the AI label. ViralReel does not license the song.', '选一套桥上阵容，上传一张照片，生成固定 10 秒的 9:16 视频，下载 MP4，再加热梗原声和 AI 标注。ViralReel 不授权原曲。'),

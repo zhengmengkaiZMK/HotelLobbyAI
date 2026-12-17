@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowRight, Flame, ImagePlus, Maximize, Play, Smartphone, Sparkles, Users } from 'lucide-react';
 import { useLocale } from 'next-intl';
@@ -49,7 +50,7 @@ export function CharlieBrownHome({ creditsPerUsd = 12, videoCosts = getVideoCost
     [Smartphone, t('8 seconds, 9:16, countdown caption','8 秒、9:16、倒数文案'), t('The page opens on 9:16 with the length fixed at 8 seconds — the front stretch of the 12-second trend format. Post it with the days left until Christmas and add the trend sound in TikTok, Reels, or Shorts.','页面默认 9:16，时长固定 8 秒——即 12 秒趋势格式的前半段。配文写「距离圣诞还有几天」，在 TikTok、Reels 或 Shorts 里加热梗原声。')],
   ] as const;
   const steps = CHARLIE_BROWN_HOW_TO_STEPS.map((step) => [zh ? step.name.zh : step.name.en, zh ? step.text.zh : step.text.en] as const);
-  const faq = CHARLIE_BROWN_FAQ[zh ? 'zh' : 'en'];
+  const faq = appendGuaranteeFaq(CHARLIE_BROWN_FAQ[zh ? 'zh' : 'en'], zh);
   const howToJsonLd = buildHowToJsonLdFromSteps({
     name: t('How to make an A Charlie Brown Christmas AI video', '如何制作 A Charlie Brown Christmas AI 视频'),
     description: t('Pick a redraw clip, upload one photo, download the 8-second MP4, then caption the Christmas countdown and add the trend sound and an AI label.', '选一条重绘片段，上传一张照片，下载 8 秒 MP4，再配圣诞倒数文案、加热梗原声和 AI 标注。'),

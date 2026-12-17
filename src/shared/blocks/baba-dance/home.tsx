@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowRight, Flame, ImagePlus, Maximize, Music, Play, Smartphone, Users, Video } from 'lucide-react';
 import { useLocale } from 'next-intl';
@@ -49,7 +50,7 @@ export function BabaDanceHome({ creditsPerUsd = 12, videoCosts = getVideoCostTab
     [Smartphone, t('9:16, ready for TikTok, Reels and Shorts','9:16，适配 TikTok、Reels 和 Shorts'), t('The page opens on 9:16, the ratio the viral versions were built for. 16:9 and 1:1 are there if you need another shape.','页面默认 9:16，正是爆火版本使用的画幅。需要别的形状时也可以改 16:9 或 1:1。')],
   ] as const;
   const steps = BABA_HOW_TO_STEPS.map((step) => [zh ? step.name.zh : step.name.en, zh ? step.text.zh : step.text.en] as const);
-  const faq = BABA_FAQ[zh ? 'zh' : 'en'];
+  const faq = appendGuaranteeFaq(BABA_FAQ[zh ? 'zh' : 'en'], zh);
   const howToJsonLd = buildHowToJsonLdFromSteps({
     name: t('How to make a ba ba ba dance AI video', '如何制作 ba ba ba dance AI 视频'),
     description: t('Pick a take, fill Left Dancer and Right Dancer, download the MP4, then add the trend sound and the AI label. ViralReel does not license the song.', '选一套场景，填好左舞者和右舞者，下载 MP4，再加热梗原声和 AI 标注。ViralReel 不授权这首歌。'),

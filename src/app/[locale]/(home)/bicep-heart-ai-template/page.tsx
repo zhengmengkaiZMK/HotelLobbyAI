@@ -1,3 +1,4 @@
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { setRequestLocale } from 'next-intl/server';
 
 import { envConfigs } from '@/config';
@@ -80,7 +81,7 @@ export default async function BicepHeartAiTemplatePage({
   const creditsPerUsd = await getCreditsPerUsdFromConfigs();
   const configs = await getAllConfigs();
   const videoCosts = getVideoCostTable(configs);
-  const faq = BICEP_HEART_FAQ[zh ? 'zh' : 'en'];
+  const faq = appendGuaranteeFaq(BICEP_HEART_FAQ[zh ? 'zh' : 'en'], zh);
 
   const faqJsonLd = {
     '@context': 'https://schema.org',

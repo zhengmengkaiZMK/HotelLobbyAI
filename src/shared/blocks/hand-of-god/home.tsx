@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useEffect, type CSSProperties, type ReactNode } from 'react';
 import { ArrowRight, Check, Flame, ImagePlus, Music, Play, Smartphone, Sparkles, Users, Video } from 'lucide-react';
 import { useLocale } from 'next-intl';
@@ -45,7 +46,7 @@ export function HandOfGodHome({ creditsPerUsd = 12, videoCosts = getVideoCostTab
     [Users, t('Any face, any age, any outfit', '任何脸、任何年龄、任何穿搭'), t('The scene does the celebrating; your photo does the acting. Friends, parents, whole group chats — one photo each and everyone gets picked up.', '场景负责庆祝，照片负责出演。朋友、爸妈、整个群聊——每人一张照片，人人都能被举起来。')],
   ] as const;
   const steps = HAND_OF_GOD_HOW_TO_STEPS.map((step) => [zh ? step.name.zh : step.name.en, zh ? step.text.zh : step.text.en] as const);
-  const faq = HAND_OF_GOD_FAQ[zh ? 'zh' : 'en'];
+  const faq = appendGuaranteeFaq(HAND_OF_GOD_FAQ[zh ? 'zh' : 'en'], zh);
   const howToJsonLd = buildHowToJsonLdFromSteps({
     name: t('How to make a Hand of God AI video', '如何制作 Hand of God AI 视频'),
     description: t('Upload one clear photo, keep the fixed 10-second 9:16 settings, generate the golden-hands lift, download the MP4 with the trend sound included, and turn on the AI label when you post.', '上传一张清晰照片，保持 9:16、固定 10 秒设置，生成金色巨手牵起飞的画面，下载自带热梗原声的 MP4，发布时打开 AI 标注。'),

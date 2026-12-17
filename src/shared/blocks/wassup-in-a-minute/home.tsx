@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowRight, Dices, Flame, Maximize, Play, Smartphone, Users, Video } from 'lucide-react';
 import { useLocale } from 'next-intl';
@@ -50,7 +51,7 @@ export function WassupInAMinuteHome({ creditsPerUsd = 12, videoCosts = getVideoC
     [Smartphone, t('15 seconds, 9:16', '15 秒，9:16'), t('The wassup in a minute file is 15 seconds at 9:16. Add the sound in TikTok, Reels, or Shorts. The MP4 does not include the song.','Wassup in a minute 的文件是 15 秒、9:16。在 TikTok、Reels 或 Shorts 里另加原声。MP4 不含那首歌。')],
   ] as const;
   const steps = WASSUP_HOW_TO_STEPS.map((step) => [zh ? step.name.zh : step.name.en, zh ? step.text.zh : step.text.en] as const);
-  const faq = getWassupFaq(zh, { videoCosts, creditsPerUsd });
+  const faq = appendGuaranteeFaq(getWassupFaq(zh, { videoCosts, creditsPerUsd }), zh);
   const howToJsonLd = buildHowToJsonLdFromSteps({
     name: t('How to make a wassup in a minute AI video', '如何制作 wassup in a minute AI 视频'),
     description: t('Make a wassup in a minute clip on ViralReel: one to four photos, a 15-second 9:16 MP4, then add the trend sound and the AI label on TikTok, Reels, or Shorts. A render usually takes about 4 minutes.', '在 ViralReel 做一条 wassup in a minute：一至四张照片，15 秒 9:16 的 MP4，再在 TikTok、Reels 或 Shorts 上加热梗原声和 AI 标注。渲染通常要 4 分钟左右。'),

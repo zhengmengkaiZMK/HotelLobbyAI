@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useEffect, type CSSProperties, type ReactNode } from 'react';
 import { ArrowRight, Check, Flame, ImagePlus, Music, Play, Smartphone, Sparkles, Users, Video } from 'lucide-react';
 import { useLocale } from 'next-intl';
@@ -45,7 +46,7 @@ export function AuraFarmingHome({ creditsPerUsd = 12, videoCosts = getVideoCostT
     [ImagePlus, t('Your outfit rides along', '你的穿搭跟着上船'), t('Your face, hairstyle and clothes carry over from the photo — and the final seconds show the subject from the side down to the knees, so a photo with visible outfit gives the best result.', '脸、发型和衣服都会从照片带过来——片尾有从侧面拍到膝盖的镜头，所以照片里露出穿搭效果最好。')],
   ] as const;
   const steps = AURA_FARMING_HOW_TO_STEPS.map((step) => [zh ? step.name.zh : step.name.en, zh ? step.text.zh : step.text.en] as const);
-  const faq = AURA_FARMING_FAQ[zh ? 'zh' : 'en'];
+  const faq = appendGuaranteeFaq(AURA_FARMING_FAQ[zh ? 'zh' : 'en'], zh);
   const howToJsonLd = buildHowToJsonLdFromSteps({
     name: t('How to make an aura farming AI video', '如何制作 aura farming AI 视频'),
     description: t('Upload one clear photo, keep the fixed 10-second 9:16 settings, generate the dragon-boat bow clap, download the MP4 with the trend sound included, and turn on the AI label when you post.', '上传一张清晰照片，保持 9:16、固定 10 秒设置，生成龙舟船头拍手视频，下载自带热梗原声的 MP4，发布时打开 AI 标注。'),

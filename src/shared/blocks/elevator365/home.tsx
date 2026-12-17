@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useState } from 'react';
 import {
   ArrowRight,
@@ -189,7 +190,7 @@ export function Elevator365Home({
     }
   };
   const steps = ELEVATOR_365_STEPS.map((step) => [zh ? step.name.zh : step.name.en, zh ? step.text.zh : step.text.en] as const);
-  const faq = ELEVATOR_365_FAQ[zh ? 'zh' : 'en'];
+  const faq = appendGuaranteeFaq(ELEVATOR_365_FAQ[zh ? 'zh' : 'en'], zh);
   const howToJsonLd = buildHowToJsonLdFromSteps({
     name: t('How to make a 365 Elevator AI video', '如何制作 365 Elevator AI 视频'),
     description: t(

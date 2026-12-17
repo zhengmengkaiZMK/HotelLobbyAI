@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowRight, Clock, Flame, ImagePlus, Mic2, Music, Play, Sparkles, Users, Video } from 'lucide-react';
 import { useLocale } from 'next-intl';
@@ -47,7 +48,7 @@ export function GangstasParadiseHome({ creditsPerUsd = 12, videoCosts = getVideo
     [Clock, t('20-30 seconds, retro 4:3', '20-30 秒，复古 4:3'), t('The reference clips are 4:3 landscape — the retro TV shape is part of the joke. Pick 20 or 30 seconds; the chorus payoff needs the runway, so shorter cuts lose the structure.', '参考片段是 4:3 横版——复古电视画幅本身就是笑点的一部分。时长 20 或 30 秒任选；副歌压轴需要铺垫，剪短了结构就没了。')],
   ] as const;
   const steps = GANGSTAS_PARADISE_HOW_TO_STEPS.map((step) => [zh ? step.name.zh : step.name.en, zh ? step.text.zh : step.text.en] as const);
-  const faq = GANGSTAS_PARADISE_FAQ[zh ? 'zh' : 'en'];
+  const faq = appendGuaranteeFaq(GANGSTAS_PARADISE_FAQ[zh ? 'zh' : 'en'], zh);
   const howToJsonLd = buildHowToJsonLdFromSteps({
     name: t("How to make a Gangsta's Paradise AI video", '如何制作 Gangsta\'s Paradise AI 视频'),
     description: t('Pick a staged performance, upload two photos — rapper and singer — generate the 4:3 clip in 20 or 30 seconds, download the MP4, and post with the AI label.', '选一场舞台表演，上传两张照片——说唱者和演唱者——生成 4:3 的 20 或 30 秒视频，下载 MP4，配 AI 标注发布。'),

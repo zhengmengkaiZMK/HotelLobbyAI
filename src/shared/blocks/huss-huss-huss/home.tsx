@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useEffect, type CSSProperties, type ReactNode } from 'react';
 import { ArrowRight, Check, Flame, ImagePlus, Music, Play, Sparkles, Users, Video } from 'lucide-react';
 import { useLocale } from 'next-intl';
@@ -45,7 +46,7 @@ export function HussHussHussHome({ creditsPerUsd = 12, videoCosts = getVideoCost
     [Video, t('Made for duos, duets and best friends', '为双人、合拍和死党而生'), t('Most takes on TikTok are two friends side by side, tagged #2persondance. Upload two separate photos — not one group photo — and both dancers get their moment.', 'TikTok 上大多数版本都是两个朋友并排跳，挂着 #2persondance。上传两张单独的照片——不要多人合照——两位舞者都有自己的高光时刻。')],
   ] as const;
   const steps = HUSS_HUSS_HUSS_HOW_TO_STEPS.map((step) => [zh ? step.name.zh : step.name.en, zh ? step.text.zh : step.text.en] as const);
-  const faq = HUSS_HUSS_HUSS_FAQ[zh ? 'zh' : 'en'];
+  const faq = appendGuaranteeFaq(HUSS_HUSS_HUSS_FAQ[zh ? 'zh' : 'en'], zh);
   const howToJsonLd = buildHowToJsonLdFromSteps({
     name: t('How to make a huss huss huss meme video', '如何制作 huss huss huss 梗舞视频'),
     description: t('Upload one photo per dancer, keep the fixed 18-second 9:16 settings, generate the two-dancer living-room routine, download the MP4 with the trend sound included, and turn on the AI label when you post.', '每位舞者上传一张照片，保持 9:16、固定 18 秒设置，生成客厅双人舞视频，下载自带热梗原声的 MP4，发布时打开 AI 标注。'),

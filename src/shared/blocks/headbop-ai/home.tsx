@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useEffect, type CSSProperties } from 'react';
 import { ArrowRight, Flame, Play } from 'lucide-react';
 import { useLocale } from 'next-intl';
@@ -28,7 +29,7 @@ export function HeadbopAiHome({ creditsPerUsd = 12, videoCosts = getVideoCostTab
   const credits720 = creditsForDuration(videoCosts, '720p', 5);
   const focusGenerator = () => { document.getElementById('generator')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   const steps = HEADBOP_HOW_TO_STEPS.map((step) => [zh ? step.name.zh : step.name.en, zh ? step.text.zh : step.text.en] as const);
-  const faq = HEADBOP_FAQ[zh ? 'zh' : 'en'];
+  const faq = appendGuaranteeFaq(HEADBOP_FAQ[zh ? 'zh' : 'en'], zh);
   const howToJsonLd = buildHowToJsonLdFromSteps({
     name: t('How to make a Headbop AI video', '如何制作 Headbop AI 视频'),
     description: t('Upload two clear portraits, keep the fixed 5-second length, leave the ratio on auto, and generate the synced nod.', '上传两张清晰正脸，保持固定 5 秒，画幅留在自动，生成同拍点头。'),

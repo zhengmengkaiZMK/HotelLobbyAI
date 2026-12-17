@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowRight, Flame, ImagePlus, Maximize, Music, Play, Smartphone, Users, Video } from 'lucide-react';
 import { useLocale } from 'next-intl';
@@ -47,7 +48,7 @@ export function GtaGoodbyeHome({ creditsPerUsd = 12, videoCosts = getVideoCostTa
     [Smartphone, t('The full 30-second farewell', '完整 30 秒告别'), t('The length is fixed at 30 seconds — the whole scene from the handshake to the drive down the beach road. Most goodbye edits use "See You Again"; add your farewell song from the TikTok, Reels, or Shorts library and turn on the AI label.', '时长固定 30 秒——从握手到驶离的完整场景。大多数告别剪辑配《See You Again》；在 TikTok、Reels 或 Shorts 曲库里加你的告别曲，并打开 AI 标注。')],
   ] as const;
   const steps = GTA_GOODBYE_HOW_TO_STEPS.map((step) => [zh ? step.name.zh : step.name.en, zh ? step.text.zh : step.text.en] as const);
-  const faq = GTA_GOODBYE_FAQ[zh ? 'zh' : 'en'];
+  const faq = appendGuaranteeFaq(GTA_GOODBYE_FAQ[zh ? 'zh' : 'en'], zh);
   const howToJsonLd = buildHowToJsonLdFromSteps({
     name: t('How to make a GTA 5 Goodbye AI video', '如何制作 GTA 5 Goodbye AI 视频'),
     description: t('Pick a scene, upload one photo, download the 30-second MP4, then add a farewell song and the AI label. ViralReel is not affiliated with Rockstar Games.', '选一条场景，上传一张照片，下载 30 秒 MP4，再加告别曲和 AI 标注。ViralReel 与 Rockstar Games 无关联。'),

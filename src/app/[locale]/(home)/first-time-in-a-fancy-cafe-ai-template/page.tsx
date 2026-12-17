@@ -1,3 +1,4 @@
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { setRequestLocale } from 'next-intl/server';
 
 import { envConfigs } from '@/config';
@@ -94,7 +95,7 @@ export default async function FirstTimeInAFancyCafeAiTemplatePage({
   // still read fresh configs.
   const creditsPerUsd = await getCreditsPerUsdFromConfigs();
   const videoCosts = getVideoCostTable(await getAllConfigs());
-  const faq = getFancyCafeFaq(zh, { creditsPerUsd, videoCosts });
+  const faq = appendGuaranteeFaq(getFancyCafeFaq(zh, { creditsPerUsd, videoCosts }), zh);
 
   const faqJsonLd = {
     '@context': 'https://schema.org',

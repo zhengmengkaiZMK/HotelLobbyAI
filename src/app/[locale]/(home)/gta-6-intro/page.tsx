@@ -1,3 +1,4 @@
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { ArrowRight } from 'lucide-react';
 import { setRequestLocale } from 'next-intl/server';
 
@@ -108,7 +109,7 @@ export default async function GtaIntroPage({ params }: Props) {
       ),
     ],
   ];
-  const faq = [
+  const faq = appendGuaranteeFaq([
     [
       t('What is GTA 6 Intro?', 'GTA 6 Intro 是什么？'),
       t(
@@ -210,7 +211,7 @@ export default async function GtaIntroPage({ params }: Props) {
         '把完整的 16:9 视频等比放进 9:16 画布，上下补背景。导出前停在旺达回头和洛基特写这两处看一眼，直接居中裁切很容易把两侧的脸切掉。'
       ),
     ],
-  ];
+  ], zh);
   const timeline = [
     [
       '2026-09-01',

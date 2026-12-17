@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowRight, Clock, Flame, Gift, ImagePlus, Play, Sparkles, Users, Video } from 'lucide-react';
 import { useLocale } from 'next-intl';
@@ -46,7 +47,7 @@ export function SantaNiceListHome({ creditsPerUsd = 12, videoCosts = getVideoCos
     [Users, t('Family-safe Christmas theatre', '全家共享的圣诞小剧场'), t('Parents send the reveal to grandparents, post it as "who was good this year?", or make one for a partner who was very good this year. Only upload photos you have the right to use, and keep the AI label on when posting.', '家长们把揭晓视频发给爷爷奶奶、配文「今年谁表现好？」发布，或者给「今年表现很好」的伴侣也做一个。只上传你有权使用的照片，发布时保留 AI 标注。')],
   ] as const;
   const steps = SANTA_NICE_LIST_HOW_TO_STEPS.map((step) => [zh ? step.name.zh : step.name.en, zh ? step.text.zh : step.text.en] as const);
-  const faq = SANTA_NICE_LIST_FAQ[zh ? 'zh' : 'en'];
+  const faq = appendGuaranteeFaq(SANTA_NICE_LIST_FAQ[zh ? 'zh' : 'en'], zh);
   const howToJsonLd = buildHowToJsonLdFromSteps({
     name: t('How to make a Santa Nice List AI video', '如何制作 Santa Nice List AI 视频'),
     description: t('Pick one of eleven Santa clips, upload one photo, generate the ~10-second 9:16 reveal in minutes, download the MP4, and post with the AI label.', '十一个圣诞老人片段任选，上传一张照片，几分钟生成约 10 秒的 9:16 揭晓视频，下载 MP4，配 AI 标注发布。'),

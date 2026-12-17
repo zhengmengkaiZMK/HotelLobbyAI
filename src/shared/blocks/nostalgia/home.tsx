@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowRight, Dices, Flame, Maximize, Play, Smartphone, Users, Video } from 'lucide-react';
 import { useLocale } from 'next-intl';
@@ -47,7 +48,7 @@ export function NostalgiaHome({ creditsPerUsd = 12, videoCosts = getVideoCostTab
     [Smartphone, t('Vertical, ready to post', '竖屏，拿去就能发'), t('10 seconds, 9:16, loops like the trend posts. Add the trend sound in TikTok when you post so the clip joins the feed.','10 秒，9:16，和趋势帖一样可循环。发布时在 TikTok 加趋势原声，视频才会进同一条信息流。')],
   ] as const;
   const steps = NOSTALGIA_HOW_TO_STEPS.map((step) => [zh ? step.name.zh : step.name.en, zh ? step.text.zh : step.text.en] as const);
-  const faq = getNostalgiaFaq(zh, { videoCosts, creditsPerUsd });
+  const faq = appendGuaranteeFaq(getNostalgiaFaq(zh, { videoCosts, creditsPerUsd }), zh);
   const howToJsonLd = buildHowToJsonLdFromSteps({
     name: t('How to make a NostalgIA AI video', '如何制作 NostalgIA AI 视频'),
     description: t('Upload one photo on ViralReel, generate a recreated retro TV commercial with you as the star, download the MP4, then add the trend sound and the AI label on TikTok, Reels, or Shorts.', '在 ViralReel 上传一张照片，生成以你为主角的复古老电视广告，下载 MP4，再在 TikTok、Reels 或 Shorts 上加趋势原声和 AI 标注。'),

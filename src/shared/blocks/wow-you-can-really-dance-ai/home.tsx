@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowRight, Briefcase, Flame, Maximize, Music, Play, Scan, Users } from 'lucide-react';
 import { useLocale } from 'next-intl';
@@ -48,7 +49,7 @@ export function WowYouCanReallyDanceAiHome({ creditsPerUsd = 12, videoCosts = ge
   const choose = (item: WowYouCanReallyDanceAiTemplate = wowYouCanReallyDanceAiTemplates[0]) => { track('click_generate', { template: 'wow_you_can_really_dance_ai', variant: item.id }); setTemplate(item); focusGenerator(); };
   const start = () => focusGenerator();
   const steps = WOW_HOW_TO_STEPS.map((step) => [zh ? step.name.zh : step.name.en, zh ? step.text.zh : step.text.en] as const);
-  const faq = WOW_FAQ[zh ? 'zh' : 'en'];
+  const faq = appendGuaranteeFaq(WOW_FAQ[zh ? 'zh' : 'en'], zh);
   const howToJsonLd = buildHowToJsonLdFromSteps({
     name: t('How to make a Wow You Can Really Dance AI video', '如何制作 Wow You Can Really Dance AI 视频'),
     description: t('Cast three photos as the two singers and the briefcase dancer, keep the 22-second 16:9 settings, download the MP4, then add "Coincidance" from the app\'s sound library.', '三张照片扮演两位领唱和拎包舞者，保持 22 秒 16:9 设置，下载 MP4，再从 App 声音库加上《Coincidance》。'),

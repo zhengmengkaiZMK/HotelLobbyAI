@@ -1,3 +1,4 @@
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { setRequestLocale } from 'next-intl/server';
 
 import { envConfigs } from '@/config';
@@ -86,7 +87,7 @@ export default async function WassupInAMinuteTemplatePage({
   const creditsPerUsd = await getCreditsPerUsdFromConfigs();
   const videoCosts = getVideoCostTable(await getAllConfigs());
   const pageUrl = zh ? `${envConfigs.app_url}/zh/wassup-in-a-minute-ai-template` : `${envConfigs.app_url}/wassup-in-a-minute-ai-template`;
-  const faq = getWassupFaq(zh, { videoCosts, creditsPerUsd });
+  const faq = appendGuaranteeFaq(getWassupFaq(zh, { videoCosts, creditsPerUsd }), zh);
 
   const faqJsonLd = {
     '@context': 'https://schema.org',

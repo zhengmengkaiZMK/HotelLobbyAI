@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowRight, Flame, ImagePlus, Maximize, Music, Play, Smartphone, Users, Video } from 'lucide-react';
 import { useLocale } from 'next-intl';
@@ -49,7 +50,7 @@ export function TinyDeskHome({ creditsPerUsd = 12, videoCosts = getVideoCostTabl
     [Smartphone, t('9:16, then the trend sound','9:16，再加热梗原声'), t('The page opens on 9:16. ViralReel does not license Outstanding or NPR’s audio. Add the trend sound in TikTok, Reels, or Shorts and turn on the AI label.','页面默认 9:16。ViralReel 不授权《Outstanding》，也不授权 NPR 的音频。在 TikTok、Reels 或 Shorts 里加热梗原声，并打开 AI 标注。')],
   ] as const;
   const steps = TINY_DESK_HOW_TO_STEPS.map((step) => [zh ? step.name.zh : step.name.en, zh ? step.text.zh : step.text.en] as const);
-  const faq = TINY_DESK_FAQ[zh ? 'zh' : 'en'];
+  const faq = appendGuaranteeFaq(TINY_DESK_FAQ[zh ? 'zh' : 'en'], zh);
   const howToJsonLd = buildHowToJsonLdFromSteps({
     name: t('How to make a Tiny Desk Outstanding AI video', '如何制作 Tiny Desk Outstanding AI 视频'),
     description: t('Pick a set, fill Center Lead, Left Role, and Right Role, download the MP4, then add the trend sound and the AI label. ViralReel does not license Outstanding.', '选一套阵容，填好中间主角、左边角色和右边角色，下载 MP4，再加热梗原声和 AI 标注。ViralReel 不授权《Outstanding》。'),

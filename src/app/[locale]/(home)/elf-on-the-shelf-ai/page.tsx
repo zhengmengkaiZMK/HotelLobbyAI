@@ -1,3 +1,4 @@
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { ArrowRight, Clapperboard, ImageIcon, Quote } from 'lucide-react';
 import { setRequestLocale } from 'next-intl/server';
 
@@ -50,7 +51,7 @@ export default async function ElfPage({ params }: Props) {
   const zh = locale === 'zh';
   const t = (en: string, cn: string) => (zh ? cn : en);
   const prefix = zh ? '/zh' : '';
-  const faq = [
+  const faq = appendGuaranteeFaq([
     [
       t('Which photo should I use?', '什么照片最合适？'),
       t(
@@ -95,7 +96,7 @@ export default async function ElfPage({ params }: Props) {
         '点击重试刷新报价。若仍失败，请让管理员检查本系列后台保存的参考 MP4 是否可读取；重新上传人物照无法修复参考片缺失的问题。'
       ),
     ],
-  ];
+  ], zh);
   const scenes = [
     {
       image: '/templates/elf-bedtime-glow.jpg',

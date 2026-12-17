@@ -1,3 +1,4 @@
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { setRequestLocale } from 'next-intl/server';
 
 import { envConfigs } from '@/config';
@@ -91,7 +92,7 @@ export default async function VossiBopDanceAiTemplatePage({
   const zh = locale === 'zh';
   const creditsPerUsd = await getCreditsPerUsdFromConfigs();
   const videoCosts = getVideoCostTable(await getAllConfigs());
-  const faq = VOSSI_BOP_FAQ[zh ? 'zh' : 'en'];
+  const faq = appendGuaranteeFaq(VOSSI_BOP_FAQ[zh ? 'zh' : 'en'], zh);
   const pageUrl = zh ? `${envConfigs.app_url}/zh/vossi-bop-dance-ai-template` : `${envConfigs.app_url}/vossi-bop-dance-ai-template`;
 
   const faqJsonLd = {

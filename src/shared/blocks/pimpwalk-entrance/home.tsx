@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowRight, DoorOpen, Flame, ImagePlus, Maximize, Play, Smartphone, Sparkles, Users } from 'lucide-react';
 import { useLocale } from 'next-intl';
@@ -53,7 +54,7 @@ export function PimpwalkHome({ creditsPerUsd = 12, videoCosts = getVideoCostTabl
     [Users, t('Cast anyone: dad, boss, your dog','谁都能进场：你爸、老板、你的狗'), t('The 2026 pimp walk is an entrance someone else is made to do, which is why it works best on the people least likely to walk like that. Put your friend on the door, your dad through it, or your dog strut-totally in.','2026 版 pimp walk 是「让别人替你走出这一步」，所以最适合那些最不可能这么走的人。朋友拉门、你爸进场、或者你的狗大摇大摆走进来。')],
   ] as const;
   const steps = PIMPWALK_HOW_TO_STEPS.map((step) => [zh ? step.name.zh : step.name.en, zh ? step.text.zh : step.text.en] as const);
-  const faq = PIMPWALK_FAQ[zh ? 'zh' : 'en'];
+  const faq = appendGuaranteeFaq(PIMPWALK_FAQ[zh ? 'zh' : 'en'], zh);
   const quickAnswers = [
     [t('What is it?', '这是什么？'), t('A 15-second TikTok scene from 17 October 2026: a friend holds the shop door, someone pimp-walks in low and slow, then rises into the close-up. The breakout clip passed 592K plays.','2026 年 10 月 17 日起的 15 秒 TikTok 场景：朋友拉住店门，有人低慢 pimp walk 进场，起身给特写。最火一条播放破 59 万。')],
     [t('How do I make one?', '怎么做？'), t('Two photos, one of three doorway clips, four steps — the video generates in the browser, no app.','两张照片、三条门口片段选一、四步搞定——浏览器直接生成，不用装 App。')],

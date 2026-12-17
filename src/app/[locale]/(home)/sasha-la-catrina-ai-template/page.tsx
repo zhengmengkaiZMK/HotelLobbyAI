@@ -1,3 +1,4 @@
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { setRequestLocale } from 'next-intl/server';
 
 import { envConfigs } from '@/config';
@@ -81,7 +82,7 @@ export default async function SashaLaCatrinaTemplatePage({
   const creditsPerUsd = await getCreditsPerUsdFromConfigs();
   const videoCosts = getVideoCostTable(await getAllConfigs());
   const pageUrl = zh ? `${envConfigs.app_url}/zh/${TEMPLATE_PATH}` : `${envConfigs.app_url}/${TEMPLATE_PATH}`;
-  const faq = getSashaLaCatrinaFaq(zh, { videoCosts, creditsPerUsd });
+  const faq = appendGuaranteeFaq(getSashaLaCatrinaFaq(zh, { videoCosts, creditsPerUsd }), zh);
 
   const faqJsonLd = {
     '@context': 'https://schema.org',

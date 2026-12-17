@@ -1,3 +1,4 @@
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { setRequestLocale } from 'next-intl/server';
 
 import { envConfigs } from '@/config';
@@ -78,7 +79,7 @@ export default async function HussHussHussAiTemplatePage({
   const zh = locale === 'zh';
   const creditsPerUsd = await getCreditsPerUsdFromConfigs();
   const videoCosts = getVideoCostTable(await getAllConfigs());
-  const faq = HUSS_HUSS_HUSS_FAQ[zh ? 'zh' : 'en'];
+  const faq = appendGuaranteeFaq(HUSS_HUSS_HUSS_FAQ[zh ? 'zh' : 'en'], zh);
 
   const faqJsonLd = {
     '@context': 'https://schema.org',

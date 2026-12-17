@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowRight, Flame, Maximize, Mic, Play, Smartphone, Users, Video } from 'lucide-react';
 import { useLocale } from 'next-intl';
@@ -48,7 +49,7 @@ export function Bulin47Home({ creditsPerUsd = 12, videoCosts = getVideoCostTable
     [Smartphone, t('Vertical, ready to post','竖屏，拿去就能发'), t('Opens on 9:16. Add the trend sound in TikTok or Reels so the post sits with the rest of the format.','默认 9:16。发到 TikTok 或 Reels 时加上热梗原声，帖子才会进同一条趋势。')],
   ] as const;
   const steps = BULIN_HOW_TO_STEPS.map((step) => [zh ? step.name.zh : step.name.en, zh ? step.text.zh : step.text.en] as const);
-  const faq = getBulin47Faq(zh, { videoCosts, creditsPerUsd });
+  const faq = appendGuaranteeFaq(getBulin47Faq(zh, { videoCosts, creditsPerUsd }), zh);
   const howToJsonLd = buildHowToJsonLdFromSteps({
     name: t('How to make a Bulin 47 AI video', '如何制作 Bulin 47 AI 视频'),
     description: t('Upload one photo on ViralReel, generate a fictional street-freestyle clip, download the MP4, then add the trend sound and the AI label on TikTok, Reels, or Shorts.', '在 ViralReel 上传一张照片，生成虚构的街头 freestyle，下载 MP4，再在 TikTok、Reels 或 Shorts 上加上热梗原声和 AI 标注。'),

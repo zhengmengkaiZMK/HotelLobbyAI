@@ -1,4 +1,5 @@
 import { templateHowMuchAnswer, type MonthlyPricing } from '@/shared/lib/pricing-copy';
+import { GUARANTEE_FAQ_EN, GUARANTEE_FAQ_ZH } from '@/shared/lib/faq-guarantee';
 
 // Shared FAQ content for the Hotel Lobby template page.
 // Single source of truth used by the visible FAQ and the FAQPage JSON-LD.
@@ -85,10 +86,11 @@ export function getViralFaqPairs(
   zh: boolean,
   pricing: ViralFaqPricing = defaultPricing
 ): [string, string][] {
-  return FAQ_ENTRIES.map((entry) => [
+  const pairs: [string, string][] = FAQ_ENTRIES.map((entry) => [
     zh ? entry.q.zh : entry.q.en,
     zh ? entry.a(pricing).zh : entry.a(pricing).en,
-  ]);
+  ] as [string, string]);
+  return [...pairs, zh ? GUARANTEE_FAQ_ZH : GUARANTEE_FAQ_EN];
 }
 
 export function buildViralFaqJsonLd(
@@ -97,10 +99,17 @@ export function buildViralFaqJsonLd(
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: FAQ_ENTRIES.map((entry) => ({
-      '@type': 'Question',
-      name: entry.q.en,
-      acceptedAnswer: { '@type': 'Answer', text: entry.a(pricing).en },
-    })),
+    mainEntity: [
+      ...FAQ_ENTRIES.map((entry) => ({
+        '@type': 'Question',
+        name: entry.q.en,
+        acceptedAnswer: { '@type': 'Answer', text: entry.a(pricing).en },
+      })),
+      {
+        '@type': 'Question',
+        name: GUARANTEE_FAQ_EN[0],
+        acceptedAnswer: { '@type': 'Answer', text: GUARANTEE_FAQ_EN[1] },
+      },
+    ],
   };
 }

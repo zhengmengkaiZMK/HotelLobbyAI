@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowRight, Flame, Maximize, Play, Smartphone, Trophy, Users, Video } from 'lucide-react';
 import { useLocale } from 'next-intl';
@@ -52,7 +53,7 @@ export function OzilGoalHome({ creditsPerUsd = 12, videoCosts = getVideoCostTabl
     [t('Set ratio, resolution, length','选画幅、清晰度和时长'), t('9:16 is the default. Length goes up to 15 seconds. The credit cost updates before you generate.','默认 9:16。时长最长 15 秒。积分会在你点生成之前按选项更新。')],
     [t('Download and post','下载并发布'), t('Export the MP4, then add a trend sound in TikTok, Reels, or Shorts and label the post as AI where the app asks.','导出 MP4，再到 TikTok、Reels 或 Shorts 里加上热梗音频，并按平台要求标注 AI。')],
   ];
-  const faq = OZIL_FAQ[zh ? 'zh' : 'en'];
+  const faq = appendGuaranteeFaq(OZIL_FAQ[zh ? 'zh' : 'en'], zh);
   const howToJsonLd = buildHowToJsonLdFromSteps({
     name: t('How to make an Ozil Goal video', '如何制作 Ozil Goal 视频'),
     description: t('From one photo to a vertical clip in about a minute — no app, no editor.', '一张照片到一条竖屏视频大约一分钟——不用装 App，不用会剪辑。'),

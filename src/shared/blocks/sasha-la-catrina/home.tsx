@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowRight, Clock, Flame, ImagePlus, Music, Play, Sparkles, Users, Video } from 'lucide-react';
 import { useLocale } from 'next-intl';
@@ -51,7 +52,7 @@ export function SashaLaCatrinaHome({ creditsPerUsd = 12, videoCosts = getVideoCo
     [Clock, t('5-15 seconds, vertical, peak-ready', '5-15 秒，竖屏，正当时'), t('Each sample keeps its own length — 5, 10 or 15 seconds — and exports vertical 9:16 with no watermark on paid plans. The wave peaks on Día de Muertos.','每个样本保留自己的时长——5、10 或 15 秒——竖屏 9:16 导出，付费方案无水印。浪潮正值亡灵节峰值。')],
   ] as const;
   const steps = SASHA_LA_CATRINA_HOW_TO_STEPS.map((step) => [zh ? step.name.zh : step.name.en, zh ? step.text.zh : step.text.en] as const);
-  const faq = getSashaLaCatrinaFaq(zh, { videoCosts, creditsPerUsd });
+  const faq = appendGuaranteeFaq(getSashaLaCatrinaFaq(zh, { videoCosts, creditsPerUsd }), zh);
   const howToJsonLd = buildHowToJsonLdFromSteps({
     name: t('How to make a Catrina AI video', '如何制作 Catrina AI 视频'),
     description: t('Pick a reveal on ViralReel, upload one photo, download the 5-15 second vertical MP4, then post with the trend sound and the AI label.', '在 ViralReel 选一个变身，上传一张照片，下载 5-15 秒竖屏 MP4，再配上趋势原声和 AI 标注发布。'),

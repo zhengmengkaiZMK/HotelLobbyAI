@@ -1,3 +1,4 @@
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { setRequestLocale } from 'next-intl/server';
 
 import { envConfigs } from '@/config';
@@ -78,7 +79,7 @@ export default async function NeverLetHerPayAiTemplatePage({
   const zh = locale === 'zh';
   const creditsPerUsd = await getCreditsPerUsdFromConfigs();
   const videoCosts = getVideoCostTable(await getAllConfigs());
-  const faq = NEVER_LET_HER_PAY_FAQ[zh ? 'zh' : 'en'];
+  const faq = appendGuaranteeFaq(NEVER_LET_HER_PAY_FAQ[zh ? 'zh' : 'en'], zh);
 
   const faqJsonLd = {
     '@context': 'https://schema.org',

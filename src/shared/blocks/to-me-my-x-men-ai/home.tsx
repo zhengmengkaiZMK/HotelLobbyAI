@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import { appendGuaranteeFaq } from '@/shared/lib/faq-guarantee';
 import { useEffect, type CSSProperties, type ReactNode } from 'react';
 import { ArrowRight, Check, Flame, Music, Play, Sparkles, Users, Video } from 'lucide-react';
 import { useLocale } from 'next-intl';
@@ -45,7 +46,7 @@ export function ToMeMyXMenAiHome({ creditsPerUsd = 12, videoCosts = getVideoCost
     [Video, t('Friends, teammates, even cats', '朋友、队友、甚至猫都能上'), t('The AI follows the faces in your photos. The most-shared versions recast the call with football clubs and friend groups — and the pet editions give the leader a tuna-can visor while the whole squad is cats or dogs.', 'AI 跟随照片里的脸。传播最广的版本用足球俱乐部和朋友圈重排召集令——宠物版给队长戴上金枪鱼罐头面罩，整支队伍全是猫猫狗狗。')],
   ] as const;
   const steps = XMEN_HOW_TO_STEPS.map((step) => [zh ? step.name.zh : step.name.en, zh ? step.text.zh : step.text.en] as const);
-  const faq = XMEN_FAQ[zh ? 'zh' : 'en'];
+  const faq = appendGuaranteeFaq(XMEN_FAQ[zh ? 'zh' : 'en'], zh);
   const howToJsonLd = buildHowToJsonLdFromSteps({
     name: t('How to make a To Me My X-Men AI video', '如何制作 To Me My X-Men AI 视频'),
     description: t('Upload your photo into the caller slot and up to six friends into the hero slots, keep the fixed 15-second 9:16 settings, generate the rally-call clip, and download the MP4.', '把你的照片传进召集者位、最多六位朋友传进英雄位，保持固定 15 秒 9:16 设置，生成召集令视频，下载 MP4。'),
