@@ -1,5 +1,6 @@
 import { md5 } from '@/shared/lib/hash';
 import { respData, respErr } from '@/shared/lib/resp';
+import { fixNonSquarePixelAspect } from '@/shared/lib/video-pixel-aspect';
 import { getStorageService } from '@/shared/services/storage';
 import { getUserInfo } from '@/shared/models/user';
 
@@ -35,7 +36,18 @@ export async function POST(req: Request) {
     }
 
     const storageService = await getStorageService();
-    const body = new Uint8Array(await file.arrayBuffer());
+    let body = new Uint8Array(await file.arrayBuffer());
+
+    // Some phones/editors produce videos with near-square pixel aspect ratios
+    // (e.g. SAR 1216:1215) which fal's Kling endpoints reject with
+    // input_value_error "Video has non-square pixels". Rewrite the pasp box
+    // to 1:1 in place before hashing/storing (no re-encode needed).
+    const aspectFix = fixNonSquarePixelAspect(body);
+    body = aspectFix.body;
+    if (aspectFix.fixed) {
+      console.log('[API] normalized non-square pixel aspect ratio for uploaded video');
+    }
+
     const key = `video/reference/${md5(body)}.${ext}`;
 
     // dedupe by content hash — same video reuses the existing URL
