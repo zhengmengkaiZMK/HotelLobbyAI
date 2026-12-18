@@ -79,7 +79,12 @@ export async function prepareVideoShare(task: ShareTask, hint?: { family: string
       templateName: hint?.name ?? '',
       templateSlug: hint?.path ?? '',
       aspectRatio,
-      enabled: false,
+      // Share links are enabled as soon as the share record is created so the
+      // generator can show the platform share buttons right after a video
+      // finishes (product decision 2026-12-18: no explicit "create link"
+      // click). The owner can still revoke via My generations; revoked
+      // (existing disabled) records are never re-enabled by this default.
+      enabled: true,
       createdAt: new Date(),
       updatedAt: new Date(),
     }).onConflictDoNothing().returning();
