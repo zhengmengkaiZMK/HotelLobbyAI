@@ -48,6 +48,7 @@ const staticRoutes = [
   { path: bobPath, priority: 0.9, changeFrequency: 'weekly' as const },
   { path: gtaIntroPath, priority: 0.9, changeFrequency: 'weekly' as const },
   { path: '/elf-on-the-shelf-ai', priority: 0.9, changeFrequency: 'weekly' as const },
+  { path: '/olivia-la-flaca-2-ai', priority: 0.9, changeFrequency: 'weekly' as const },
   { path: '/wow-you-can-really-dance-ai', priority: 0.9, changeFrequency: 'weekly' as const },
   { path: '/to-me-my-x-men-ai', priority: 0.9, changeFrequency: 'weekly' as const },
   { path: '/headbop-ai', priority: 0.9, changeFrequency: 'weekly' as const },

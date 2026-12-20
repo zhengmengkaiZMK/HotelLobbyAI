@@ -36,6 +36,20 @@ export interface TrendingTemplate {
 
 export const TRENDING_TEMPLATES: TrendingTemplate[] = [
   {
+    id: 'olivia-la-flaca-2-ai',
+    name: ['Olivia La Flaca 2 AI', 'Olivia La Flaca 2 AI 派对接管'],
+    pitch: [
+      'The party swap behind "DMX (Olivia La Flaka Pt. 2)": one handheld take in a white room, red cups everywhere — your face on the singer, your friends all around, from up to six photos.',
+      '《DMX (Olivia La Flaka Pt. 2)》背后的派对接管：白房间一条手持长镜头、人人举红杯——你当主唱，朋友围满场，最多六张照片。',
+    ],
+    href: '/olivia-la-flaca-2-ai',
+    colors: ['#fca5a5', '#7f1d1d'],
+    badge: 'hot',
+    vibes: ['meme'],
+    poster: '/templates/olivia-la-flaca-2-poster.jpg',
+    video: '/templates/olivia-la-flaca-2.mp4',
+  },
+  {
     id: 'headbop-ai',
     name: ['Headbop AI', 'Headbop AI 双人点头'],
     pitch: [
