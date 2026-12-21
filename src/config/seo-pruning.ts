@@ -354,12 +354,15 @@ export const ZH_NOINDEX_TEMPLATE_PATHS: readonly string[] = [
 ];
 
 /**
- * B 组瘦身（2026-12-21）：这两条 301 并入英文博客。目标是英文博客页，
+ * B 组瘦身（2026-12-21）：这些 301 并入英文博客。目标是英文博客页，
  * 不在 ZH_NOINDEX_TEMPLATE_PATHS 里，但 /zh/ 命中时同样按用户要求丢弃
  * locale 前缀、直达英文页，避免继续给中文长尾页导权重。
+ * cap-cut / capcut-template 是并入 capcut 对照博客的两条旧拼写别名。
  */
 export const SEO_REDIRECTS_ZH_TO_EN: readonly string[] = [
+  'fancy-cafe-cap-cut',
   'fancy-cafe-capcut',
+  'fancy-cafe-capcut-template',
   'fancy-cafe-sound',
 ];
 
