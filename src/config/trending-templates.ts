@@ -36,6 +36,20 @@ export interface TrendingTemplate {
 
 export const TRENDING_TEMPLATES: TrendingTemplate[] = [
   {
+    id: 'snapchat-recap-2026-ai',
+    name: ['Snapchat Recap 2026 AI', 'Snapchat Recap 2026 AI 年度回顾'],
+    pitch: [
+      'The year-end avatar wave behind the official Recap: your 3D avatar waves on a white stage, four friends walk in, the group poses — from up to five photos in a fixed 10-second take.',
+      '官方 Recap 带动的年末头像浪潮：你的 3D 头像在白舞台上挥手，四位朋友陆续入场，全班合影——最多五张照片，固定 10 秒。',
+    ],
+    href: '/snapchat-recap-2026-ai',
+    colors: ['#fef08a', '#a16207'],
+    badge: 'hot',
+    vibes: ['meme', 'couples'],
+    poster: '/templates/snap-recap-2026-poster.jpg',
+    video: '/templates/snap-recap-2026.mp4',
+  },
+  {
     id: 'olivia-la-flaca-2-ai',
     name: ['Olivia La Flaca 2 AI', 'Olivia La Flaca 2 AI 派对接管'],
     pitch: [

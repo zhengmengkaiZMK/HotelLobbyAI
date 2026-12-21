@@ -26,6 +26,7 @@ import './home.css';
 // ozil, hotel) are still listed in the footer links and on the homepage
 // trending hub.
 const TRENDING_NAV_ORDER = [
+  'snapchat-recap-2026-ai',
   'olivia-la-flaca-2-ai',
   'headbop-ai',
   'waterfall-bob-haircut',

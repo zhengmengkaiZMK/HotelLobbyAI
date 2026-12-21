@@ -68,6 +68,11 @@ export function ViralFooter() {
       label: ['Elf on the Shelf AI', 'Elf on the Shelf AI 床边精灵'],
     },
     {
+      href: '/snapchat-recap-2026-ai',
+      label: ['Snapchat Recap 2026 AI', 'Snapchat Recap 2026 AI 年度回顾'],
+      chips: [{ href: '/blog/how-to-make-snapchat-recap-2026-ai-video', label: [t('How-to', '教程'), t('How-to', '教程')] }],
+    },
+    {
       href: '/olivia-la-flaca-2-ai',
       label: ['Olivia La Flaca 2 AI', 'Olivia La Flaca 2 AI 派对接管'],
       chips: [{ href: '/blog/how-to-make-olivia-la-flaca-2-ai-video', label: [t('How-to', '教程'), t('How-to', '教程')] }],
