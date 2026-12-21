@@ -807,8 +807,6 @@ const nextConfig = {
       ['/fancy-cafe-no-seedance', '/first-time-in-a-fancy-cafe-ai-template'],
       ['/seedance-fancy-cafe', '/first-time-in-a-fancy-cafe-ai-template'],
       ['/fancy-cafe-no-capcut', '/fancy-cafe-without-capcut'],
-      ['/fancy-cafe-cap-cut', '/fancy-cafe-capcut'],
-      ['/fancy-cafe-capcut-template', '/fancy-cafe-capcut'],
       ['/kevkevkiwi-cafe', '/first-time-in-a-fancy-cafe-ai-template'],
       ['/kevin-winnik-fancy-cafe', '/first-time-in-a-fancy-cafe-ai-template'],
       ['/kevkevkiwi-first-time-in-a-fancy-cafe', '/first-time-in-a-fancy-cafe-ai-template'],

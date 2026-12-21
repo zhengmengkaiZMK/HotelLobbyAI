@@ -3,7 +3,7 @@ import { getSessionCookie } from 'better-auth/cookies';
 import createIntlMiddleware from 'next-intl/middleware';
 
 import { routing } from '@/core/i18n/config';
-import { getPruneDecision } from '@/config/seo-pruning';
+import { getPruneDecision, redirectDropsLocalePrefix } from '@/config/seo-pruning';
 
 const intlMiddleware = createIntlMiddleware(routing);
 
@@ -85,12 +85,18 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
 
   // Content pruning. Runs before i18n so retired URLs never render, never hit
   // ISR, and never cost a worker invocation on a full page.
-  const prune = getPruneDecision(barePath.replace(/^\//, ''));
+  const pruneKey = barePath.replace(/^\//, '');
+  const prune = getPruneDecision(pruneKey);
   if (prune) {
     if (prune.type === 'redirect') {
       const target = new URL(request.url);
+      // zh 命中指向 noindex 主模板（或英文直达名单）的跳转时不保留前缀，
+      // 单跳 301 直达英文保留页；其余系列的 zh 跳转维持原有逻辑。
+      const dropPrefix = redirectDropsLocalePrefix(pruneKey, prune.to);
       const prefix =
-        hasLocale && firstSegment !== routing.defaultLocale
+        hasLocale &&
+        firstSegment !== routing.defaultLocale &&
+        !dropPrefix
           ? `/${firstSegment}`
           : '';
       // Empty target = the homepage (keep the locale prefix without a slug).
