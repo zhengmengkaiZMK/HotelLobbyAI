@@ -5,7 +5,7 @@ import type { MetadataRoute } from 'next';
 
 import { absoluteSiteUrl } from '@/config/site-url';
 import { defaultLocale, locales } from '@/config/locale';
-import { isPrunedPath } from '@/config/seo-pruning';
+import { isPrunedPath, ZH_NOINDEX_TEMPLATE_PATHS } from '@/config/seo-pruning';
 import { BABA_LONG_TAIL_ROUTES } from '@/shared/blocks/baba-dance/long-tails';
 import { BICEP_HEART_LONG_TAIL_ROUTES } from '@/shared/blocks/bicep-heart/long-tails';
 import { BBY_LONG_TAIL_ROUTES } from '@/shared/blocks/bby-wow/long-tails';
@@ -123,6 +123,10 @@ function localePath(locale: string, path: string): string {
 // static pages: omit lastmod entirely — regenerating it at deploy time would
 // stamp every unchanged page as "modified now", which engines distrust and
 // ignore; blog posts below keep their real created_at timestamps
+// 中文主模板 noindex（方案 A，2026-12-21 用户要求）：页面保持 200 可访问，
+// 但 robots noindex,follow 并从 sitemap 移除，避免混合信号。英文页保留。
+// 路径表收敛在 config/seo-pruning.ts（跳转判定也用它决定 /zh/ 是否保留前缀）。
+
 function staticEntries(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
   for (const locale of locales) {
@@ -130,6 +134,8 @@ function staticEntries(): MetadataRoute.Sitemap {
       // 410/301 pages stay out of the sitemap: listing a URL we answer with
       // Gone or Redirect is a contradictory signal. See config/seo-pruning.
       if (isPrunedPath(route.path)) continue;
+      // noindex 的中文主模板同样不进 sitemap
+      if (locale === 'zh' && ZH_NOINDEX_TEMPLATE_PATHS.includes(route.path)) continue;
       const url = localePath(locale, route.path);
       if (!url.startsWith('https://') && !url.startsWith('http://localhost')) continue;
       entries.push({

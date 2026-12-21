@@ -20,9 +20,9 @@ export const FANCY_CAFE_HOW_TO_STEPS: readonly FancyCafeHowToStep[] = [
     },
   },
   {
-    name: { en: 'Set ratio and length', zh: '选画幅和时长' },
+    name: { en: 'Confirm 9:16, the fixed 15-second length, and the credits', zh: '选画幅和时长' },
     text: {
-      en: 'Trend posts are vertical, so the page opens on 9:16 and the length is fixed at 15 seconds — the full scene from the perch to the climb-down. Read the credit cost shown before you generate. The result is a new fan-style scene, not a copy of the original TikTok.',
+      en: 'The trend posts are vertical, so the page opens on 9:16 and the length is fixed at 15 seconds — there is no length to choose. Read the credit cost shown before you generate. The result is a new fan-style scene, not a copy of the original TikTok.',
       zh: '趋势原帖都是竖屏，页面默认 9:16，时长固定 15 秒——从坐上桌子到爬下来的完整一幕。生成前先看清页面上的积分。成片是一条新的粉丝向场景，不是原始 TikTok 的拷贝。',
     },
   },

@@ -188,7 +188,7 @@ export function ViralFooter() {
       href: '/charlie-brown-christmas-ai-template',
       label: ['Charlie Brown Christmas', '查理布朗圣诞节'],
       chips: [
-        { href: '/charlie-brown-christmas-filter', label: [t('Filter', '滤镜'), t('Filter', '滤镜')] },
+        { href: '/blog/charlie-brown-christmas-filter-vs-capcut', label: [t('Filter', '滤镜'), t('Filter', '滤镜')] },
       ],
     },
     {

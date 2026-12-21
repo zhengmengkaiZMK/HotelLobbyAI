@@ -170,6 +170,13 @@ export const SEO_REDIRECTS: Readonly<Record<string, string>> = {
   'charlie-brown-christmas-filter': 'charlie-brown-christmas-ai-template',
   'charlie-brown-christmas-generator': 'charlie-brown-christmas-ai-template',
   'charlie-brown-christmas-meme': 'charlie-brown-christmas-ai-template',
+  // B 组瘦身（2026-12-21）：6 条同义长尾并入主模板，中英同 slug 一并 301
+  'charlie-brown-christmas-from-photo': 'charlie-brown-christmas-ai-template',
+  'charlie-brown-christmas-how-to': 'charlie-brown-christmas-ai-template',
+  'charlie-brown-christmas-original': 'charlie-brown-christmas-ai-template',
+  'charlie-brown-christmas-without-capcut': 'charlie-brown-christmas-ai-template',
+  'charlie-brown-christmas-without-kling': 'charlie-brown-christmas-ai-template',
+  'make-charlie-brown-christmas-ai': 'charlie-brown-christmas-ai-template',
   'charlie-wilson-outstanding-ai': 'tiny-desk-outstanding-ai-template',
   'charlie-wilson-tiny-desk-ai': 'tiny-desk-outstanding-ai-template',
   'charme-dance-ai': 'pedra-do-sal-ai-template',
@@ -197,6 +204,23 @@ export const SEO_REDIRECTS: Readonly<Record<string, string>> = {
   'fancy-cafe-meme': 'first-time-in-a-fancy-cafe-ai-template',
   'fancy-cafe-song': 'first-time-in-a-fancy-cafe-ai-template',
   'fancy-cafe-template': 'first-time-in-a-fancy-cafe-ai-template',
+  // B 组瘦身（2026-12-21）：9 条同义长尾并入主模板；sound/capcut 两条并入
+  // 已有的对应博客；中英同 slug 一并 301
+  'fancy-cafe-best': 'first-time-in-a-fancy-cafe-ai-template',
+  // 旧拼写别名此前指向即将合并的 fancy-cafe-capcut（现为两跳）；拉直为
+  // 单跳 301 直达英文对照博客（2026-12-21）
+  'fancy-cafe-cap-cut': 'blog/fancy-cafe-capcut-vs-viralreel',
+  'fancy-cafe-capcut': 'blog/fancy-cafe-capcut-vs-viralreel',
+  'fancy-cafe-capcut-template': 'blog/fancy-cafe-capcut-vs-viralreel',
+  'fancy-cafe-chatgpt': 'first-time-in-a-fancy-cafe-ai-template',
+  'fancy-cafe-how-to': 'first-time-in-a-fancy-cafe-ai-template',
+  'fancy-cafe-kling': 'first-time-in-a-fancy-cafe-ai-template',
+  'fancy-cafe-prompt': 'first-time-in-a-fancy-cafe-ai-template',
+  'fancy-cafe-seedance': 'first-time-in-a-fancy-cafe-ai-template',
+  'fancy-cafe-sound': 'blog/fancy-cafe-song-oh-yeah',
+  'first-time-at-a-fancy-cafe': 'first-time-in-a-fancy-cafe-ai-template',
+  'kevkevkiwi-fancy-cafe': 'first-time-in-a-fancy-cafe-ai-template',
+  'make-fancy-cafe-ai': 'first-time-in-a-fancy-cafe-ai-template',
   'first-time-in-a-fancy-cafe-ai-video': 'first-time-in-a-fancy-cafe-ai-template',
   'first-time-in-a-fancy-cafe-original': 'first-time-in-a-fancy-cafe-ai-template',
   'first-time-in-a-fancy-cafe-tiktok': 'first-time-in-a-fancy-cafe-ai-template',
@@ -319,6 +343,41 @@ export const SEO_REDIRECTS: Readonly<Record<string, string>> = {
 };
 
 const goneSet = new Set(SEO_GONE_SLUGS);
+
+/**
+ * noindex 的中文主模板（方案 A，2026-12-21 用户要求）：/zh/ 路径保持 200 可
+ * 访问，但 robots noindex,follow 且移出 sitemap。sitemap 与跳转判定共用此表。
+ */
+export const ZH_NOINDEX_TEMPLATE_PATHS: readonly string[] = [
+  '/charlie-brown-christmas-ai-template',
+  '/first-time-in-a-fancy-cafe-ai-template',
+];
+
+/**
+ * B 组瘦身（2026-12-21）：这些 301 并入英文博客。目标是英文博客页，
+ * 不在 ZH_NOINDEX_TEMPLATE_PATHS 里，但 /zh/ 命中时同样按用户要求丢弃
+ * locale 前缀、直达英文页，避免继续给中文长尾页导权重。
+ * cap-cut / capcut-template 是并入 capcut 对照博客的两条旧拼写别名。
+ */
+export const SEO_REDIRECTS_ZH_TO_EN: readonly string[] = [
+  'fancy-cafe-cap-cut',
+  'fancy-cafe-capcut',
+  'fancy-cafe-capcut-template',
+  'fancy-cafe-sound',
+];
+
+/**
+ * /zh/ 命中 301 时是否丢弃 locale 前缀、单跳直达英文保留页。
+ * 两种情况生效：目标本身是 noindex 的中文主模板（所有指向这两个主模板的
+ * 跳转，含 B 组 17 条与本轮之前已有的旧条目），或 key 在英文直达名单里。
+ * 目标可收录的跳转（其他系列）不受影响，仍保留 /zh/ 前缀。
+ */
+export function redirectDropsLocalePrefix(key: string, to: string): boolean {
+  return (
+    ZH_NOINDEX_TEMPLATE_PATHS.includes(`/${to}`) ||
+    SEO_REDIRECTS_ZH_TO_EN.includes(key)
+  );
+}
 
 export type PruneDecision =
   | { type: 'gone' }
