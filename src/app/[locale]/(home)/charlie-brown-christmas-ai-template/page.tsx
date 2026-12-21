@@ -40,18 +40,17 @@ export async function generateMetadata({
       ? `${envConfigs.app_url}/zh/charlie-brown-christmas-ai-template`
       : `${envConfigs.app_url}/charlie-brown-christmas-ai-template`;
   const enUrl = `${envConfigs.app_url}/charlie-brown-christmas-ai-template`;
-  const zhUrl = `${envConfigs.app_url}/zh/charlie-brown-christmas-ai-template`;
+  const zhNoindex = locale === 'zh';
   return {
     title: m.title,
     description: m.description,
     keywords: m.keywords,
+    // 中文主模板退出搜索（方案 A）：noindex,follow，页面保持 200 可访问
+    ...(zhNoindex ? { robots: { index: false as const, follow: true as const } } : {}),
     alternates: {
       canonical,
-      languages: {
-        en: enUrl,
-        zh: zhUrl,
-        'x-default': enUrl,
-      },
+      // 中文页 noindex 后不再输出指向它的 hreflang，避免引导抓取不收录页
+      ...(zhNoindex ? {} : { languages: { en: enUrl, 'x-default': enUrl } }),
     },
     openGraph: {
       type: 'website' as const,
