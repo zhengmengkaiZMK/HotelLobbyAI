@@ -13,9 +13,9 @@ export const revalidate = 300;
 
 const META = {
   en: {
-    title: 'Tiny Desk Outstanding AI Template – Make the Viral Tiny Desk Concert Video',
+    title: 'Tiny Desk Outstanding AI Template – Six Sets, Three Photo Slots, 15s Vertical',
     description:
-      'Fan parody of the Tiny Desk Outstanding trend. Six sets — All-Loss Coaches, Cowboys Legends, NFC East Band, Rams Band, Spurs Big Men, and Uncle Charlie. Three photo slots: Center Lead, Left Role, Right Role. Not affiliated with NPR, Tiny Desk, Charlie Wilson, or the Gap Band.',
+      'Fan parody of the Tiny Desk Outstanding trend. Choose one of six sets, upload photos for the Center Lead, Left Role, and Right Role slots, and generate a 15-second vertical 9:16 MP4 in the browser — no prompt. Credits show before you generate. Not affiliated with NPR, Tiny Desk, Charlie Wilson, or the Gap Band.',
     keywords:
       'tiny desk outstanding, tiny desk outstanding ai, tiny desk outstanding template, tiny desk outstanding ai video, tiny desk concert ai, tiny desk ai video, nfl tiny desk meme, outstanding gap band ai, college football coaches tiny desk, washed anthem ai video, tiny desk trend',
   },

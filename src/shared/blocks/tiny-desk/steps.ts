@@ -20,9 +20,9 @@ export const TINY_DESK_HOW_TO_STEPS: readonly TinyDeskHowToStep[] = [
     },
   },
   {
-    name: { en: 'Set ratio, resolution, and length', zh: '选画幅、清晰度和时长' },
+    name: { en: 'Confirm the specs and the credits', zh: '选画幅、清晰度和时长' },
     text: {
-      en: 'Leave the ratio on 9:16. Choose the resolution and length, and read the credit cost shown before you generate. The result is a new fan-parody clip, not a copy of the NPR concert or the original TikTok.',
+      en: 'Leave the ratio on 9:16 — the clip is fixed at 15 seconds, matching the trend format, so there is no length to choose. Pick the resolution and read the credit cost shown before you generate; on the default table the 15-second clip is 75 credits at 720p. The result is a new fan-parody clip, not a copy of the NPR concert or the original TikTok.',
       zh: '画幅保持 9:16。选好分辨率和时长，先看清页面上的积分再生成。成片是一条新的粉丝向戏仿，不是 NPR 演唱会或原始 TikTok 的拷贝。',
     },
   },
