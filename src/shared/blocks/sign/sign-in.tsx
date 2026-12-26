@@ -20,6 +20,7 @@ import {
 } from '@/shared/components/ui/card';
 import { Input } from '@/shared/components/ui/input';
 import { Label } from '@/shared/components/ui/label';
+import { useAppContext } from '@/shared/contexts/app';
 
 import { SocialProviders } from './social-providers';
 
@@ -39,6 +40,7 @@ export function SignIn({
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
+  const { setUser, fetchUserInfo } = useAppContext();
 
   const isGoogleAuthEnabled = configs.google_auth_enabled === 'true';
   const isGithubAuthEnabled = configs.github_auth_enabled === 'true';
@@ -64,6 +66,19 @@ export function SignIn({
     if (path.startsWith(`/${locale}/`))
       return path.slice(locale.length + 1) || '/';
     return path;
+  };
+
+  const syncSignedInUser = async () => {
+    try {
+      const res: any = await authClient.getSession();
+      const sessionUser = res?.data?.user ?? res?.user ?? null;
+      if (sessionUser) {
+        setUser(sessionUser);
+        fetchUserInfo();
+      }
+    } catch {
+      // The session cookie is already set. The next session check can hydrate the header.
+    }
   };
 
   const handleSignIn = async () => {
@@ -93,9 +108,10 @@ export function SignIn({
           onResponse: (ctx) => {
             // Do NOT reset loading here; navigation may not have completed yet.
           },
-          onSuccess: (ctx) => {
+          onSuccess: async (ctx) => {
             // Google Ads 注册/登录 conversion (deduped per session)
             trackAdsSignupLogin();
+            await syncSignedInUser();
             // Keep loading=true until navigation completes.
           },
           onError: async (e: any) => {
@@ -141,6 +157,7 @@ export function SignIn({
 
               if (signUpResult && !signUpResult.error) {
                 trackAdsSignupLogin();
+                await syncSignedInUser();
                 if (configs.email_verification_enabled === 'true') {
                   const normalizedCallbackUrl = stripLocalePrefix(callbackUrl);
                   const verifyPath = `/verify-email?sent=1&email=${encodeURIComponent(
