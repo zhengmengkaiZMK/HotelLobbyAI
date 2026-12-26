@@ -5,7 +5,7 @@ import { Loader2 } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 
-import { authClient, signIn } from '@/core/auth/client';
+import { authClient, signIn, signUp } from '@/core/auth/client';
 import { Link, useRouter } from '@/core/i18n/navigation';
 import { defaultLocale } from '@/config/locale';
 import { Button } from '@/shared/components/ui/button';
@@ -99,7 +99,7 @@ export function SignInForm({
             setLoading(false);
             router.refresh();
           },
-          onError: (e: any) => {
+          onError: async (e: any) => {
             const status = e?.error?.status;
             if (status === 403) {
               const normalizedCallbackUrl = stripLocalePrefix(callbackUrl);
@@ -116,6 +116,53 @@ export function SignInForm({
               // i18n router will prefix locale automatically; do NOT include locale here.
               router.push(verifyPath);
               return;
+            }
+
+            // If the email does not have an account yet, create it and keep
+            // the user in the same sign-in flow. Existing accounts still fail
+            // normally because Better Auth rejects duplicate sign-ups.
+            if (status === 401) {
+              const autoName =
+                email.split('@')[0].trim().slice(0, 100) || 'User';
+              let signUpResult;
+              try {
+                signUpResult = await signUp.email({
+                  email,
+                  password,
+                  name: autoName,
+                });
+              } catch {
+                signUpResult = null;
+              }
+
+              if (signUpResult && !signUpResult.error) {
+                try {
+                  const res: any = await authClient.getSession();
+                  const freshUser = res?.data?.user ?? res?.user ?? null;
+                  if (freshUser) {
+                    setUser(freshUser);
+                    fetchUserInfo();
+                  }
+                } catch {
+                  // The account is created even if the optional refresh fails.
+                }
+                if (configs.email_verification_enabled === 'true') {
+                  const normalizedCallbackUrl = stripLocalePrefix(callbackUrl);
+                  const verifyPath = `/verify-email?sent=1&email=${encodeURIComponent(
+                    email
+                  )}&callbackUrl=${encodeURIComponent(normalizedCallbackUrl)}`;
+                  void authClient.sendVerificationEmail({
+                    email,
+                    callbackURL: `${base}${normalizedCallbackUrl || '/'}`,
+                  });
+                  router.push(verifyPath);
+                  return;
+                }
+                setIsShowSignModal(false);
+                setLoading(false);
+                router.refresh();
+                return;
+              }
             }
 
             toast.error(e?.error?.message || 'sign in failed');

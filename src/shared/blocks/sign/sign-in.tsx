@@ -5,7 +5,7 @@ import { Loader2 } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 
-import { authClient, signIn } from '@/core/auth/client';
+import { authClient, signIn, signUp } from '@/core/auth/client';
 import { Link, useRouter } from '@/core/i18n/navigation';
 import { defaultLocale } from '@/config/locale';
 import { trackAdsSignupLogin } from '@/shared/lib/ads-conversion';
@@ -98,7 +98,7 @@ export function SignIn({
             trackAdsSignupLogin();
             // Keep loading=true until navigation completes.
           },
-          onError: (e: any) => {
+          onError: async (e: any) => {
             const status = e?.error?.status;
             if (status === 403) {
               const normalizedCallbackUrl = stripLocalePrefix(callbackUrl);
@@ -119,6 +119,43 @@ export function SignIn({
               // i18n router will prefix locale automatically; do NOT include locale here.
               router.push(verifyPath);
               return;
+            }
+
+            // Make first-time email/password access frictionless. Better Auth
+            // intentionally returns the same error for an unknown email and an
+            // invalid password, so a sign-up attempt is safe here: existing
+            // accounts will be rejected by sign-up and keep the original error.
+            if (status === 401) {
+              const autoName =
+                email.split('@')[0].trim().slice(0, 100) || 'User';
+              let signUpResult;
+              try {
+                signUpResult = await signUp.email({
+                  email,
+                  password,
+                  name: autoName,
+                });
+              } catch {
+                signUpResult = null;
+              }
+
+              if (signUpResult && !signUpResult.error) {
+                trackAdsSignupLogin();
+                if (configs.email_verification_enabled === 'true') {
+                  const normalizedCallbackUrl = stripLocalePrefix(callbackUrl);
+                  const verifyPath = `/verify-email?sent=1&email=${encodeURIComponent(
+                    email
+                  )}&callbackUrl=${encodeURIComponent(normalizedCallbackUrl)}`;
+                  void authClient.sendVerificationEmail({
+                    email,
+                    callbackURL: `${base}${normalizedCallbackUrl || '/'}`,
+                  });
+                  router.push(verifyPath);
+                  return;
+                }
+                router.push(callbackUrl);
+                return;
+              }
             }
 
             toast.error(e?.error?.message || 'sign in failed');
