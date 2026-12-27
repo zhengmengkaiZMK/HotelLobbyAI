@@ -68,6 +68,11 @@ export function ViralFooter() {
       label: ['Elf on the Shelf AI', 'Elf on the Shelf AI 床边精灵'],
     },
     {
+      href: '/bad-boys-reggie-scene-ai',
+      label: ['Bad Boys Reggie Scene AI', 'Bad Boys Reggie 门口拷问'],
+      chips: [{ href: '/blog/how-to-make-bad-boys-reggie-scene-ai-video', label: [t('How-to', '教程'), t('How-to', '教程')] }],
+    },
+    {
       href: '/last-christmas-tell-me-when-to-go-ai',
       label: ['Last Christmas Tell Me When to Go AI', 'Last Christmas Tell Me When to Go AI 打碟派对'],
       chips: [{ href: '/blog/how-to-make-last-christmas-tell-me-when-to-go-ai-video', label: [t('How-to', '教程'), t('How-to', '教程')] }],

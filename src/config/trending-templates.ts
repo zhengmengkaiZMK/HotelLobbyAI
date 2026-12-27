@@ -36,6 +36,20 @@ export interface TrendingTemplate {
 
 export const TRENDING_TEMPLATES: TrendingTemplate[] = [
   {
+    id: 'bad-boys-reggie-scene-ai',
+    name: ['Bad Boys Reggie Scene AI', 'Bad Boys 门口拷问'],
+    pitch: [
+      'The Bad Boys II doorway grilling, recast: the man at the door stares, the buddy walks up with a champagne bottle, and Reggie keeps a frozen smile on the porch — the movie\'s own "you at least 30" audio included, from three photos in a fixed 15-second widescreen cut.',
+      '《Bad Boys II》门口拷问换角版：主审死盯、兄弟提着香槟瓶走来、Reggie 在门廊僵着笑脸——含「you at least 30」电影原声，三张照片，固定 15 秒宽银幕。',
+    ],
+    href: '/bad-boys-reggie-scene-ai',
+    colors: ['#f59e0b', '#1c1917'],
+    badge: 'hot',
+    vibes: ['couples', 'meme', 'pets'],
+    poster: '/templates/reggie-poster.jpg',
+    video: '/templates/bad-boys-reggie-scene.mp4',
+  },
+  {
     id: 'last-christmas-tell-me-when-to-go-ai',
     name: ['Last Christmas Tell Me When to Go AI', 'Last Christmas 打碟派对'],
     pitch: [
