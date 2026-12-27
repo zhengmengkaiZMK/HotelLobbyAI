@@ -36,6 +36,20 @@ export interface TrendingTemplate {
 
 export const TRENDING_TEMPLATES: TrendingTemplate[] = [
   {
+    id: 'last-christmas-tell-me-when-to-go-ai',
+    name: ['Last Christmas Tell Me When to Go AI', 'Last Christmas 打碟派对'],
+    pitch: [
+      'The viral holiday DJ party: Wham!\'s "Last Christmas" drops into the hyphy chant "tell me when to go" — you are behind the decks in a red snowflake sweater, a packed shop yells every "go", from up to three photos in a fixed 30-second cut.',
+      '爆火的节日 DJ 派对：《Last Christmas》刚起就被 hyphy 喊麦「tell me when to go」砸进来——你穿红雪花毛衣站上打碟台，满屋人跟着喊，最多三张照片，固定 30 秒。',
+    ],
+    href: '/last-christmas-tell-me-when-to-go-ai',
+    colors: ['#f87171', '#166534'],
+    badge: 'hot',
+    vibes: ['couples', 'dance', 'pets'],
+    poster: '/templates/xmas-tmwg-poster.jpg',
+    video: '/templates/last-christmas-tell-me-when-to-go.mp4',
+  },
+  {
     id: 'snapchat-recap-2026-ai',
     name: ['Snapchat Recap 2026 AI', 'Snapchat Recap 2026 AI 年度回顾'],
     pitch: [
