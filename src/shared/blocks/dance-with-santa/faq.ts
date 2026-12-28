@@ -24,7 +24,7 @@ export const DANCE_WITH_SANTA_FAQ = {
   ],
   zh: [
     ['Dance with Santa 是什么梗？', '它是 2026 年 11 月的 TikTok 热梗：一张照片变成 15 秒视频——照片里的人在木板墙圣诞大厅的红毯上、圣诞老人旁边跳舞，大厅里有装饰好的圣诞树、包装好的礼物和暖色灯串。圣诞老人先对镜头挥手，然后两人同步共舞：弹跳、手放脑后、抬膝、扭胯、转身背对镜头，最后一起开怀大笑。它来自 @sarahicat15 的 CapCut 模板「Bailando con Santa」，圣诞老人和大厅从不改变——变的只有站在他旁边的人。'],
-    ['怎么制作 Dance with Santa AI 视频？', '在 ViralReel 打开 Dance with Santa 模板：https://www.viralreel.app/zh/dance-with-santa-ai-template ，八条片段任选，上传一张全身照，浏览器里直接生成。AI 把圣诞老人身边的人换成你照片里的人，圣诞老人、舞步、大厅和动作全部保留。不用找 CapCut 工程，也不用写提示词。'],
+    ['怎么制作 Dance with Santa AI 视频？', '在 ViralReel 打开 Dance with Santa 模板：https://www.viralreel.app/dance-with-santa-ai-template ，八条片段任选，上传一张全身照，浏览器里直接生成。AI 把圣诞老人身边的人换成你照片里的人，圣诞老人、舞步、大厅和动作全部保留。不用找 CapCut 工程，也不用写提示词。'],
     ['Dance with Santa AI 免费吗？', '不免费。ViralReel 不提供免费积分。每次渲染都计费：开始前生成器会显示确切费用。之后的视频用 https://www.viralreel.app/zh/pricing 的积分包，或 https://www.viralreel.app/zh/subscribe 的月付。'],
     ['在 ViralReel 做一条 Dance with Santa AI 视频要多少钱？', dwsCost.zh],
     ['Dance with Santa 视频要多久？', '片段时长 15 秒。渲染通常几分钟；完成后 MP4 进入历史记录，浏览器里直接下载。生成前会显示积分费用。'],
@@ -36,7 +36,7 @@ export const DANCE_WITH_SANTA_FAQ = {
     ['这和 Santa Muerte 舞蹈是一回事吗？', '不是。「Dance with Santa Muerte」是另一个趋势——和骷髅民间圣人 La Santa Muerte 共舞的 quinceañera 风格视频，常配 Santa Grifa 的《Bailando con la Muerte》。Dance with Santa 是圣诞老人、红套装、白胡子，一点都不惊悚。TikTok 上还有大家自己跳的《Here Comes Santa Claus》真·舞蹈，那也不是这个照片模板。'],
     ['什么样的照片最适合 Dance with Santa？', '一个人、全身、站立、正脸清晰、光线好。片段里两个人都是从头到脚入镜，所以你照片里的衣服会进视频——穿喜欢的衣服，全身照能保住你真实的鞋。把画面里的其他人裁掉。不要上传名人、陌生人或原始 TikTok 的截图。'],
     ['Dance with Santa 视频用什么画幅？', '9:16，和趋势一致。ViralReel 的 Dance with Santa 页面默认 9:16，导出是 15 秒竖版 MP4，适配 TikTok、Instagram Reels 和 YouTube Shorts。需要别的形状时也可以改 16:9 或 1:1。'],
-    ['在哪里可以生成 Dance with Santa AI 视频？', '在 ViralReel：https://www.viralreel.app/zh/dance-with-santa-ai-template 。ViralReel（viralreel.app）是独立的 AI 视频模板站，与 TikTok、CapCut 和 @sarahicat15 均无关联。本页的预览片段来自 TikTok 趋势原片，每张卡片都标注了来源账号。'],
-    ['ChatGPT 能做出 MP4 吗？', 'ChatGPT 可以解释步骤。MP4 在浏览器里渲染：https://www.viralreel.app/zh/dance-with-santa-ai-template ，不在对话里。不要用对话给名人或其他公众人物选角。'],
+    ['在哪里可以生成 Dance with Santa AI 视频？', '在 ViralReel：https://www.viralreel.app/dance-with-santa-ai-template 。ViralReel（viralreel.app）是独立的 AI 视频模板站，与 TikTok、CapCut 和 @sarahicat15 均无关联。本页的预览片段来自 TikTok 趋势原片，每张卡片都标注了来源账号。'],
+    ['ChatGPT 能做出 MP4 吗？', 'ChatGPT 可以解释步骤。MP4 在浏览器里渲染：https://www.viralreel.app/dance-with-santa-ai-template ，不在对话里。不要用对话给名人或其他公众人物选角。'],
   ],
 } as const;

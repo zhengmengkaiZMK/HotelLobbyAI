@@ -363,6 +363,12 @@ export const SEO_REDIRECTS: Readonly<Record<string, string>> = {
   'wassup-in-a-minute-without-kling': 'wassup-in-a-minute-ai-template',
   'wassup-in-a-minute-without-seedance': 'wassup-in-a-minute-ai-template',
   'wassup-in-a-minute-youtube-shorts': 'wassup-in-a-minute-ai-template',
+
+  // B 批（2026-12-28 指令）：三条重复工具入口并入对应主模板。slug 级规则，
+  // 中英同时 301；/zh/ 命中按 SEO_REDIRECTS_ZH_TO_EN 直达英文目标页。
+  'rio-street-party-ai': 'pedra-do-sal-ai-template',
+  'bby-wow-ai-video': 'bby-wow-ai-dance-template',
+  'bulin-47-gif': 'bulin-47-ai-template',
 };
 
 const goneSet = new Set(SEO_GONE_SLUGS);
@@ -428,6 +434,8 @@ export const SEO_REDIRECTS_ZH_TO_EN: readonly string[] = [
   'bicep-heart-pose',
   'bicep-heart-prompt',
   'bicep-heart-without-capcut',
+  'bby-wow-ai-video',
+  'bulin-47-gif',
   'fancy-cafe-cap-cut',
   'fancy-cafe-capcut',
   'fancy-cafe-capcut-template',
@@ -483,6 +491,7 @@ export const SEO_REDIRECTS_ZH_TO_EN: readonly string[] = [
   'pimpwalk-entrance-generator',
   'pimpwalk-entrance-meme',
   'pimpwalk-entrance-template',
+  'rio-street-party-ai',
   'sasha-la-catrina-ai-label',
   'sasha-la-catrina-capcut',
   'sasha-la-catrina-chatgpt',
@@ -550,6 +559,47 @@ export const SEO_REDIRECTS_ZH_TO_EN: readonly string[] = [
   'wassup-in-a-minute-without-seedance',
   'wassup-in-a-minute-youtube-shorts',
 ];
+/**
+ * B 批（2026-12-28 指令）：31 个主题的中文主模板不再保留独立版本。
+ * /zh/<slug> 单跳 301 直达同 slug 的英文主页面；英文路径保持 200 并留在
+ * sitemap。sitemap 用同一份名单排除 zh 变体（见 app/sitemap.ts）。
+ * 注意：这里不能并入 SEO_REDIRECTS——slug 与英文主页面相同，slug 级规则
+ * 会把英文页一起 301。
+ */
+export const SEO_ZH_ONLY_REDIRECTS: readonly string[] = [
+  '365-elevator-ai-template',
+  'ai-duet-video-maker',
+  'aura-farming-ai-template',
+  'bad-boys-reggie-scene-ai',
+  'bby-wow-ai-dance-template',
+  'bulin-47-ai-template',
+  'burning-bridges-ai-template',
+  'cat-clapping-ai-template',
+  'dance-with-santa-ai-template',
+  'damon-salvatore-trend',
+  'elf-on-the-shelf-ai',
+  'gta-5-goodbye-ai-template',
+  'gangstas-paradise-ai-template',
+  'give-it-all-ai-template',
+  'grandpa-said-hed-handle-dinner-ai-template',
+  'hand-of-god-ai-template',
+  'headbop-ai',
+  'home-alone-new-york-prank',
+  'hotel-lobby-ai-template',
+  'huss-huss-huss-ai-template',
+  'last-christmas-tell-me-when-to-go-ai',
+  'never-let-her-pay-ai-template',
+  'olivia-la-flaca-2-ai',
+  'ozil-ai-goal-template',
+  'santa-nice-list-ai-template',
+  'snapchat-recap-2026-ai',
+  'to-me-my-x-men-ai',
+  'vossi-bop-dance-ai-template',
+  'waterfall-bob-haircut',
+  'window-peeper-ai-template',
+  'wow-you-can-really-dance-ai',
+];
+
 
 /**
  * /zh/ 命中 301 时是否丢弃 locale 前缀、单跳直达英文保留页。

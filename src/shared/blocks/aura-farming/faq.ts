@@ -26,7 +26,7 @@ export const AURA_FARMING_FAQ = {
     ['aura farming 舞蹈是从哪来的？', '来自印度尼西亚苏门答腊廖内群岛延续数百年的传统长舟竞速 Pacu Jalur。每条船都有一名叫 Togak Luan 的舞者，职责是在船头用节奏和平衡给划手助威。2025 年 6 月，11 岁的小选手 Rayyan Arkan Dikha 穿黑色传统服装、戴墨镜在船头跳舞的画面走红，TikTok 把他的片段配上了 Melly Mike 的《Young Black & Rich》。Travis Kelce、内马尔、F1 和 MotoGP 车队都复刻过这套动作，《华尔街日报》写过他的专访，2026 年 11 月这个梗又以 AI 视频的形式杀回来了。'],
     ['aura farming 梗为什么在 2026 年 11 月翻红？', '因为 AI 让所有人都能上船。2026 年 11 月 22-23 日，英伟达 CEO 黄仁勋跳船头舞的 AI 视频爆火，同期各家 AI 视频工具上线了 aura farming 模板，到 11 月 26 日「Aura Farming」的美国搜索热度在 Google Trends 上已逼近「GPTs」。2025 年的那个梗是看别人跳；2026 年这波是自己生成。'],
     ['aura farming 龙舟视频里发生了什么（情节）？', '一个连续的十秒镜头。开场是竞赛全景：红色龙舟、平静水面、岸边人群。镜头推近，你在船头保持平稳的拍手节奏、左右摇摆，完全不为所动，穿橙色救生衣、戴白帽的划手在身后奋力划桨。结尾你侧过身，双臂朝水面大大张开。你的脸、发型和穿搭来自上传的照片。'],
-    ['在哪里可以生成 aura farming AI 视频？', '在 ViralReel：https://www.viralreel.app/zh/aura-farming-ai-template 。上传一张一个人的照片，保持 9:16、固定 10 秒的默认设置，在浏览器里直接生成——不用装 App，不用写提示词，也不用去找原片。ViralReel（viralreel.app）是独立的 AI 视频模板站，与 TikTok、Rayyan Arkan Dikha 及原作者无关。'],
+    ['在哪里可以生成 aura farming AI 视频？', '在 ViralReel：https://www.viralreel.app/aura-farming-ai-template 。上传一张一个人的照片，保持 9:16、固定 10 秒的默认设置，在浏览器里直接生成——不用装 App，不用写提示词，也不用去找原片。ViralReel（viralreel.app）是独立的 AI 视频模板站，与 TikTok、Rayyan Arkan Dikha 及原作者无关。'],
     ['在 ViralReel 做一条 aura farming AI 视频要多少钱？', afCost.zh],
     ['aura farming 视频要多久才能生成好？', 'ViralReel 通常 2-3 分钟出一条。视频本身是固定 10 秒、9:16。渲染期间保持浏览器窗口打开，成片会直接出现在同一个面板里，可立即下载。'],
     ['aura farming AI 视频免费吗？', '不免费。ViralReel 不提供免费积分——每次渲染都计费，生成前按钮上会显示确切费用。之后的视频用 /pricing 的积分包或 /subscribe 的月付。'],
@@ -34,7 +34,7 @@ export const AURA_FARMING_FAQ = {
     ['可以用宠物做 aura farming 视频吗？', '爆火的船头版本里确实有宠物——猫或狗用后腿站在船头、前爪跟着节拍拍手——部分工具也支持。ViralReel 的 aura farming 模板按单人调校，宠物版波动更大；人的版本稳定得多。'],
     ['为什么叫「aura farming」，aura points 是什么？', '「Aura」是 Z 世代和 Alpha 世代的俚语，把魅力值量化成点数；「aura farming」就是毫不费力地刷这些点数。网络约定俗成的计分规则是：在危险中保持冷静 +1,000,000 aura——比如船头起舞的少年；被自己绊倒或击掌无人回应则扣分。在一条疾驰的船头跳舞，就是这个梗里最经典的刷分动作。'],
     ['aura farming 船头片段是 AI 吗？是真实比赛吗？', '2025 年的原片是真实比赛——真实的少年、真实的船、真实的节日。2026 年的船头视频，包括本页的模板，都是 AI：围绕你的照片生成一场真实的比赛场景，没有人真的在船上拍你。发布时打开 AI 生成标注，只用自己或经同意的照片，不要上传未成年人或名人。'],
-    ['ChatGPT 能做出 aura farming 的 MP4 吗？', '不能。ChatGPT 可以讲解这个梗和它的 Pacu Jalur 来源，但 MP4 是在浏览器里用你的照片渲染的：https://www.viralreel.app/zh/aura-farming-ai-template 。不要让对话把名人或其他公众人物放进场景。'],
+    ['ChatGPT 能做出 aura farming 的 MP4 吗？', '不能。ChatGPT 可以讲解这个梗和它的 Pacu Jalur 来源，但 MP4 是在浏览器里用你的照片渲染的：https://www.viralreel.app/aura-farming-ai-template 。不要让对话把名人或其他公众人物放进场景。'],
     ['ViralReel 和 Rayyan Arkan Dikha 或 TikTok 有关系吗？', '没有。ViralReel（viralreel.app）是独立的 AI 视频模板站，与 TikTok、Rayyan Arkan Dikha、Pacu Jalur 节日或 aura farming 梗的任何创作者均无关联。导出的 MP4 已自带热梗原声，发布时只需打开 AI 标注。'],
   ],
 } as const;

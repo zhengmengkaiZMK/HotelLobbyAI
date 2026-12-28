@@ -591,7 +591,7 @@ export function pedraLinkGroups(zh: boolean): PedraLinkGroup[] {
         { href: '/pedra-do-sal-meme', label: 'Pedra do Sal meme' },
         { href: '/pedra-do-sal-tiktok', label: 'Pedra do Sal TikTok' },
         { href: '/seu-ze-pedra-do-sal', label: 'Seu Zé Pedra do Sal' },
-        { href: '/rio-street-party-ai', label: 'Rio street party AI' },
+        { href: '/pedra-do-sal-ai-template', label: 'Rio street party AI' },
       ],
     },
     {

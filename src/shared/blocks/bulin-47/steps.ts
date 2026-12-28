@@ -9,7 +9,7 @@ export const BULIN_HOW_TO_STEPS: readonly BulinHowToStep[] = [
     name: { en: 'Upload one photo', zh: '上传一张照片' },
     text: {
       en: 'On ViralReel, open https://www.viralreel.app/bulin-47-ai-template and upload one clear photo of one person you have permission to use. Pick Street Freestyle, Suit Edition, Leopard Print, Night Crowd, Sharp Vest, or Pet Freestyle. JPG, PNG, and WebP work. Skip group shots, sunglasses, and heavy filters — red light hides a dark face.',
-      zh: '在 ViralReel 打开 https://www.viralreel.app/zh/bulin-47-ai-template ，上传一张你有权使用的单人清晰照片。选择街头原版、西装、豹纹、夜场人群、马甲绅士或宠物说唱。支持 JPG、PNG 和 WebP。不要用合照、墨镜或重滤镜——红光会把偏暗的脸压没。',
+      zh: '在 ViralReel 打开 https://www.viralreel.app/bulin-47-ai-template ，上传一张你有权使用的单人清晰照片。选择街头原版、西装、豹纹、夜场人群、马甲绅士或宠物说唱。支持 JPG、PNG 和 WebP。不要用合照、墨镜或重滤镜——红光会把偏暗的脸压没。',
     },
   },
   {

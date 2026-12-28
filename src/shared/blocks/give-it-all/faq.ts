@@ -25,7 +25,7 @@ export const GIVE_IT_ALL_FAQ = {
   ],
   zh: [
     ['Give It All AI 是什么梗？', '它是 2026 年 11 月的 TikTok 热梗：一张照片变成一条视频——照片里的人在 BigXthaPlug《Give It All》From The Block 演出的挂式复古麦克风前说唱，场景是橙红灯光下的爆满影院大厅，人群紧贴在身后。大厅、挂麦、人群从不改变——站在麦克风前的人换成你。'],
-    ['怎么制作 Give It All AI 视频？', '在 ViralReel 打开 Give It All AI 模板：https://www.viralreel.app/zh/give-it-all-ai-template ，七条片段任选，上传一张清晰照片，浏览器里直接生成。AI 把挂麦前的表演者换成你照片里的人，大厅、麦克风、人群和节奏全部保留。不用装 App，也不用写提示词。'],
+    ['怎么制作 Give It All AI 视频？', '在 ViralReel 打开 Give It All AI 模板：https://www.viralreel.app/give-it-all-ai-template ，七条片段任选，上传一张清晰照片，浏览器里直接生成。AI 把挂麦前的表演者换成你照片里的人，大厅、麦克风、人群和节奏全部保留。不用装 App，也不用写提示词。'],
     ['Give It All AI 免费吗？', '不免费。ViralReel 不提供免费积分。每次渲染都计费：开始前生成器会显示确切费用。之后的视频用 https://www.viralreel.app/zh/pricing 的积分包，或 https://www.viralreel.app/zh/subscribe 的月付。'],
     ['在 ViralReel 做一条 Give It All AI 视频要多少钱？', giaCost.zh],
     ['Give It All AI 视频要多久？', '片段时长 15 秒。渲染通常几分钟；完成后 MP4 进入历史记录，浏览器里直接下载。生成前会显示积分费用。'],
@@ -38,7 +38,7 @@ export const GIVE_IT_ALL_FAQ = {
     ['什么样的照片最适合 Give It All AI？', '一张照片一个成年人，正脸清晰，胸口以上或全身，光线好，不戴墨镜、没有手遮脸。你照片里的衣服就是你的舞台装——BigXthaPlug 的灰帽、丹宁夹克和冰链是他的。避免合影、截图、重度滤镜和名人脸（包括印在衣服上的）。'],
     ['Give It All AI 视频用什么画幅？', '9:16，和趋势一致。ViralReel 的 Give It All AI 页面默认 9:16，导出是 15 秒竖版 MP4，适配 TikTok、Instagram Reels 和 YouTube Shorts。需要别的形状时也可以改 16:9 或 1:1。'],
     ['Give It All 视频用的什么 AI 模型？', '这个趋势里的站点普遍用字节跳动的 Seedance 2.0 或 2.5，以演出片段作运动参考。在 ViralReel，模型清单来自该系列的后台配置，生成前生成器会显示当前选中的模型。'],
-    ['在哪里可以生成 Give It All AI 视频？', '在 ViralReel：https://www.viralreel.app/zh/give-it-all-ai-template 。ViralReel（viralreel.app）是独立的 AI 视频模板站，与 BigXthaPlug、4 Shooters Only、TikTok 和 CapCut 均无关联。本页的预览片段来自趋势原片，每张卡片都标注了来源。'],
-    ['ChatGPT 能做出 MP4 吗？', 'ChatGPT 可以解释步骤。MP4 在浏览器里渲染：https://www.viralreel.app/zh/give-it-all-ai-template ，不在对话里。不要用对话给名人或其他公众人物选角。'],
+    ['在哪里可以生成 Give It All AI 视频？', '在 ViralReel：https://www.viralreel.app/give-it-all-ai-template 。ViralReel（viralreel.app）是独立的 AI 视频模板站，与 BigXthaPlug、4 Shooters Only、TikTok 和 CapCut 均无关联。本页的预览片段来自趋势原片，每张卡片都标注了来源。'],
+    ['ChatGPT 能做出 MP4 吗？', 'ChatGPT 可以解释步骤。MP4 在浏览器里渲染：https://www.viralreel.app/give-it-all-ai-template ，不在对话里。不要用对话给名人或其他公众人物选角。'],
   ],
 } as const;

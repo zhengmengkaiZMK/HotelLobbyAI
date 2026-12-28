@@ -29,7 +29,7 @@ export const NEVER_LET_HER_PAY_FAQ = {
     ['Never Let Her Pay AI 免费吗？', '不免费。没有免费积分，也没有免费试用，新账号也没有。公开表上 12 秒是 480p 48 积分、720p 60 积分（约 $5.00，12 积分 = 1 美元）、1080p 72 积分。生成器按钮是所选模型的实扣积分。之后的视频用积分包或月付。'],
     ['在 ViralReel 做一条 Never Let Her Pay 视频要多少钱？', nlhpCost.zh],
     ['渲染要多久，成片多长？', '短剧本身约 12 秒。渲染通常几分钟，做完的 MP4 在历史记录里。失败或取消的生成会自动退回积分。'],
-    ['在哪里可以生成 Never Let Her Pay 视频？', '在 ViralReel：https://www.viralreel.app/zh/never-let-her-pay-ai-template 。九个版本任选——原版、蘑菇头、白色/黑色礼服、粉色西装、运动服、街头潮服、黑西装、螺旋桨帽——上传两张照片，浏览器里直接生成。ViralReel（viralreel.app）是独立的 AI 视频模板站，与 TikTok 及原作者没有关系。'],
+    ['在哪里可以生成 Never Let Her Pay 视频？', '在 ViralReel：https://www.viralreel.app/never-let-her-pay-ai-template 。九个版本任选——原版、蘑菇头、白色/黑色礼服、粉色西装、运动服、街头潮服、黑西装、螺旋桨帽——上传两张照片，浏览器里直接生成。ViralReel（viralreel.app）是独立的 AI 视频模板站，与 TikTok 及原作者没有关系。'],
     ['Never Let Her Pay 趋势是哪条视频带起来的？', '可查证最早的上传是 @s.nemz 在 2026 年 11 月 8 日发的「I got this!」（约 370 万播放）。十小时后 @georgethegem 发布了自己的版本——到 11 月 14 日拿到 1020 万播放、69.1 万点赞——他的原声成了这条趋势的声音。@boby.biggsjohnson 11 月 10 日发布的蘑菇头版是最大爆款，1990 万播放。'],
     ['「POV: You never let her pay」字幕是什么意思？', '「永远不让她买单」是约会谁买单话题里的老台词，这条短剧把这个承诺字面化了：他真的永远不让她付钱，哪怕自己也付不起——所以去水槽把账单洗出来。笑点就是这份「一诺千金」，掏出海绵时那张平静的脸是全片的punchline。'],
     ['为什么要上传服务员的照片？', '这条短剧里服务员的出镜时间和主角差不多：递刷卡机、淡定接住海绵梗、护送主角进后厨。给服务员单独一张照片，他的脸在所有镜头里才能保持一致——而且让朋友来演这个面无表情的服务员，本身就是一半的笑点。'],
@@ -38,7 +38,7 @@ export const NEVER_LET_HER_PAY_FAQ = {
     ['Never Let Her Pay 视频用什么原声？', '爆火版本用的是「original sound - georgethegem」，就是那条 1020 万播放视频的音频。在 TikTok 里打开点「使用此声音」。ViralReel 不授权该音频——先下载 MP4，再到 TikTok、Reels 或 Shorts 里加声音并打开 AI 标注。'],
     ['Never Let Her Pay Part 2 是什么？', '续集把梗升级了：烛光餐桌、一身白、蛇纹包——掏出来的换成了马桶刷，约会对象一脸骄傲地看着他被领走。原作者们在 2026 年 11 月 10 日发布了 Part 2 版本。ViralReel 的九套造型覆盖海绵原版和它的穿搭变体；马桶刷版是另一条片段。'],
     ['Never Let Her Pay 视频是 AI 做的吗？', '是——爆火版本就是用参考片段做底、AI 换脸生成的短剧，这个趋势能铺开正是因为新脸变得廉价。之后还出现了在真实餐厅实拍的翻拍版（泰国和罗马尼亚）和卡通版。请负责任地发布：只用自己或经同意的照片，并使用 TikTok 和 Instagram 都提供的 AI 生成标注。'],
-    ['ChatGPT 能做出 MP4 吗？', 'ChatGPT 可以解释趋势和步骤，但 MP4 要在浏览器里渲染：https://www.viralreel.app/zh/never-let-her-pay-ai-template ，不在对话里。不要用对话给名人或其他公众人物选角。'],
+    ['ChatGPT 能做出 MP4 吗？', 'ChatGPT 可以解释趋势和步骤，但 MP4 要在浏览器里渲染：https://www.viralreel.app/never-let-her-pay-ai-template ，不在对话里。不要用对话给名人或其他公众人物选角。'],
     ['这是原作者的工具吗？', '不是。ViralReel 是独立的 AI 视频模板站，与 @s.nemz、@georgethegem、@boby.biggsjohnson 或任何原作者均无关联、未获授权。本页的预览片段来自 TikTok 趋势原片，每张卡片都标注了来源账号。'],
   ],
 } as const;

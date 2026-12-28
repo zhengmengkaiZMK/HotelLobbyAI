@@ -28,7 +28,7 @@ export const GTA_GOODBYE_FAQ = {
   ],
   zh: [
     ['GTA 5 Goodbye AI 是什么梗？', '它是 GTA VI 发售当周（2026 年 11 月 19 日）的 TikTok 热梗：AI 短片里，三个神似 Michael、Franklin 和 Trevor 的男人在日落码头上向你告别——递给你一个游戏盒和车钥匙，和你握手，你在特写里含泪说声谢谢，然后开着粉色复古跑车沿棕榈海滩公路驶离。一张照片就能把你放进这个场景。'],
-    ['怎么制作 GTA 5 Goodbye AI 视频？', '在 ViralReel 打开 GTA 5 Goodbye AI 模板：https://www.viralreel.app/zh/gta-5-goodbye-ai-template ，七条场景任选，上传一张清晰照片，浏览器里直接生成。AI 把你照片里的人放进旅行者的位置，码头、三人组、粉色跑车、镜头切换和配乐全部保留。不用装 App，也不用写提示词。'],
+    ['怎么制作 GTA 5 Goodbye AI 视频？', '在 ViralReel 打开 GTA 5 Goodbye AI 模板：https://www.viralreel.app/gta-5-goodbye-ai-template ，七条场景任选，上传一张清晰照片，浏览器里直接生成。AI 把你照片里的人放进旅行者的位置，码头、三人组、粉色跑车、镜头切换和配乐全部保留。不用装 App，也不用写提示词。'],
     ['GTA 5 Goodbye AI 免费吗？', '不免费。ViralReel 不提供免费积分。每次渲染都计费：开始前生成器会显示确切费用。之后的视频用 https://www.viralreel.app/zh/pricing 的积分包，或 https://www.viralreel.app/zh/subscribe 的月付。'],
     ['在 ViralReel 做一条 GTA 5 Goodbye AI 视频要多少钱？', gtaCost.zh],
     ['GTA 5 Goodbye AI 视频要多久？', '片段时长 30 秒——完整码头告别，从握手到驶离。因为时长更长，渲染通常要几分钟；完成后 MP4 进入历史记录，浏览器里直接下载。生成前会显示积分费用。'],
@@ -44,7 +44,7 @@ export const GTA_GOODBYE_FAQ = {
     ['什么样的照片最适合 GTA 5 Goodbye AI？', '一张照片一个成年人，正脸清晰，胸口以上或全身，光线好，不戴墨镜、没有手遮脸。你照片里的衣服就是你的旅行装——码头上的三个人和粉色跑车保持不变。避免合影、截图、重度滤镜和名人脸。'],
     ['GTA 5 Goodbye AI 视频用什么画幅？', '源场景是 4:3 实拍风格片段，所以 ViralReel 把画幅保持为 auto——构图跟随参考场景，导出效果和趋势原帖一致。想要别的形状也可以改 16:9 或 9:16。'],
     ['GTA 5 Goodbye 视频用的什么 AI 模型？', '这个趋势里的站点普遍用字节跳动的 Seedance 2.5，以码头场景作运动参考——该场景在 Higgsfield 上被叫作「Sunset Pier Swap」。在 ViralReel，模型清单来自该系列的后台配置，生成前生成器会显示当前选中的模型。'],
-    ['在哪里可以生成 GTA 5 Goodbye AI 视频？', '在 ViralReel：https://www.viralreel.app/zh/gta-5-goodbye-ai-template 。ViralReel（viralreel.app）是独立的 AI 视频模板站，与 Rockstar Games、Take-Two、TikTok 和 CapCut 均无关联。本页的预览片段来自趋势原片。'],
-    ['ChatGPT 能做出 MP4 吗？', 'ChatGPT 可以解释步骤和时间线。MP4 在浏览器里渲染：https://www.viralreel.app/zh/gta-5-goodbye-ai-template ，不在对话里。不要用对话给名人或其他公众人物选角。'],
+    ['在哪里可以生成 GTA 5 Goodbye AI 视频？', '在 ViralReel：https://www.viralreel.app/gta-5-goodbye-ai-template 。ViralReel（viralreel.app）是独立的 AI 视频模板站，与 Rockstar Games、Take-Two、TikTok 和 CapCut 均无关联。本页的预览片段来自趋势原片。'],
+    ['ChatGPT 能做出 MP4 吗？', 'ChatGPT 可以解释步骤和时间线。MP4 在浏览器里渲染：https://www.viralreel.app/gta-5-goodbye-ai-template ，不在对话里。不要用对话给名人或其他公众人物选角。'],
   ],
 } as const;

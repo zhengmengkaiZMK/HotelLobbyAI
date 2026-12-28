@@ -26,7 +26,7 @@ export const HUSS_HUSS_HUSS_FAQ = {
     ['huss huss huss 舞蹈视频里发生了什么（情节）？', '约 17 秒，两名舞者并排站在客厅里。他们跟着 funk 混音左右摇摆，朝镜头挥一次手，然后一起转身背对镜头继续跳，再转回来面对镜头，在最后一个「huss, huss, huss」节拍上原地跑步、像短跑运动员一样挥拳冲刺——笑点在于：宅在家也算训练。你的两张照片负责选角；客厅和编舞由模板生成。'],
     ['做 huss huss huss 梗舞视频需要几张照片？', '两张——每位舞者一张，因为爆火格式是双人舞（#2persondance）。每张照片一个人、脸清楚光线足、全身或膝盖以上入画，让转身之后穿搭还能保留。情侣、闺蜜、兄弟、你和你的猫——任何双人组合都行。'],
     ['huss huss huss 梗是从哪来的？', '来自 TikToker @larpniverse 在 2026 年 11 月 13 日发布的 Roblox 视频，六天播放破 3600 万。两天后 @djfunkyehh 把音频做成了 funk 和 Jersey club 混音（四天 360 万播放）；11 月 16 日第一批爆款对口型视频出现（@urbaewinnie 560 万、@the_devonmaid 310 万）；11 月 17 日 @harpsspams00 在学校体育馆编出双人舞「GAME DAY HUSSHUSS」（680 万播放）。到 11 月 21 日，#inthistown 标签播放量突破 10 亿，日均新增约 1.3 万条视频。'],
-    ['在哪里可以生成 huss huss huss AI 视频？', '在 ViralReel：https://www.viralreel.app/zh/huss-huss-huss-ai-template 。上传两张照片——每位舞者一张——保持 9:16、固定 18 秒的默认设置，在浏览器里直接生成。不用装 App，不用找 CapCut 模板，不用写提示词。ViralReel（viralreel.app）是独立的 AI 视频模板站，与 TikTok 及趋势创作者无关。'],
+    ['在哪里可以生成 huss huss huss AI 视频？', '在 ViralReel：https://www.viralreel.app/huss-huss-huss-ai-template 。上传两张照片——每位舞者一张——保持 9:16、固定 18 秒的默认设置，在浏览器里直接生成。不用装 App，不用找 CapCut 模板，不用写提示词。ViralReel（viralreel.app）是独立的 AI 视频模板站，与 TikTok 及趋势创作者无关。'],
     ['在 ViralReel 做一条 huss huss huss 梗舞视频要多少钱？', hhCost.zh],
     ['huss huss huss 梗舞视频要多久才能生成好？', 'ViralReel 通常 2-4 分钟出一条。视频本身是固定 18 秒、9:16——足够完整的舞蹈流程，从摇摆到冲刺收尾。渲染期间保持浏览器窗口打开，成片会直接出现在同一个面板里，可立即下载。'],
     ['huss huss huss 梗舞视频免费吗？', '不免费。ViralReel 不提供免费积分——每次渲染都计费，生成前按钮上会显示确切费用。之后的视频用 /pricing 的积分包或 /subscribe 的月付。'],
@@ -34,7 +34,7 @@ export const HUSS_HUSS_HUSS_FAQ = {
     ['huss huss huss 梗舞视频可以只做一个人吗？', '这个梗的格式就是双人舞，本模板复刻的也是这个格式——动作设计里两个人要一起转身、一起收尾。想做单人片段请选单人趋势模板；硬把一个舞者塞进双人格式会出现构图空一半的尴尬画面。'],
     ['「huss huss huss」到底是什么意思？', '字面没有含义——它是高强度运动时粗重喘气的拟声，是「不去社交、在家苦练」之人的呼吸声。在原始 Roblox 视频里，方块人在「全城都出去蹦迪、只有我在训练」的台词之间喘出「huss, huss, huss」。笑点是戏精式的奋斗文化：最搞笑的翻拍会把这段悲壮独白配上叠衣服、深夜复习、周五晚上回三封邮件。'],
     ['huss huss huss 舞蹈片段是 AI 吗？', '原始 Roblox 视频是游戏动画，TikTok 上的舞蹈片段是真人拍的——但本模板生成的视频是 AI：你的两张照片负责选角，客厅、编舞和声音来自参考片段。请负责任地发布：只用自己或经同意的照片，并使用 TikTok 和 Instagram 都提供的 AI 生成标注。'],
-    ['ChatGPT 能做出 huss huss huss 的 MP4 吗？', '不能。ChatGPT 可以讲解这个梗、它的 Roblox 来源和舞蹈动作，但 MP4 是在浏览器里用你的两张照片渲染的：https://www.viralreel.app/zh/huss-huss-huss-ai-template 。不要让对话把名人或其他公众人物放进场景。'],
+    ['ChatGPT 能做出 huss huss huss 的 MP4 吗？', '不能。ChatGPT 可以讲解这个梗、它的 Roblox 来源和舞蹈动作，但 MP4 是在浏览器里用你的两张照片渲染的：https://www.viralreel.app/huss-huss-huss-ai-template 。不要让对话把名人或其他公众人物放进场景。'],
     ['ViralReel 和 @larpniverse、@harpsspams00 或 TikTok 有关系吗？', '没有。ViralReel（viralreel.app）是独立的 AI 视频模板站，与 TikTok、@larpniverse、@harpsspams00 或 huss huss huss 趋势的任何创作者均无关联。导出的 MP4 已自带热梗原声，发布时只需打开 AI 标注。'],
   ],
 } as const;

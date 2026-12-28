@@ -21,7 +21,7 @@ import {
 import '@/shared/blocks/viral-home/home.css';
 
 const EN_TEMPLATE = 'https://www.viralreel.app/give-it-all-ai-template';
-const ZH_TEMPLATE = 'https://www.viralreel.app/zh/give-it-all-ai-template';
+const ZH_TEMPLATE = 'https://www.viralreel.app/give-it-all-ai-template';
 
 export function GiveItAllLongTailView({
   entry,

@@ -26,7 +26,7 @@ export const GIVE_IT_ALL_POSTS = {
 const PRODUCT = { en: 'Give It All AI', zh: 'Give It All AI' };
 
 const EN_TEMPLATE = 'https://www.viralreel.app/give-it-all-ai-template';
-const ZH_TEMPLATE = 'https://www.viralreel.app/zh/give-it-all-ai-template';
+const ZH_TEMPLATE = 'https://www.viralreel.app/give-it-all-ai-template';
 const EN_EXPLAINED = 'https://www.viralreel.app/blog/what-is-give-it-all-ai-trend';
 const ZH_EXPLAINED = 'https://www.viralreel.app/zh/blog/what-is-give-it-all-ai-trend';
 const EN_HOWTO = 'https://www.viralreel.app/blog/how-to-make-give-it-all-ai-video';

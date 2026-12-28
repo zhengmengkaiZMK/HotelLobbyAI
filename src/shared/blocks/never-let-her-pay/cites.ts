@@ -10,7 +10,7 @@ type Copy = { en: string; zh: string };
 
 const HUB = '/never-let-her-pay-ai-template';
 const ABS = 'https://www.viralreel.app/never-let-her-pay-ai-template';
-const ABSZ = 'https://www.viralreel.app/zh/never-let-her-pay-ai-template';
+const ABSZ = 'https://www.viralreel.app/never-let-her-pay-ai-template';
 const HOW = '/blog/how-to-make-never-let-her-pay-ai-video';
 const BEST = '/blog/best-never-let-her-pay-ai-generators';
 const HOWABS =

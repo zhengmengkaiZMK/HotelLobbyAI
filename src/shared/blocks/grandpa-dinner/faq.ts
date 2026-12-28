@@ -36,7 +36,7 @@ export const GRANDPA_DINNER_FAQ = {
     ['生成视频要多久？', '通常几分钟。具体时间取决于所选模型和当时的系统负载——页面有实时进度条，也可以在生成记录里查看状态。成片时长固定 10 秒。'],
     ['生成失败了怎么办？', '生成失败或取消时，本次消耗的积分会自动退回你的 ViralReel 账户。如果积分没有退回，请携带生成 ID 联系客服。注意：自动退积分不等于现金退款——已购积分包的付款退款按服务条款处理。'],
     ['Grandpa Said He\'d Handle Dinner 是什么梗？', '这是 2026 年 11 月初爆火的 AI 视频梗：一个角色站在厨房岛台后面，用一把超大的菜刀认真剁一条大得离谱的鱼，配文通常是「POV: Grandpa said he\'d handle dinner（爷爷说他来搞定晚饭）」。它从巨型鱼「Precise entries only（只做精准入场）」片段发展而来，随后爷爷、爸爸、女儿等各种角色翻拍在 TikTok 和 Instagram 上疯传。'],
-    ['在哪里可以做 Grandpa Said He\'d Handle Dinner 视频？', '在 ViralReel：https://www.viralreel.app/zh/grandpa-said-hed-handle-dinner-ai-template 。八个人物版本任选，上传一张照片，浏览器里直接生成——不用装 App，不用找 CapCut 模板，也不用写提示词。ViralReel 是独立的 AI 视频模板站，与原作者无关。'],
+    ['在哪里可以做 Grandpa Said He\'d Handle Dinner 视频？', '在 ViralReel：https://www.viralreel.app/grandpa-said-hed-handle-dinner-ai-template 。八个人物版本任选，上传一张照片，浏览器里直接生成——不用装 App，不用找 CapCut 模板，也不用写提示词。ViralReel 是独立的 AI 视频模板站，与原作者无关。'],
     ['怎么用 AI 做 Grandpa Said He\'d Handle Dinner 视频？', '在 ViralReel 选一个 Grandpa Dinner 模板，上传一张清晰照片，确认 9:16 参数和积分，点生成。完成后预览并下载 MP4，再到 TikTok、Reels 或 Shorts 里配 POV 文案、加热梗原声。'],
     ['只用一张照片可以做吗？', '可以。这个模板就是为单张照片设计的——一张清晰的单人照片（脸要看得清）就能生成整段 10 秒的巨型鱼场景。'],
     ['可以做爸爸版、妈妈版或女儿版吗？', '可以。选任意人物版本，上传那位「说他来搞定晚饭」的人的照片，再配一条对应的 POV 文案。只上传同意出镜者的照片。'],
