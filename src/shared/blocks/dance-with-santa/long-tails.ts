@@ -27,7 +27,7 @@ export const DANCE_WITH_SANTA_POSTS = {
 const PRODUCT = { en: 'Dance with Santa', zh: 'Dance with Santa' };
 
 const EN_TEMPLATE = 'https://www.viralreel.app/dance-with-santa-ai-template';
-const ZH_TEMPLATE = 'https://www.viralreel.app/zh/dance-with-santa-ai-template';
+const ZH_TEMPLATE = 'https://www.viralreel.app/dance-with-santa-ai-template';
 const EN_HOWTO = 'https://www.viralreel.app/blog/how-to-make-dance-with-santa-ai-video';
 const ZH_HOWTO = 'https://www.viralreel.app/zh/blog/how-to-make-dance-with-santa-ai-video';
 const EN_EXPLAINED = 'https://www.viralreel.app/blog/what-is-dance-with-santa-trend';

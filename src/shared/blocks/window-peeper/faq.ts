@@ -18,8 +18,8 @@ export const WINDOW_PEEPER_FAQ = {
   zh: [
     ['Window Peeper AI 视频是什么？', '这是一条 14 秒的夜晚街头视角视频：镜头从马路对面缓缓推向一栋暗楼里唯一亮灯的窗户，窗里有人正坐着吃汉堡。嚼到一半他突然僵住，直勾勾地盯着镜头几秒，放下汉堡，站起来一把拽上窗帘，最后只剩台灯的光从帘子后面透出来。Window Peeper AI 版本用一张照片重拍整个场景——被抓住的就是你。'],
     ['Window Peeper 这波趋势从哪来的？', '按重拍账号整理的时间线：2026 年 10 月 11 日，AI 创作者 @karina.aicontent 发了一条汉堡连锁的概念广告，用的正是这个窗口镜头，播放量超过 2500 万。10 月 20 日，@therealrodentspawn 用「Try this filter yourself」发了第一个 CapCut 模板版本，@isabellacapcut 的模板帖两天内播放破 460 万。随后名人脸、宠物版和各类重拍跟进，#windowpeeperfilter、#windowpeepertrend 和 #windowpeeperai 陆续刷屏 TikTok。'],
-    ['在哪里可以生成 Window Peeper AI 视频？', '可以在 ViralReel 生成：https://www.viralreel.app/zh/window-peeper-ai-template 。上传一张照片，选六个角色之一——白卫衣少年、憨豆同款、球衣球星、墨镜大叔、红发夹克或深夜快餐，在浏览器里直接出竖屏视频。ViralReel（viralreel.app）是独立的 AI 视频模板站，与 TikTok、CapCut 及原作者没有关系。'],
-    ['怎么用一张照片制作 Window Peeper 视频？', '打开 https://www.viralreel.app/zh/window-peeper-ai-template ，选一个模板，上传一张清晰的正面照。画幅保持 9:16，确认积分后再生成。下载 MP4 之后，在 TikTok、Reels 或 Shorts 里加上趋势原声，并按平台要求标注 AI 生成。'],
+    ['在哪里可以生成 Window Peeper AI 视频？', '可以在 ViralReel 生成：https://www.viralreel.app/window-peeper-ai-template 。上传一张照片，选六个角色之一——白卫衣少年、憨豆同款、球衣球星、墨镜大叔、红发夹克或深夜快餐，在浏览器里直接出竖屏视频。ViralReel（viralreel.app）是独立的 AI 视频模板站，与 TikTok、CapCut 及原作者没有关系。'],
+    ['怎么用一张照片制作 Window Peeper 视频？', '打开 https://www.viralreel.app/window-peeper-ai-template ，选一个模板，上传一张清晰的正面照。画幅保持 9:16，确认积分后再生成。下载 MP4 之后，在 TikTok、Reels 或 Shorts 里加上趋势原声，并按平台要求标注 AI 生成。'],
     ['Window Peeper 为什么这么抓人？', '它的笑点同时踩中两种本能：镜头看到了本不该看的东西——夜里一个陌生人的亮灯窗户——而陌生人立刻看了回来。长达几秒不眨眼的对视，把一个安静的吃汉堡时刻变成了对峙，最后「唰」地拉上窗帘就是收尾的包袱。手机纪实的推镜质感，让一条明显是生成的片子像是邻居真的拍到的一样。'],
     ['可以把朋友或宠物放进 Window Peeper 视频吗？', '可以。这个格式只需要一张「坐到窗边」的照片，人和宠物都可以，宠物版本身就是趋势里很火的一个分支。只用你有权使用的照片，不要用名人、未成年人或原片里截下来的陌生人。'],
     ['Window Peeper AI 视频用什么画幅？', '用 9:16。原片和重拍都是竖屏，对应 TikTok、Instagram Reels 和 YouTube Shorts。ViralReel 的 Window Peeper 页面默认就是 9:16。需要别的形状时，也可以改成 16:9 或 1:1。'],

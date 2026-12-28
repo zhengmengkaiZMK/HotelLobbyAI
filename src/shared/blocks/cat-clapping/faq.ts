@@ -17,8 +17,8 @@ export const CAT_CLAPPING_FAQ = {
   ],
   zh: [
     ['Cat Clapping 是什么梗？', 'Cat Clapping 也叫 Black Cat Clapping，或鼓掌猫梗。它来自 2026 年 9 月 25 日的一条 AI 喜剧短片：Instagram 创作者 Aleksandr Kim（@merkurianin）给自己的黑猫递零食，猫坐起来、咧嘴、鼓掌、用爪子捂嘴，再伸手要握手。2026 年 9 月底到 10 月，大家把这只猫抠成绿幕反应，通常用来给不该鼓掌的事鼓掌。原片里的黑猫常被叫做 Peep。'],
-    ['在哪里可以生成 Cat Clapping 视频？', '可以在 ViralReel 生成：https://www.viralreel.app/zh/cat-clapping-ai-template 。上传一张人的照片和一张猫的照片，选橘猫鼓掌、黑白猫鼓掌或黑猫鼓掌，在浏览器里直接出竖屏视频。ViralReel（viralreel.app）是独立的 AI 视频模板站，与 Aleksandr Kim、@merkurianin 和原片都没有关系。'],
-    ['怎么用照片制作 Cat Clapping？', '打开 https://www.viralreel.app/zh/cat-clapping-ai-template ，选一个模板，上传两张清晰照片：先是人，再是猫。画幅保持 9:16，时长选 4 秒或 6 秒，确认积分后再生成。下载 MP4 之后，在 TikTok、Reels 或 Shorts 里加上热梗原声，并按平台要求标注 AI 生成。'],
+    ['在哪里可以生成 Cat Clapping 视频？', '可以在 ViralReel 生成：https://www.viralreel.app/cat-clapping-ai-template 。上传一张人的照片和一张猫的照片，选橘猫鼓掌、黑白猫鼓掌或黑猫鼓掌，在浏览器里直接出竖屏视频。ViralReel（viralreel.app）是独立的 AI 视频模板站，与 Aleksandr Kim、@merkurianin 和原片都没有关系。'],
+    ['怎么用照片制作 Cat Clapping？', '打开 https://www.viralreel.app/cat-clapping-ai-template ，选一个模板，上传两张清晰照片：先是人，再是猫。画幅保持 9:16，时长选 4 秒或 6 秒，确认积分后再生成。下载 MP4 之后，在 TikTok、Reels 或 Shorts 里加上热梗原声，并按平台要求标注 AI 生成。'],
     ['Cat Clapping 是把原片那只猫做进 CapCut 绿幕吗？', 'TikTok 上传开的版本，常常是把原片那只 AI 猫抠成绿幕。ViralReel 的 Cat Clapping 是一条新片子：你的猫坐起来，用自己的爪子鼓掌，再把一只爪子放到嘴边，你在画面前景里。它不是 2026 年 9 月那只猫的贴图，也不是训练出来的宠物实拍。'],
     ['猫必须是黑猫吗？', '不用。橘猫鼓掌、黑白猫鼓掌和黑猫鼓掌都按照片里的猫来。原梗是黑猫，是因为这个剪影在手机上好认，但笑点是鼓掌和捂嘴。只用你有权使用的照片：你自己的猫，或主人同意出镜的猫。'],
     ['Cat Clapping 用什么画幅和时长？', '用 9:16，时长选 4 秒或 6 秒。这个梗很短，对应 TikTok、Instagram Reels 和 YouTube Shorts。ViralReel 的页面默认 9:16，时长也只有这两档。需要别的形状时，也可以改成 16:9 或 1:1。'],

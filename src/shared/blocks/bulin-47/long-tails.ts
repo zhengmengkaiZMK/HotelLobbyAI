@@ -83,7 +83,7 @@ export const BULIN_LONG_TAILS: readonly LongTailEntry[] = [
       ],
       zh: [
         'bulin 47 ai video 是 2026 年 10 月马德里街头 freestyle 的 AI 重拍，不是那条 TikTok 的下载。能认出来的画面是红光餐厅门口、便携音箱、人群里的手机，以及中间即兴 freestyle 的人。',
-        '在 ViralReel 你不用把这个场景写成提示词。打开 https://www.viralreel.app/zh/bulin-47-ai-template ，上传一张你有权使用的照片，生成一条新的 9:16 短片。街头原版、西装、豹纹、夜场人群、马甲绅士和宠物说唱是同一节奏的六种造型。',
+        '在 ViralReel 你不用把这个场景写成提示词。打开 https://www.viralreel.app/bulin-47-ai-template ，上传一张你有权使用的照片，生成一条新的 9:16 短片。街头原版、西装、豹纹、夜场人群、马甲绅士和宠物说唱是同一节奏的六种造型。',
         'Dame Hombro 是这条片子爆火之后 Bulin 47 和 Kevin Wai 发布的歌曲。模板重拍的是街头 freestyle，不是那支 MV。下载 MP4 之后，在 TikTok、Reels 或 Shorts 里加上热梗原声。ViralReel 不授权这段音频。',
       ],
     },
@@ -135,7 +135,7 @@ export const BULIN_LONG_TAILS: readonly LongTailEntry[] = [
       ],
       zh: [
         '搜 bulin 47 ai 通常是想把中间的人换成一张新脸。只写一句「红光餐厅外有人在说唱」，模型会另拍一条新片子。ViralReel 的模板留住这个格式：红光门口、音箱、人群、手持镜头。',
-        '在 https://www.viralreel.app/zh/bulin-47-ai-template 制作。一张照片、9:16，然后是 MP4。ViralReel（viralreel.app）是独立的 AI 视频模板站。它与 Bulin 47 或 Kevin Wai 没有关系，也不授权热梗音频。',
+        '在 https://www.viralreel.app/bulin-47-ai-template 制作。一张照片、9:16，然后是 MP4。ViralReel（viralreel.app）是独立的 AI 视频模板站。它与 Bulin 47 或 Kevin Wai 没有关系，也不授权热梗音频。',
       ],
     },
     steps: makeVideoSteps,
@@ -147,7 +147,7 @@ export const BULIN_LONG_TAILS: readonly LongTailEntry[] = [
         },
         a: {
           en: 'Not on ViralReel. The scene is already in the template. You upload one photo and generate at https://www.viralreel.app/bulin-47-ai-template.',
-          zh: '在 ViralReel 上不是。场景已经在模板里。你在 https://www.viralreel.app/zh/bulin-47-ai-template 上传一张照片然后生成。',
+          zh: '在 ViralReel 上不是。场景已经在模板里。你在 https://www.viralreel.app/bulin-47-ai-template 上传一张照片然后生成。',
         },
       },
       {
@@ -189,7 +189,7 @@ export const BULIN_LONG_TAILS: readonly LongTailEntry[] = [
       ],
       zh: [
         'bulin 47 meme 是 2026 年 10 月 2 日在马德里一家餐厅门口拍下的街头 freestyle。创作者 Kevin Wai 扛着便携音箱走到多米尼加 dembow 艺人 Bulin 47（Hancel Teodoro Vargas Reynoso）面前。Bulin 停下来接了一段，人群里的手机举了起来。几天内播放量据报道超过 5000 万。',
-        'AI 重拍留住红光、音箱和人群，只换中间的人。https://www.viralreel.app/zh/bulin-47-ai-template 用一张照片做的就是这个。它不托管原片，也与片中的人没有关系。',
+        'AI 重拍留住红光、音箱和人群，只换中间的人。https://www.viralreel.app/bulin-47-ai-template 用一张照片做的就是这个。它不托管原片，也与片中的人没有关系。',
       ],
     },
     steps: makeVideoSteps,
@@ -243,7 +243,7 @@ export const BULIN_LONG_TAILS: readonly LongTailEntry[] = [
       ],
       zh: [
         'ViralReel 上没有单独的 Bulin 47 舞蹈教程。大家说的动作是马德里 freestyle 里那个自信的耸肩：肩上音箱、红光、人群在拍、中间一个人。',
-        'https://www.viralreel.app/zh/bulin-47-ai-template 的模板留住这个画面，把你的照片放在中间。它是虚构重拍，不是编舞文件，也不是 Dame Hombro 的 MV。热梗原声在 TikTok、Reels 或 Shorts 里另加。ViralReel 不授权它。',
+        'https://www.viralreel.app/bulin-47-ai-template 的模板留住这个画面，把你的照片放在中间。它是虚构重拍，不是编舞文件，也不是 Dame Hombro 的 MV。热梗原声在 TikTok、Reels 或 Shorts 里另加。ViralReel 不授权它。',
       ],
     },
     steps: makeVideoSteps,
@@ -294,7 +294,7 @@ export const BULIN_LONG_TAILS: readonly LongTailEntry[] = [
       ],
       zh: [
         'bulin 47 freestyle 是 Kevin Wai 在 2026 年 10 月 2 日拍下的即兴街头表演。Bulin 47 顺着便携音箱里的 dembow 节奏接了一段，没有走进餐厅。格式就是：一个人、一只音箱、一群在拍的人。',
-        '打开 https://www.viralreel.app/zh/bulin-47-ai-template ，上传一张照片，然后生成。六种造型是同一段 freestyle，换的是中间的人。随后发布的歌曲 Dame Hombro 是另一条视频。ViralReel 不托管这两条原片。',
+        '打开 https://www.viralreel.app/bulin-47-ai-template ，上传一张照片，然后生成。六种造型是同一段 freestyle，换的是中间的人。随后发布的歌曲 Dame Hombro 是另一条视频。ViralReel 不托管这两条原片。',
       ],
     },
     steps: makeVideoSteps,
@@ -348,7 +348,7 @@ export const BULIN_LONG_TAILS: readonly LongTailEntry[] = [
       ],
       zh: [
         'bulin 47 original 是 Kevin Wai 于 2026 年 10 月 2 日在马德里一家餐厅门口拍下的街头 freestyle。ViralReel 不托管那条 TikTok、它的下载，或 Dame Hombro 的 MV。',
-        '如果你接下来想要的是自己的脸出现在那个画面里，那是 https://www.viralreel.app/zh/bulin-47-ai-template 上的 AI 重拍。一张照片变成一条新的虚构短片。它不是 Bulin 47 的画面，也不是官方上传。',
+        '如果你接下来想要的是自己的脸出现在那个画面里，那是 https://www.viralreel.app/bulin-47-ai-template 上的 AI 重拍。一张照片变成一条新的虚构短片。它不是 Bulin 47 的画面，也不是官方上传。',
       ],
     },
     steps: [
@@ -395,7 +395,7 @@ export const BULIN_LONG_TAILS: readonly LongTailEntry[] = [
         q: { en: 'Can I still make a version?', zh: '还能做自己的版本吗？' },
         a: {
           en: 'Yes. The template at https://www.viralreel.app/bulin-47-ai-template takes one photo and exports an MP4 of a new fictional scene.',
-          zh: '可以。https://www.viralreel.app/zh/bulin-47-ai-template 的模板用一张照片，导出一条新虚构场景的 MP4。',
+          zh: '可以。https://www.viralreel.app/bulin-47-ai-template 的模板用一张照片，导出一条新虚构场景的 MP4。',
         },
       },
     ],
@@ -427,7 +427,7 @@ export const BULIN_LONG_TAILS: readonly LongTailEntry[] = [
       ],
       zh: [
         'Dame Hombro 是马德里街头片子爆火之后，Bulin 47 和 Kevin Wai 发布的歌曲，另外有一支官方 MV。搜 dame hombro ai 的人，通常仍然要的是街头画面：红光、音箱、人群、中间一张新脸。',
-        'ViralReel 不出售、不串流、也不授权 Dame Hombro。https://www.viralreel.app/zh/bulin-47-ai-template 的模板用一张照片重拍街头 freestyle。如果帖子需要这首歌，请在 TikTok、Reels 或 Shorts 里按该平台的音乐规则另加。',
+        'ViralReel 不出售、不串流、也不授权 Dame Hombro。https://www.viralreel.app/bulin-47-ai-template 的模板用一张照片重拍街头 freestyle。如果帖子需要这首歌，请在 TikTok、Reels 或 Shorts 里按该平台的音乐规则另加。',
       ],
     },
     steps: [
@@ -477,7 +477,7 @@ export const BULIN_LONG_TAILS: readonly LongTailEntry[] = [
         },
         a: {
           en: 'At https://www.viralreel.app/bulin-47-ai-template. One photo, a fictional 9:16 clip, then the trend sound on the app you post to.',
-          zh: '在 https://www.viralreel.app/zh/bulin-47-ai-template 。一张照片、一条虚构的 9:16 短片，然后在发布的应用里加热梗原声。',
+          zh: '在 https://www.viralreel.app/bulin-47-ai-template 。一张照片、一条虚构的 9:16 短片，然后在发布的应用里加热梗原声。',
         },
       },
     ],
@@ -509,7 +509,7 @@ export const BULIN_LONG_TAILS: readonly LongTailEntry[] = [
       ],
       zh: [
         '搜 bulin 47 remix 的人，有的想要 Dame Hombro 的音乐改编，有的想要中间换成另一个人的街头 freestyle。ViralReel 只做第二种，而且是重新生成。',
-        '这不是原视频文件的混剪，也不是歌曲的混音。打开 https://www.viralreel.app/zh/bulin-47-ai-template 。如果帖子需要那段声音，请在 TikTok、Reels 或 Shorts 里另加。ViralReel 不授权它。',
+        '这不是原视频文件的混剪，也不是歌曲的混音。打开 https://www.viralreel.app/bulin-47-ai-template 。如果帖子需要那段声音，请在 TikTok、Reels 或 Shorts 里另加。ViralReel 不授权它。',
       ],
     },
     steps: makeVideoSteps,
@@ -563,7 +563,7 @@ export const BULIN_LONG_TAILS: readonly LongTailEntry[] = [
       ],
       zh: [
         '搜 bulin 47 tiktok 常常是想找原片上传，或想知道怎么发一个自己的版本。ViralReel 不托管原始 TikTok，也不会替你发到账号里。',
-        '在 https://www.viralreel.app/zh/bulin-47-ai-template 做片。页面默认 9:16，也就是 TikTok 使用的画幅。下载 MP4 之后，在 TikTok 里从曲库加上 Bulin 47 或 Dame Hombro 的声音，并打开 AI 标注。ViralReel 不授权这段音频。',
+        '在 https://www.viralreel.app/bulin-47-ai-template 做片。页面默认 9:16，也就是 TikTok 使用的画幅。下载 MP4 之后，在 TikTok 里从曲库加上 Bulin 47 或 Dame Hombro 的声音，并打开 AI 标注。ViralReel 不授权这段音频。',
       ],
     },
     steps: [
@@ -645,7 +645,7 @@ export const BULIN_LONG_TAILS: readonly LongTailEntry[] = [
       ],
       zh: [
         '这条趋势对应的歌是 Dame Hombro，由 Bulin 47 和 Kevin Wai 在 2026 年 10 月 2 日街头 freestyle 之后发布。ViralReel 不出售、不串流、也不授权 Dame Hombro 或任何其他录音。',
-        '如果你真正想要的是中间换成一张新脸的街头画面，那是 https://www.viralreel.app/zh/bulin-47-ai-template 上的 AI 视频。热梗音频留在 TikTok、Reels 或 Shorts 里。歌曲和街头片子的区别也写在 Dame Hombro AI 页面上。',
+        '如果你真正想要的是中间换成一张新脸的街头画面，那是 https://www.viralreel.app/bulin-47-ai-template 上的 AI 视频。热梗音频留在 TikTok、Reels 或 Shorts 里。歌曲和街头片子的区别也写在 Dame Hombro AI 页面上。',
       ],
     },
     steps: [
@@ -718,7 +718,7 @@ export const BULIN_LONG_TAILS: readonly LongTailEntry[] = [
       ],
       zh: [
         '搜 bulin 47 gif 通常是想要耸肩或红光 freestyle 的一小段循环。ViralReel 下载的是 AI 重拍的 MP4，不是原片的 GIF，也不是 GIF 导出。',
-        '在 https://www.viralreel.app/zh/bulin-47-ai-template 用一张照片做出视频。如果发布需要循环图，再用你自己的工具把 MP4 转过去。模板仍然不会把马德里原片交给你。',
+        '在 https://www.viralreel.app/bulin-47-ai-template 用一张照片做出视频。如果发布需要循环图，再用你自己的工具把 MP4 转过去。模板仍然不会把马德里原片交给你。',
       ],
     },
     steps: [
@@ -864,7 +864,7 @@ export function bulinLinkGroups(zh: boolean): BulinLinkGroup[] {
         { href: '/bulin-47-original', label: 'Bulin 47 original' },
         { href: '/bulin-47-remix', label: 'Bulin 47 remix' },
         { href: '/bulin-47-song', label: 'Bulin 47 song' },
-        { href: '/bulin-47-gif', label: 'Bulin 47 GIF' },
+        { href: '/bulin-47-ai-template', label: 'Bulin 47 GIF' },
         { href: '/dame-hombro-ai', label: 'Dame Hombro AI' },
       ],
     },

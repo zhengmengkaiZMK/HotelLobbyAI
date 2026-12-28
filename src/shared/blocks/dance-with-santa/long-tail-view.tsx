@@ -21,7 +21,7 @@ import {
 import '@/shared/blocks/viral-home/home.css';
 
 const EN_TEMPLATE = 'https://www.viralreel.app/dance-with-santa-ai-template';
-const ZH_TEMPLATE = 'https://www.viralreel.app/zh/dance-with-santa-ai-template';
+const ZH_TEMPLATE = 'https://www.viralreel.app/dance-with-santa-ai-template';
 
 export function DanceWithSantaLongTailView({
   entry,

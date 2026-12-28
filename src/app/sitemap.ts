@@ -5,7 +5,7 @@ import type { MetadataRoute } from 'next';
 
 import { absoluteSiteUrl } from '@/config/site-url';
 import { defaultLocale, locales } from '@/config/locale';
-import { isPrunedPath, ZH_NOINDEX_TEMPLATE_PATHS } from '@/config/seo-pruning';
+import { isPrunedPath, SEO_ZH_ONLY_REDIRECTS, ZH_NOINDEX_TEMPLATE_PATHS } from '@/config/seo-pruning';
 import { BABA_LONG_TAIL_ROUTES } from '@/shared/blocks/baba-dance/long-tails';
 import { BICEP_HEART_LONG_TAIL_ROUTES } from '@/shared/blocks/bicep-heart/long-tails';
 import { BBY_LONG_TAIL_ROUTES } from '@/shared/blocks/bby-wow/long-tails';
@@ -138,6 +138,8 @@ function staticEntries(): MetadataRoute.Sitemap {
       if (isPrunedPath(route.path)) continue;
       // noindex 的中文主模板同样不进 sitemap
       if (locale === 'zh' && ZH_NOINDEX_TEMPLATE_PATHS.includes(route.path)) continue;
+      // B 批（2026-12-28）：/zh/<slug> 已 301 到英文主页面的主题，zh 变体不进 sitemap
+      if (locale === 'zh' && SEO_ZH_ONLY_REDIRECTS.includes(route.path.replace(/^\//, ''))) continue;
       const url = localePath(locale, route.path);
       if (!url.startsWith('https://') && !url.startsWith('http://localhost')) continue;
       entries.push({

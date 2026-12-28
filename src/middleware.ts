@@ -3,7 +3,7 @@ import { getSessionCookie } from 'better-auth/cookies';
 import createIntlMiddleware from 'next-intl/middleware';
 
 import { routing } from '@/core/i18n/config';
-import { getPruneDecision, redirectDropsLocalePrefix } from '@/config/seo-pruning';
+import { getPruneDecision, redirectDropsLocalePrefix, SEO_ZH_ONLY_REDIRECTS } from '@/config/seo-pruning';
 
 const intlMiddleware = createIntlMiddleware(routing);
 
@@ -86,6 +86,18 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
   // Content pruning. Runs before i18n so retired URLs never render, never hit
   // ISR, and never cost a worker invocation on a full page.
   const pruneKey = barePath.replace(/^\//, '');
+  // zh 主模板收敛（2026-12-28 指令）：名单内 slug 的 /zh/ 页面单跳 301 到
+  // 英文主页面；英文路径不受影响，因此不能进 slug 级的 SEO_REDIRECTS。
+  if (
+    hasLocale &&
+    firstSegment !== routing.defaultLocale &&
+    SEO_ZH_ONLY_REDIRECTS.includes(pruneKey)
+  ) {
+    const target = new URL(request.url);
+    target.pathname = `/${pruneKey}`;
+    target.search = '';
+    return NextResponse.redirect(target, 301);
+  }
   const prune = getPruneDecision(pruneKey);
   if (prune) {
     if (prune.type === 'redirect') {

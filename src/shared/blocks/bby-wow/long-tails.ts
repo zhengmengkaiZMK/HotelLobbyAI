@@ -26,7 +26,7 @@ export const BBY_POSTS = {
 } as const;
 
 const EN_HUB = 'https://www.viralreel.app/bby-wow-ai-dance-template';
-const ZH_HUB = 'https://www.viralreel.app/zh/bby-wow-ai-dance-template';
+const ZH_HUB = 'https://www.viralreel.app/bby-wow-ai-dance-template';
 const EN_WHAT = `https://www.viralreel.app${BBY_POSTS.dimeWhat}`;
 const ZH_WHAT = `https://www.viralreel.app/zh${BBY_POSTS.dimeWhat}`;
 const EN_DIME_HOW = `https://www.viralreel.app${BBY_POSTS.dimeHowTo}`;
@@ -1412,7 +1412,7 @@ export function bbyLinkGroups(zh: boolean): BbyLinkGroup[] {
       links: [
         { href: BBY_TEMPLATE_PATH, label: zh ? 'Bby Wow AI 跳舞模板' : 'Bby Wow AI dance template' },
         { href: '/bby-wow-ai', label: 'Bby Wow AI' },
-        { href: '/bby-wow-ai-video', label: 'Bby Wow AI video' },
+        { href: '/bby-wow-ai-dance-template', label: 'Bby Wow AI video' },
         { href: '/bby-wow-ai-dance', label: 'Bby Wow AI dance' },
         { href: '/bby-wow-ai-generator', label: zh ? 'Bby Wow AI 生成器' : 'Bby Wow AI generator' },
         { href: '/bby-wow-from-photo', label: zh ? '用一张照片做 Bby Wow' : 'Bby Wow from a photo' },
