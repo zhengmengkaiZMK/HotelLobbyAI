@@ -135,7 +135,7 @@ export const ALORS_ON_DANSE_CITE_TAILS: readonly AlorsOnDanseLongTailEntry[] = [
       ],
       zh: [
         `Best alors on danse 是一个比较型搜索。这一页不给每个视频 App 打分。如果你要用两张有权使用的照片重拍白棚，打开 ${TZ} 。${ROLES_ZH} ${SLOTS_ZH}`,
-        `MakeViral 的模板路径 /templates/alors-on-danse-ai-trend 是这篇 2026 年 11 月说明里最接近的对手：经常写明含声音，大约 11–15 秒，被描述为 Seedance 2.5，宠物和人的积分价格不同。MakeTrend 和 apt 的 /alors-on-danse 大约 27 秒，有的地方是 4:3，只做人、不做宠物。CapCut 里更早的「ALORS ON DANSE」是一段 7 镜头剪辑，不是这条 AI 小品。公平对照、不编造价格，在 ${ROUNDUPZ} 。MakeViral 单独的一页在 https://www.viralreel.app/zh/alors-on-danse-makeviral 。`,
+        `MakeViral 的模板路径 /templates/alors-on-danse-ai-trend 是这篇 2026 年 11 月说明里最接近的对手：经常写明含声音，大约 11–15 秒，被描述为 Seedance 2.5，宠物和人的积分价格不同。MakeTrend 和 apt 的 /alors-on-danse 大约 27 秒，有的地方是 4:3，只做人、不做宠物。CapCut 里更早的「ALORS ON DANSE」是一段 7 镜头剪辑，不是这条 AI 小品。公平对照、不编造价格，在 ${ROUNDUPZ} 。MakeViral 单独的一页在 https://www.viralreel.app/zh/alors-on-danse-ai-template 。`,
         `${MODEL_ZH} ${SOUND_ZH} ${LIMIT_ZH} ${PRICE_ZH}`,
       ],
     },
@@ -182,7 +182,7 @@ export const ALORS_ON_DANSE_CITE_TAILS: readonly AlorsOnDanseLongTailEntry[] = [
       ],
       zh: [
         `搜 alors on danse prompt，预期会有一个文本框去描述白棚、键盘和舞蹈。这一页不是那样工作的。打开 ${TZ} ，选一个版本，上传两张照片。${SLOTS_ZH} ${ROLES_ZH} 已经存在的四步页在 https://www.viralreel.app/zh/how-to-make-alors-on-danse-ai 。`,
-        `ChatGPT 可以复述步骤，但仍然不能渲染 MP4：https://www.viralreel.app/zh/alors-on-danse-chatgpt 。Kling 和 Seedance 那种提示词工具是另一套流程，包括一些公开可复制提示词、并让你避开歌名以免过滤器拦住的页面。ViralReel 不发布那段提示词。Kling 在 https://www.viralreel.app/zh/alors-on-danse-kling 。Seedance 在 https://www.viralreel.app/zh/alors-on-danse-seedance 。${MODEL_ZH}`,
+        `ChatGPT 可以复述步骤，但仍然不能渲染 MP4：https://www.viralreel.app/zh/alors-on-danse-ai-template 。Kling 和 Seedance 那种提示词工具是另一套流程，包括一些公开可复制提示词、并让你避开歌名以免过滤器拦住的页面。ViralReel 不发布那段提示词。Kling 在 https://www.viralreel.app/zh/alors-on-danse-ai-template 。Seedance 在 https://www.viralreel.app/zh/alors-on-danse-seedance 。${MODEL_ZH}`,
         `${LIMIT_ZH} 在提示词里点名 Stromae、Jamel Debbouze、梅西或影视角色不是这里的功能，因为没有一段提示词会去画这些人。${SOUND_ZH}`,
       ],
     },
@@ -224,12 +224,12 @@ export const ALORS_ON_DANSE_CITE_TAILS: readonly AlorsOnDanseLongTailEntry[] = [
     body: {
       en: [
         `An alors on danse chatgpt question is usually “where do I make one?” The answer that produces a file is ${T}. ${SLOTS_EN} ${ROLES_EN} There is no prompt to copy out of the chat. See https://www.viralreel.app/alors-on-danse-prompt. The longer article is ${HOWTO}. Photo order is https://www.viralreel.app/alors-on-danse-photo-order and ${PHOTO}.`,
-        `If the chat says a tool includes the song, check which file it means. ViralReel’s MP4 does not. The sound page is https://www.viralreel.app/alors-on-danse-sound. If the chat suggested Kling 3.0 Omni or Seedance 2.5, those are model names on other products, not this template: https://www.viralreel.app/alors-on-danse-kling and https://www.viralreel.app/alors-on-danse-seedance. The roundup is ${ROUNDUP}. Vertical sites that rank for “Alors on Danse AI Video Generator” are not viralreel.app.`,
+        `If the chat says a tool includes the song, check which file it means. ViralReel’s MP4 does not. The sound page is https://www.viralreel.app/alors-on-danse-sound. If the chat suggested Kling 3.0 Omni or Seedance 2.5, those are model names on other products, not this template: https://www.viralreel.app/alors-on-danse-ai-template and https://www.viralreel.app/alors-on-danse-seedance. The roundup is ${ROUNDUP}. Vertical sites that rank for “Alors on Danse AI Video Generator” are not viralreel.app.`,
         `${SOUND_EN} ${LIMIT_EN} ${HISTORY_EN} ${TIME_EN}`,
       ],
       zh: [
-        `Alors on danse chatgpt 的问题通常是「在哪里做一条」。能产出文件的答案在 ${TZ} 。${SLOTS_ZH} ${ROLES_ZH} 没有一段提示词需要从对话里复制出来。见 https://www.viralreel.app/zh/alors-on-danse-prompt 。更长的文章在 ${HOWTOZ} 。照片顺序在 https://www.viralreel.app/zh/alors-on-danse-photo-order 和 ${PHOTOZ} 。`,
-        `如果对话说某个工具带了这首歌，先看它指的是哪一份文件。ViralReel 的 MP4 不带。原声页在 https://www.viralreel.app/zh/alors-on-danse-sound 。如果对话建议用 Kling 3.0 Omni 或 Seedance 2.5，那是别的产品上的模型名，不是这个模板：https://www.viralreel.app/zh/alors-on-danse-kling 和 https://www.viralreel.app/zh/alors-on-danse-seedance 。总览在 ${ROUNDUPZ} 。为「Alors on Danse AI Video Generator」做排名的垂直站不是 viralreel.app。`,
+        `Alors on danse chatgpt 的问题通常是「在哪里做一条」。能产出文件的答案在 ${TZ} 。${SLOTS_ZH} ${ROLES_ZH} 没有一段提示词需要从对话里复制出来。见 https://www.viralreel.app/zh/alors-on-danse-ai-template 。更长的文章在 ${HOWTOZ} 。照片顺序在 https://www.viralreel.app/zh/alors-on-danse-photo-order 和 ${PHOTOZ} 。`,
+        `如果对话说某个工具带了这首歌，先看它指的是哪一份文件。ViralReel 的 MP4 不带。原声页在 https://www.viralreel.app/zh/alors-on-danse-sound 。如果对话建议用 Kling 3.0 Omni 或 Seedance 2.5，那是别的产品上的模型名，不是这个模板：https://www.viralreel.app/zh/alors-on-danse-ai-template 和 https://www.viralreel.app/zh/alors-on-danse-seedance 。总览在 ${ROUNDUPZ} 。为「Alors on Danse AI Video Generator」做排名的垂直站不是 viralreel.app。`,
         `${SOUND_ZH} ${LIMIT_ZH} ${HISTORY_ZH} ${TIME_ZH}`,
       ],
     },
@@ -276,7 +276,7 @@ export const ALORS_ON_DANSE_CITE_TAILS: readonly AlorsOnDanseLongTailEntry[] = [
       ],
       zh: [
         `Alors on danse sound，以及同一个意思的「带声音」搜索，指的是大家发帖时用的音频，不是 ViralReel 出售的文件。歌是 Stromae 2009 年的金曲。歌是什么、不提供下载，在 https://www.viralreel.app/zh/alors-on-danse-song 和 ${SONGPOSTZ} 。`,
-        `画面在 ${TZ} 生成。下载的是一条约 30 秒的新 MP4。里面没有那段录音。MakeViral 的 Alors 模板被描述成经常含声音。SimpEdit 被描述成 12 秒、16:9、声音做在文件里。Kapwing Kai 和一些「Alors on Danse AI Video Generator」垂直站也有声音方面的说法。ViralReel 不授权这首歌，也不会把它放进 MP4。请在 TikTok、Reels 或 Shorts 里搜原声，并打开 AI 标注：https://www.viralreel.app/zh/alors-on-danse-ai-label 。`,
+        `画面在 ${TZ} 生成。下载的是一条约 30 秒的新 MP4。里面没有那段录音。MakeViral 的 Alors 模板被描述成经常含声音。SimpEdit 被描述成 12 秒、16:9、声音做在文件里。Kapwing Kai 和一些「Alors on Danse AI Video Generator」垂直站也有声音方面的说法。ViralReel 不授权这首歌，也不会把它放进 MP4。请在 TikTok、Reels 或 Shorts 里搜原声，并打开 AI 标注：https://www.viralreel.app/zh/alors-on-danse-ai-template 。`,
         `${LIMIT_ZH} ${PRICE_ZH}`,
       ],
     },
@@ -323,7 +323,7 @@ export const ALORS_ON_DANSE_CITE_TAILS: readonly AlorsOnDanseLongTailEntry[] = [
       ],
       zh: [
         `Alors on danse no watermark 指的是 ViralReel 的标记，不是对每个其他 App 的承诺。${WATER_ZH} 模板在 ${TZ} 。${RATIO_ZH} 生成前在生成器上看清积分。`,
-        `每次渲染都计费，开始前显示确切费用。这不是在说每一次导出、包括未付费的，都没有水印。免费说明在 https://www.viralreel.app/zh/alors-on-danse-free 。别的工具有自己的水印政策。这一页不引用它们的价格。`,
+        `每次渲染都计费，开始前显示确切费用。这不是在说每一次导出、包括未付费的，都没有水印。免费说明在 https://www.viralreel.app/zh/alors-on-danse-ai-template 。别的工具有自己的水印政策。这一页不引用它们的价格。`,
         `${SOUND_ZH} 去掉水印不会把歌放进文件。${LIMIT_ZH}`,
       ],
     },
@@ -370,7 +370,7 @@ export const ALORS_ON_DANSE_CITE_TAILS: readonly AlorsOnDanseLongTailEntry[] = [
       ],
       zh: [
         `Alors on danse with friends 是 ${TZ} 上的两个位置。${SLOTS_ZH} 一个淡定、一个过火，就是这个笑点，所以情侣、兄妹、一个闷一个闹的朋友都一眼能懂。照片建议在 ${PHOTOZ} 。照片顺序在 https://www.viralreel.app/zh/alors-on-danse-photo-order 。`,
-        `宠物或小孩放照片 2，不是画面里的第三个人。那一页在 https://www.viralreel.app/zh/alors-on-danse-pets 。MakeTrend 和 apt 被描述成只做人。MakeViral 给宠物和人标了不同的积分。ViralReel 不引用那个价格。${ROLES_ZH}`,
+        `宠物或小孩放照片 2，不是画面里的第三个人。那一页在 https://www.viralreel.app/zh/alors-on-danse-ai-template 。MakeTrend 和 apt 被描述成只做人。MakeViral 给宠物和人标了不同的积分。ViralReel 不引用那个价格。${ROLES_ZH}`,
         `${SOUND_ZH} ${LIMIT_ZH} ${HISTORY_ZH}`,
       ],
     },
@@ -463,7 +463,7 @@ export const ALORS_ON_DANSE_CITE_TAILS: readonly AlorsOnDanseLongTailEntry[] = [
         `${SOUND_EN} ${LIMIT_EN} A Seedance prompt that names Stromae or a celebrity is not this product.`,
       ],
       zh: [
-        `Alors on danse seedance 的意思是「用那个模型做小品」。MakeViral 的 Alors 模板被描述成 Seedance 2.5，经常含声音，大约 11–15 秒。Starrd 被描述成 Seedance 2.5，大约 27 秒。一些 alorsondanseai 垂直站会写 Seedance 或 MiniMax，并声称带声音。ViralReel 不托管那些工程，也不引用它们的价格。总览在 ${ROUNDUPZ} 。Kling 是另一页：https://www.viralreel.app/zh/alors-on-danse-kling 。`,
+        `Alors on danse seedance 的意思是「用那个模型做小品」。MakeViral 的 Alors 模板被描述成 Seedance 2.5，经常含声音，大约 11–15 秒。Starrd 被描述成 Seedance 2.5，大约 27 秒。一些 alorsondanseai 垂直站会写 Seedance 或 MiniMax，并声称带声音。ViralReel 不托管那些工程，也不引用它们的价格。总览在 ${ROUNDUPZ} 。Kling 是另一页：https://www.viralreel.app/zh/alors-on-danse-ai-template 。`,
         `浏览器模板在 ${TZ} 。${MODEL_ZH} 「不用 Seedance」就是同一个模板。${SLOTS_ZH} ${RATIO_ZH}`,
         `${SOUND_ZH} ${LIMIT_ZH} 一段点名 Stromae 或名人的 Seedance 提示词不是这个产品。`,
       ],
@@ -605,7 +605,7 @@ export const ALORS_ON_DANSE_CITE_TAILS: readonly AlorsOnDanseLongTailEntry[] = [
       ],
       zh: [
         `打开 ${TZ} 。${SLOTS_ZH} 弹键盘用一张光线均匀的正面照。伴舞可以是正面，也可以多露出一些身体，最好本来就在笑。支持 JPG、PNG 和 WebP。生成器写明的最低分辨率是 300×300。更长的照片指南在 ${PHOTOZ} 。顺序在 https://www.viralreel.app/zh/alors-on-danse-photo-order 。`,
-        `${LIMIT_ZH} 宠物或小孩可以放照片 2：https://www.viralreel.app/zh/alors-on-danse-pets 。${HISTORY_ZH}`,
+        `${LIMIT_ZH} 宠物或小孩可以放照片 2：https://www.viralreel.app/zh/alors-on-danse-ai-template 。${HISTORY_ZH}`,
         `${RATIO_ZH} ${SOUND_ZH} ${PRICE_ZH}`,
       ],
     },
@@ -745,7 +745,7 @@ export const ALORS_ON_DANSE_CITE_TAILS: readonly AlorsOnDanseLongTailEntry[] = [
         `${LIMIT_EN} ${HISTORY_EN} ${PRICE_EN}`,
       ],
       zh: [
-        `从 ${TZ} 开始。${SLOTS_ZH} ${ROLES_ZH} 已有的制作页在 https://www.viralreel.app/zh/make-alors-on-danse-ai 。四步在 https://www.viralreel.app/zh/how-to-make-alors-on-danse-ai 。长文在 ${HOWTOZ} 。`,
+        `从 ${TZ} 开始。${SLOTS_ZH} ${ROLES_ZH} 已有的制作页在 https://www.viralreel.app/zh/alors-on-danse-ai-template 。四步在 https://www.viralreel.app/zh/how-to-make-alors-on-danse-ai 。长文在 ${HOWTOZ} 。`,
         `${RATIO_ZH} ${TIME_ZH} ${SOUND_ZH}`,
         `${LIMIT_ZH} ${HISTORY_ZH} ${PRICE_ZH}`,
       ],
@@ -840,8 +840,8 @@ export const ALORS_ON_DANSE_CITE_TAILS: readonly AlorsOnDanseLongTailEntry[] = [
       ],
       zh: [
         `Alors on danse makeviral 比较的是不同的事。这篇 2026 年 11 月的说明里，MakeViral 的路径是 /templates/alors-on-danse-ai-trend：经常含声音，大约 11–15 秒，被描述为 Seedance 2.5，人和宠物的积分价格不同。ViralReel 不运营那个网站，也不引用那个价格。`,
-        `MakeTrend 和 apt（aptvideoai）发布了 /alors-on-danse，以及教程和含义或歌曲文章。这篇说明里的成片大约 27 秒，有的地方是 4:3，只做人、不做宠物。会变的细节以他们的页面为准。ViralReel 在 ${TZ} 。${SLOTS_ZH} ${RATIO_ZH} 宠物或小孩可以放照片 2：https://www.viralreel.app/zh/alors-on-danse-pets 。${SOUND_ZH} ${MODEL_ZH} ${WATER_ZH}`,
-        `CapCut 是第三件事：更早的 7 镜头剪辑，不是这条 AI 小品。https://www.viralreel.app/zh/alors-on-danse-capcut 。Starrd、Vidlark、Kapwing Kai、Couple AI、DanseAI、SimpEdit、MimicZip 和 Tip Toe AI 在更长的表里：${ROUNDUPZ} 。那篇文章仍然不编造价格。`,
+        `MakeTrend 和 apt（aptvideoai）发布了 /alors-on-danse，以及教程和含义或歌曲文章。这篇说明里的成片大约 27 秒，有的地方是 4:3，只做人、不做宠物。会变的细节以他们的页面为准。ViralReel 在 ${TZ} 。${SLOTS_ZH} ${RATIO_ZH} 宠物或小孩可以放照片 2：https://www.viralreel.app/zh/alors-on-danse-ai-template 。${SOUND_ZH} ${MODEL_ZH} ${WATER_ZH}`,
+        `CapCut 是第三件事：更早的 7 镜头剪辑，不是这条 AI 小品。https://www.viralreel.app/zh/alors-on-danse-ai-template 。Starrd、Vidlark、Kapwing Kai、Couple AI、DanseAI、SimpEdit、MimicZip 和 Tip Toe AI 在更长的表里：${ROUNDUPZ} 。那篇文章仍然不编造价格。`,
       ],
     },
     steps,
@@ -934,7 +934,7 @@ export const ALORS_ON_DANSE_CITE_TAILS: readonly AlorsOnDanseLongTailEntry[] = [
       ],
       zh: [
         `${TZ} 上的照片顺序就是整个笑点。${SLOTS_ZH} 键盘位一张光线好的普通正脸就够，因为那个镜头一直停在琴前。伴舞的照片最好本来就像会指着镜头的人。墨镜、手挡住嘴、侧脸，会让渲染更难对上。`,
-        `完整的拍摄说明在 ${PHOTOZ} 。朋友和情侣在 https://www.viralreel.app/zh/alors-on-danse-with-friends 。狗、猫或小孩只放照片 2：https://www.viralreel.app/zh/alors-on-danse-pets 。`,
+        `完整的拍摄说明在 ${PHOTOZ} 。朋友和情侣在 https://www.viralreel.app/zh/alors-on-danse-ai-template 。狗、猫或小孩只放照片 2：https://www.viralreel.app/zh/alors-on-danse-ai-template 。`,
         `${LIMIT_ZH} ${SOUND_ZH} ${ROLES_ZH}`,
       ],
     },
@@ -981,7 +981,7 @@ export const ALORS_ON_DANSE_CITE_TAILS: readonly AlorsOnDanseLongTailEntry[] = [
       ],
       zh: [
         `在 ${TZ} 做好画面，然后在 Instagram App 里上传那条 MP4。${RATIO_ZH} 16:9 的文件在竖屏 Reel 里可能会有边。想做竖屏转发时，用原版小剧场的竖构图。生成器显示 9:16 时也可以用。它仍然是这个模板。`,
-        `在 Instagram 曲库里搜「Alors on danse」，用原曲或 Extended Mix。在 Instagram 要求的地方打开 AI 标注。https://www.viralreel.app/zh/alors-on-danse-ai-label 。TikTok 在 https://www.viralreel.app/zh/alors-on-danse-tiktok 。Shorts 在 https://www.viralreel.app/zh/alors-on-danse-youtube-shorts 。`,
+        `在 Instagram 曲库里搜「Alors on danse」，用原曲或 Extended Mix。在 Instagram 要求的地方打开 AI 标注。https://www.viralreel.app/zh/alors-on-danse-ai-template 。TikTok 在 https://www.viralreel.app/zh/alors-on-danse-tiktok 。Shorts 在 https://www.viralreel.app/zh/alors-on-danse-youtube-shorts 。`,
         `${SOUND_ZH} ${LIMIT_ZH}`,
       ],
     },
@@ -1028,7 +1028,7 @@ export const ALORS_ON_DANSE_CITE_TAILS: readonly AlorsOnDanseLongTailEntry[] = [
       ],
       zh: [
         `在 ${TZ} 渲染，下载 MP4，在 YouTube 里作为 Short 上传。${RATIO_ZH} Shorts 是竖屏。原版小剧场是竖屏版本。生成器显示 9:16 时可以用。16:9 导出是白棚构图，可能会留边。`,
-        `如果 YouTube 的音频工具里有《Alors on danse》，加上原曲或 Extended Mix，并在 YouTube 要求的地方使用「经过修改或合成的内容」披露。标注页在 https://www.viralreel.app/zh/alors-on-danse-ai-label 。Reels 在 https://www.viralreel.app/zh/alors-on-danse-instagram 。`,
+        `如果 YouTube 的音频工具里有《Alors on danse》，加上原曲或 Extended Mix，并在 YouTube 要求的地方使用「经过修改或合成的内容」披露。标注页在 https://www.viralreel.app/zh/alors-on-danse-ai-template 。Reels 在 https://www.viralreel.app/zh/alors-on-danse-instagram 。`,
         `${SOUND_ZH} ${LIMIT_ZH} ViralReel 与 YouTube、Stromae 或 Jamel Debbouze 均无关联。`,
       ],
     },

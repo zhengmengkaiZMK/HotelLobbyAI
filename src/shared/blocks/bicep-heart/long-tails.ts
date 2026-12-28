@@ -950,7 +950,7 @@ export function bicepHeartLinkGroups(zh: boolean): BicepHeartLinkGroup[] {
       title: zh ? '制作视频' : 'Make the video',
       links: [
         { href: BICEP_HEART_TEMPLATE_PATH, label: zh ? 'Bicep Heart 模板' : 'Bicep Heart template' },
-        { href: '/bicep-heart-ai', label: 'Bicep Heart AI' },
+        { href: '/bicep-heart-ai-template', label: 'Bicep Heart AI' },
         { href: '/bicep-heart-ai-video', label: zh ? 'Bicep Heart AI 视频' : 'Bicep Heart AI video' },
         { href: '/bicep-heart-ai-generator', label: zh ? 'Bicep Heart AI 生成器' : 'Bicep Heart AI generator' },
         { href: '/bicep-heart-generator', label: zh ? 'Bicep Heart 生成器' : 'Bicep Heart generator' },
@@ -990,13 +990,13 @@ export function bicepHeartLinkGroups(zh: boolean): BicepHeartLinkGroup[] {
       title: zh ? '怎么做（ChatGPT 常问）' : 'How to make it',
       links: [
         { href: '/how-to-make-bicep-heart-ai-video', label: zh ? '如何制作 Bicep Heart AI 视频' : 'How to make a Bicep Heart AI video' },
-        { href: '/bicep-heart-free', label: zh ? '积分与费用' : 'Credits and costs' },
+        { href: '/bicep-heart-ai-template', label: zh ? '积分与费用' : 'Credits and costs' },
         { href: '/bicep-heart-prompt', label: zh ? '没有提示词框' : 'No prompt box' },
         { href: '/bicep-heart-kling', label: zh ? '和 Kling 对照' : 'Kling comparison' },
         { href: '/bicep-heart-capcut', label: zh ? '和 CapCut 对照' : 'CapCut comparison' },
-        { href: '/bicep-heart-without-capcut', label: zh ? '不用 CapCut' : 'Without CapCut' },
+        { href: '/bicep-heart-ai-template', label: zh ? '不用 CapCut' : 'Without CapCut' },
         { href: '/bicep-heart-ai-label', label: zh ? '发布时的 AI 标注' : 'AI label when you post' },
-        { href: '/bicep-heart-online', label: zh ? '在线制作 Bicep Heart' : 'Make a Bicep Heart video online' },
+        { href: '/bicep-heart-ai-template', label: zh ? '在线制作 Bicep Heart' : 'Make a Bicep Heart video online' },
       ],
     },
   ];

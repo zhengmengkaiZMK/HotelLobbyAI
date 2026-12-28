@@ -75,7 +75,7 @@ export const TINY_DESK_INTENT_TAILS: readonly LongTailEntry[] = [
       ],
       zh: [
         `搜 tiny desk outstanding kling，是想要那间狭小的办公室和一支新乐队，并且听说生成式视频工具能把镜头做出来。ViralReel 不托管那些工程，也不给它们排名。公平对照，包括两边都不授权什么，在 ${KLINGZ} 。`,
-        `浏览器模板在 ${TZ} 。${SETS_ZH} ${SLOTS_ZH} 不用写提示词，也不用开 Kling 账号。跳过那个工具的页面是 https://www.viralreel.app/zh/tiny-desk-outstanding-without-kling 。`,
+        `浏览器模板在 ${TZ} 。${SETS_ZH} ${SLOTS_ZH} 不用写提示词，也不用开 Kling 账号。跳过那个工具的页面是 https://www.viralreel.app/zh/tiny-desk-outstanding-ai-template 。`,
         `${SOUND_ZH} ${LIMIT_ZH} ViralReel 与 NPR、Charlie Wilson、Gap Band 和 Kling 均无关联。Seedance 和 Wan 在 https://www.viralreel.app/zh/tiny-desk-outstanding-seedance 。Higgsfield 风格的动作迁移在 https://www.viralreel.app/zh/tiny-desk-outstanding-higgsfield 。积分包在 ${PRICINGZ} 。月付方案在 ${SUBZ} 。生成器会在渲染前显示积分。`,
       ],
     },
@@ -426,7 +426,7 @@ export const TINY_DESK_INTENT_TAILS: readonly LongTailEntry[] = [
       zh: [
         `Best tiny desk outstanding ai 是一个比较型搜索。这一页不给每个视频 App 打分。它回答的是你要做的事。如果你要的是 Charlie Wilson 的 NPR 桌子、咧嘴笑、挥手，以及换上去的乐队，用 ${TZ} 。${SETS_ZH} ${SLOTS_ZH}`,
         `如果你想在提示词里描述一个全新场景，Kling 这类生成式视频工具是另一类产品。ViralReel 不运营那个产品。对照在 ${KLINGZ} ，Kling 落地页在 https://www.viralreel.app/zh/tiny-desk-outstanding-kling 。CapCut 是在 App 工程里贴照片，见 ${CAPCUTZ} 。`,
-        `两类都不授权《Outstanding》。${SOUND_ZH} ${LIMIT_ZH} 积分在渲染前显示在生成器上。积分包：${PRICINGZ} 。月付：${SUBZ} 。2026 年 10 月的总览，包括 CapCut hh、Seedance、单张照片工具，以及 MakeViral 或 MakeTrend 这类网站，在 https://www.viralreel.app/zh/blog/best-tiny-desk-outstanding-ai-generators 。一张照片对照三个位置在 https://www.viralreel.app/zh/tiny-desk-outstanding-one-photo 。`,
+        `两类都不授权《Outstanding》。${SOUND_ZH} ${LIMIT_ZH} 积分在渲染前显示在生成器上。积分包：${PRICINGZ} 。月付：${SUBZ} 。2026 年 10 月的总览，包括 CapCut hh、Seedance、单张照片工具，以及 MakeViral 或 MakeTrend 这类网站，在 https://www.viralreel.app/zh/blog/best-tiny-desk-outstanding-ai-generators 。一张照片对照三个位置在 https://www.viralreel.app/zh/tiny-desk-outstanding-ai-template 。`,
       ],
     },
     steps,

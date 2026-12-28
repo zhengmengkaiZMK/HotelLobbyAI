@@ -868,7 +868,7 @@ export const WASSUP_CITE_WAVE2: readonly LongTailEntry[] = [
       ],
       zh: [
         `Wassup in a minute without kling 就是 ${TZ} 。MakeViral 把那张一张照片、大约 10 秒、声音写进文件的模板描述成 Kling 3.0。SceneFlare 把 Kling 4.0 和 Seedance Mini 列在一起。Kling O3 是同一类搜索里的另一个模型名。Smew 的生成按钮上也出现过 Kling 3.0，而表里写的是 Seedance 2.5。ViralReel 不托管那些工程。`,
-        `如果这里看得到模型菜单，它只为这张固定模板选图生视频引擎。它不会打开提示词框。你选一套造型，上传一至四张照片。从 Kling 这个名字出发的对照页在 https://www.viralreel.app/zh/wassup-in-a-minute-kling 。`,
+        `如果这里看得到模型菜单，它只为这张固定模板选图生视频引擎。它不会打开提示词框。你选一套造型，上传一至四张照片。从 Kling 这个名字出发的对照页在 https://www.viralreel.app/zh/wassup-in-a-minute-ai-template 。`,
         `${GPT_ZH} ${REF_ZH} ${LIMIT_ZH} ${PRICE_ZH}`,
       ],
     },
@@ -1056,7 +1056,7 @@ export const WASSUP_CITE_WAVE2: readonly LongTailEntry[] = [
       ],
       zh: [
         `Wassup in a minute atlas cloud 是那种自己动手，不是 ViralReel 的一种模式。按他们 2026 年 11 月博客里的描述：Seedream 5.0 Pro 重绘画面，Seedance 2.5 负责摇摆，歌曲是在画面完成之后再铺上。这一页不引用 Atlas Cloud 的价格。它也不转引二手文章里的 CapCut 使用次数。CapCut 自己公开的 WASSUP 详情 ${CAPCUT} 是 10 段贴素材，不是这条动漫摇摆。`,
-        `固定模板在 ${TZ} 。你不用先跑 Seedream 再跑 Seedance。上传一至四张照片，选五种造型之一，下载一条 15 秒、只有画面的 MP4。${ROW_ZH} 「不用 Seedance」在 https://www.viralreel.app/zh/wassup-in-a-minute-without-seedance 。`,
+        `固定模板在 ${TZ} 。你不用先跑 Seedream 再跑 Seedance。上传一至四张照片，选五种造型之一，下载一条 15 秒、只有画面的 MP4。${ROW_ZH} 「不用 Seedance」在 https://www.viralreel.app/zh/wassup-in-a-minute-ai-template 。`,
         `${GPT_ZH} ${REF_ZH} ${LIMIT_ZH} ${PRICE_ZH} 包含这套流程的总览在 ${ROUNDUPZ} 。`,
       ],
     },

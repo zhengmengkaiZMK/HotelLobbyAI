@@ -125,7 +125,7 @@ export const TINY_DESK_CITE_TAILS: readonly LongTailEntry[] = [
       zh: [
         `Tiny desk outstanding seedance 的意思是「用那个模型做这张桌子」。Seedance 2.5 和 Wan 3.0 是同一类搜索：一个生成式视频模型、一段提示词或参考，再加上那个产品写进文件里的音频。ViralReel 不托管那些工程，也不引用它们的价格。包括 Kling 和 Higgsfield 在内的类别对照在 ${ROUNDUPZ} 。Kling 单独的对照在 ${KLINGZ} 。`,
         `浏览器模板在 ${TZ} 。如果看得到进阶模型菜单，它只是为这张固定模板选图生视频引擎。它不是 Seedance 2.5 工程，也不是用来写一间新办公室的 Wan 3.0 提示词。${SLOTS_ZH} ${EXPORT_ZH}`,
-        `跳过那个模型的页面是 https://www.viralreel.app/zh/tiny-desk-outstanding-without-seedance 。Higgsfield 风格的动作迁移在 https://www.viralreel.app/zh/tiny-desk-outstanding-higgsfield 。${LIMIT_ZH} ${PRICE_ZH}`,
+        `跳过那个模型的页面是 https://www.viralreel.app/zh/tiny-desk-outstanding-ai-template 。Higgsfield 风格的动作迁移在 https://www.viralreel.app/zh/tiny-desk-outstanding-higgsfield 。${LIMIT_ZH} ${PRICE_ZH}`,
       ],
     },
     steps,
@@ -375,7 +375,7 @@ export const TINY_DESK_CITE_TAILS: readonly LongTailEntry[] = [
       zh: [
         `搜 tiny desk outstanding group photo 常常默认工具会从一张图里找出每张脸。ViralReel 不会。在 ${TZ} ，每个位置是单独上传。${SLOTS_ZH}`,
         `如果照片里的人都同意，把你要用的脸裁出来，放进三个位置。也可以把合影放进一个位置，另外两个位置放其他同意的照片。裁切仍由你负责。这一页不会替你识别人。`,
-        `单张照片工具是另一类：https://www.viralreel.app/zh/tiny-desk-outstanding-one-photo 。${LIMIT_ZH} ${EXPORT_ZH}`,
+        `单张照片工具是另一类：https://www.viralreel.app/zh/tiny-desk-outstanding-ai-template 。${LIMIT_ZH} ${EXPORT_ZH}`,
       ],
     },
     steps,
@@ -575,7 +575,7 @@ export const TINY_DESK_CITE_TAILS: readonly LongTailEntry[] = [
       zh: [
         `CapCut 模板 hh 是 2026 年 10 月 24 日之后大家打开的那个工程，当时 #tinydeskconcertai 教程传开。在那个 App 里，你把一张照片贴进模板，在 CapCut 时间线上裁切。ViralReel 不托管那个工程，不运营 CapCut，也不给 hh 和其他 CapCut 模板排名。`,
         `浏览器路径在 ${TZ} 。${SLOTS_ZH} ${EXPORT_ZH} 如果后面的剪辑还在 CapCut 里，你仍可以把这条 MP4 再放进去。`,
-        `更早写的 CapCut 对照，当时 hh 还没有自己的页面，在 ${CAPCUTZ} 。「不用 CapCut」的说法在 https://www.viralreel.app/zh/tiny-desk-outstanding-without-capcut 。CapCut 以外的单张照片工具在 https://www.viralreel.app/zh/tiny-desk-outstanding-one-photo 。总览在 ${ROUNDUPZ} 。`,
+        `更早写的 CapCut 对照，当时 hh 还没有自己的页面，在 ${CAPCUTZ} 。「不用 CapCut」的说法在 https://www.viralreel.app/zh/tiny-desk-outstanding-without-capcut 。CapCut 以外的单张照片工具在 https://www.viralreel.app/zh/tiny-desk-outstanding-ai-template 。总览在 ${ROUNDUPZ} 。`,
       ],
     },
     steps,

@@ -52,7 +52,7 @@ export const WASSUP_INTENT_TAILS: readonly LongTailEntry[] = [
       ],
       zh: [
         `搜 wassup in a minute ai generator 要的是照片生成工具，不是梗介绍。打开 ${TZ} 。上传一至四张清晰照片，每张一个人，生成 9:16 的 MP4。${OUTFITS_ZH} 这条模板时长是 15 秒，摇摆才能被认成这条趋势。`,
-        `你不用写提示词，也不用自己画角色。白底、软阴影和左右摇摆都已经在模板里。普通「生成器」页是 https://www.viralreel.app/zh/wassup-in-a-minute-generator 。`,
+        `你不用写提示词，也不用自己画角色。白底、软阴影和左右摇摆都已经在模板里。普通「生成器」页是 https://www.viralreel.app/zh/wassup-in-a-minute-ai-template 。`,
         `${SOUND_ZH} 在 TikTok、Reels 或 Shorts 里另加，并打开 AI 标注。${LIMIT_ZH} 积分在生成前显示。`,
       ],
     },
