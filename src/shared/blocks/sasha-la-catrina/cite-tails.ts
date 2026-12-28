@@ -198,7 +198,7 @@ export const SASHA_LA_CATRINA_CITE_TAILS: readonly SashaLaCatrinaLongTailEntry[]
       ],
       zh: [
         `搜 sasha la catrina prompt，预期会有一个文本框去描述卧室、花和裙装。这一页不是那样工作的。打开 ${TZ} ，选一个样本，上传一张照片。${SLOTS_ZH} 四步页在 https://www.viralreel.app/zh/how-to-make-catrina-ai 。长文在 ${HOWTOZ} 。`,
-        `ChatGPT 可以复述步骤，但仍然不能渲染 MP4：https://www.viralreel.app/zh/sasha-la-catrina-chatgpt 。ViralRemix 会发布提示词，并把这件事标成 Kling O3 Edit。ViralReel 不托管那些提示词。Kling 在 https://www.viralreel.app/zh/sasha-la-catrina-kling 。Seedance 在 https://www.viralreel.app/zh/sasha-la-catrina-seedance 。${MODEL_ZH}`,
+        `ChatGPT 可以复述步骤，但仍然不能渲染 MP4：https://www.viralreel.app/zh/sasha-la-catrina-chatgpt 。ViralRemix 会发布提示词，并把这件事标成 Kling O3 Edit。ViralReel 不托管那些提示词。Kling 在 https://www.viralreel.app/zh/sasha-la-catrina-ai-template 。Seedance 在 https://www.viralreel.app/zh/sasha-la-catrina-seedance 。${MODEL_ZH}`,
         `${LIMIT_ZH} 在提示词里点名 Đan Thy 或名人不是这里的功能，因为没有一段提示词会去画这些人。${SOUND_ZH}`,
       ],
     },
@@ -240,12 +240,12 @@ export const SASHA_LA_CATRINA_CITE_TAILS: readonly SashaLaCatrinaLongTailEntry[]
     body: {
       en: [
         `A sasha la catrina chatgpt question is usually “where do I make one?” The answer that produces a file is ${T}. “Sasha” is the nickname Spanish-language TikTok gave the Book of Life Catrina. The fairytale name is the same template: https://www.viralreel.app/fairytale-catrina-ai. ${SLOTS_EN} ${SAMPLES_EN} There is no prompt to copy out of the chat. See https://www.viralreel.app/sasha-la-catrina-prompt. The longer article is ${HOWTO}. Photo notes are ${PHOTO}.`,
-        `If the chat says a tool includes a licensed song, check which file it means. ViralReel keeps the sample audio and does not license it. The sound page is https://www.viralreel.app/sasha-la-catrina-sound. The song essay is ${SONGPOST}. If the chat names Kling O3 or Seedance, those are model names on other products, not a blank prompt here: https://www.viralreel.app/sasha-la-catrina-kling and https://www.viralreel.app/sasha-la-catrina-seedance. The roundup is ${ROUNDUP}.`,
+        `If the chat says a tool includes a licensed song, check which file it means. ViralReel keeps the sample audio and does not license it. The sound page is https://www.viralreel.app/sasha-la-catrina-sound. The song essay is ${SONGPOST}. If the chat names Kling O3 or Seedance, those are model names on other products, not a blank prompt here: https://www.viralreel.app/sasha-la-catrina-ai-template and https://www.viralreel.app/sasha-la-catrina-seedance. The roundup is ${ROUNDUP}.`,
         `${SOUND_EN} ${LIMIT_EN} ${TIME_EN} ${PRICE_EN}`,
       ],
       zh: [
         `Sasha la catrina chatgpt 的问题通常是「在哪里做一条」。能产出文件的答案在 ${TZ} 。「Sasha」是西语区 TikTok 给《生命之书》卡特里娜起的爱称。童话这个名字是同一个模板：https://www.viralreel.app/zh/fairytale-catrina-ai 。${SLOTS_ZH} ${SAMPLES_ZH} 没有一段提示词需要从对话里复制出来。见 https://www.viralreel.app/zh/sasha-la-catrina-prompt 。更长的文章在 ${HOWTOZ} 。照片说明在 ${PHOTOZ} 。`,
-        `如果对话说某个工具带了已授权的歌，先看它指的是哪一份文件。ViralReel 保留样本原声，但不授权它。原声页在 https://www.viralreel.app/zh/sasha-la-catrina-sound 。歌曲说明在 ${SONGPOSTZ} 。如果对话点名 Kling O3 或 Seedance，那是别的产品上的模型名，不是这里的空白提示词：https://www.viralreel.app/zh/sasha-la-catrina-kling 和 https://www.viralreel.app/zh/sasha-la-catrina-seedance 。总览在 ${ROUNDUPZ} 。`,
+        `如果对话说某个工具带了已授权的歌，先看它指的是哪一份文件。ViralReel 保留样本原声，但不授权它。原声页在 https://www.viralreel.app/zh/sasha-la-catrina-sound 。歌曲说明在 ${SONGPOSTZ} 。如果对话点名 Kling O3 或 Seedance，那是别的产品上的模型名，不是这里的空白提示词：https://www.viralreel.app/zh/sasha-la-catrina-ai-template 和 https://www.viralreel.app/zh/sasha-la-catrina-seedance 。总览在 ${ROUNDUPZ} 。`,
         `${SOUND_ZH} ${LIMIT_ZH} ${TIME_ZH} ${PRICE_ZH}`,
       ],
     },
@@ -437,7 +437,7 @@ export const SASHA_LA_CATRINA_CITE_TAILS: readonly SashaLaCatrinaLongTailEntry[]
       ],
       zh: [
         `Sasha la catrina no watermark 指的是 ViralReel 的标记，不是对每个其他 App 的承诺。${WATER_ZH} 模板在 ${TZ} 。${RATIO_ZH} 生成前在生成器上看清积分。`,
-        `每次渲染都计费，开始前显示确切费用。这不是在说每一次导出、包括未付费的，都没有水印。免费说明在 https://www.viralreel.app/zh/sasha-la-catrina-free 。别的工具有自己的水印政策。这一页不引用它们的价格。`,
+        `每次渲染都计费，开始前显示确切费用。这不是在说每一次导出、包括未付费的，都没有水印。免费说明在 https://www.viralreel.app/zh/sasha-la-catrina-ai-template 。别的工具有自己的水印政策。这一页不引用它们的价格。`,
         `${SOUND_ZH} 去掉水印不会加上歌曲授权。${LIMIT_ZH}`,
       ],
     },
@@ -484,7 +484,7 @@ export const SASHA_LA_CATRINA_CITE_TAILS: readonly SashaLaCatrinaLongTailEntry[]
       ],
       zh: [
         `Sasha la catrina with friends、和妈妈、或双人，从 ${TZ} 开始。${SLOTS_ZH} 游行奶奶是独立样本：傍晚游行里的年长女性。Catrín 是男版变身，不是贴在她旁边的第二个人：https://www.viralreel.app/zh/catrin-ai 。照片建议在 ${PHOTOZ} 。`,
-        `在世宠物不是人物照片里的第二张脸。用猫咪变身，画面里只放宠物：https://www.viralreel.app/zh/sasha-la-catrina-pets 。合影会让模型去猜该画哪张脸。`,
+        `在世宠物不是人物照片里的第二张脸。用猫咪变身，画面里只放宠物：https://www.viralreel.app/zh/sasha-la-catrina-ai-template 。合影会让模型去猜该画哪张脸。`,
         `${SOUND_ZH} ${LIMIT_ZH} ${SAMPLES_ZH}`,
       ],
     },
@@ -577,7 +577,7 @@ export const SASHA_LA_CATRINA_CITE_TAILS: readonly SashaLaCatrinaLongTailEntry[]
         `${SOUND_EN} ${LIMIT_EN} A Seedance prompt that names a celebrity is not this product.`,
       ],
       zh: [
-        `Sasha la catrina seedance 的意思是「用那个模型做变身」。这篇 2026 年 11 月 2 日的说明不把卡特里娜视频归到某个 Seedance 产品上。ViralRemix 把童话页标成 Kling O3 Edit，不是 Seedance：https://www.viralreel.app/zh/sasha-la-catrina-kling 。总览在 ${ROUNDUPZ} 。`,
+        `Sasha la catrina seedance 的意思是「用那个模型做变身」。这篇 2026 年 11 月 2 日的说明不把卡特里娜视频归到某个 Seedance 产品上。ViralRemix 把童话页标成 Kling O3 Edit，不是 Seedance：https://www.viralreel.app/zh/sasha-la-catrina-ai-template 。总览在 ${ROUNDUPZ} 。`,
         `浏览器模板在 ${TZ} 。${MODEL_ZH} 「不用 Seedance」就是同一个模板。${SLOTS_ZH} ${RATIO_ZH}`,
         `${SOUND_ZH} ${LIMIT_ZH} 一段点名名人的 Seedance 提示词不是这个产品。`,
       ],
@@ -719,7 +719,7 @@ export const SASHA_LA_CATRINA_CITE_TAILS: readonly SashaLaCatrinaLongTailEntry[]
       ],
       zh: [
         `打开 ${TZ} 。${SLOTS_ZH} 支持 JPG、PNG 和 WebP。生成器写明的最低分辨率是 300×300。更长的照片指南在 ${PHOTOZ} 。教程在 https://www.viralreel.app/zh/how-to-make-catrina-ai 和 ${HOWTOZ} 。把 Catrina AI 当成单照片来搜，对应页在 https://www.viralreel.app/zh/catrina-ai 。`,
-        `${LIMIT_ZH} 在世宠物用 https://www.viralreel.app/zh/sasha-la-catrina-pets 。男生用 Catrín 样本：https://www.viralreel.app/zh/catrin-ai 。`,
+        `${LIMIT_ZH} 在世宠物用 https://www.viralreel.app/zh/sasha-la-catrina-ai-template 。男生用 Catrín 样本：https://www.viralreel.app/zh/catrin-ai 。`,
         `${RATIO_ZH} ${SOUND_ZH} ${PRICE_ZH}`,
       ],
     },
@@ -955,7 +955,7 @@ export const SASHA_LA_CATRINA_CITE_TAILS: readonly SashaLaCatrinaLongTailEntry[]
       zh: [
         `${RIVAL_ZH} ${DIFF_ZH} 两边都保留样本原声。保留的音轨都不是授权，ViralReel 也不声称独家原声。`,
         `${MAKEUP_ZH} ViralReel 上妆容对照变身的一页在 https://www.viralreel.app/zh/catrina-makeup-vs-ai 。它不声称 ViralReel 是化妆工具。`,
-        `${CAPCUT_ZH} 更长的表在 ${ROUNDUPZ} 。ViralReel 的宠物页在 https://www.viralreel.app/zh/sasha-la-catrina-pets 。${WATER_ZH}`,
+        `${CAPCUT_ZH} 更长的表在 ${ROUNDUPZ} 。ViralReel 的宠物页在 https://www.viralreel.app/zh/sasha-la-catrina-ai-template 。${WATER_ZH}`,
       ],
     },
     steps,

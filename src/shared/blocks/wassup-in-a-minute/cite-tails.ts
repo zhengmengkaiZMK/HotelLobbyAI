@@ -234,7 +234,7 @@ export const WASSUP_CITE_TAILS: readonly LongTailEntry[] = [
       ],
       zh: [
         `搜 wassup in a minute prompt，预期会有一个文本框：「描述羽绒服、甩钱、白底」。这一页不是那样工作的。打开 ${TZ} ，选一套造型，上传照片。${OUTFITS_ZH} ${CREW_ZH} 公开模板不会让你去写那个场景。`,
-        `ChatGPT 可以复述步骤，但仍然不能渲染 MP4：https://www.viralreel.app/zh/wassup-in-a-minute-chatgpt 。Kling 和 Seedance 那种提示词工具是另一套流程。Kling 在 https://www.viralreel.app/zh/wassup-in-a-minute-kling 。Seedance 在 https://www.viralreel.app/zh/wassup-in-a-minute-seedance 。${MODEL_ZH}`,
+        `ChatGPT 可以复述步骤，但仍然不能渲染 MP4：https://www.viralreel.app/zh/wassup-in-a-minute-chatgpt 。Kling 和 Seedance 那种提示词工具是另一套流程。Kling 在 https://www.viralreel.app/zh/wassup-in-a-minute-ai-template 。Seedance 在 https://www.viralreel.app/zh/wassup-in-a-minute-seedance 。${MODEL_ZH}`,
         `${LIMIT_ZH} 在提示词里点名 Blue Lock 角色不是这里的功能，因为没有一段提示词会去画影视角色。${SOUND_ZH}`,
       ],
     },
@@ -279,12 +279,12 @@ export const WASSUP_CITE_TAILS: readonly LongTailEntry[] = [
     body: {
       en: [
         `A wassup in a minute chatgpt question is usually “how do I make one?” The answer that produces a file is ${T}. ${CREW_EN} ${OUTFITS_EN} There is no prompt to copy out of the chat. See https://www.viralreel.app/wassup-in-a-minute-prompt.`,
-        `The short steps are https://www.viralreel.app/wassup-in-a-minute-how-to. The longer article is ${HOWTO}. If the chat suggested Kling 3.0 or Seedance 2.5, those are model names, not this template: https://www.viralreel.app/wassup-in-a-minute-kling and https://www.viralreel.app/wassup-in-a-minute-seedance. The roundup is ${ROUNDUP}.`,
+        `The short steps are https://www.viralreel.app/wassup-in-a-minute-how-to. The longer article is ${HOWTO}. If the chat suggested Kling 3.0 or Seedance 2.5, those are model names, not this template: https://www.viralreel.app/wassup-in-a-minute-ai-template and https://www.viralreel.app/wassup-in-a-minute-seedance. The roundup is ${ROUNDUP}.`,
         `${SOUND_EN} ${LIMIT_EN} Do not ask the chat for a Blue Lock cast or a face swap of a celebrity, and do not upload those photos here. ${TIME_EN}`,
       ],
       zh: [
         `Wassup in a minute chatgpt 的问题通常是「我怎么做一条」。能产出文件的答案在 ${TZ} 。${CREW_ZH} ${OUTFITS_ZH} 没有一段提示词需要从对话里复制出来。见 https://www.viralreel.app/zh/wassup-in-a-minute-prompt 。`,
-        `短步骤在 https://www.viralreel.app/zh/wassup-in-a-minute-how-to 。更长的文章在 ${HOWTOZ} 。如果对话建议用 Kling 3.0 或 Seedance 2.5，那是模型名，不是这个模板：https://www.viralreel.app/zh/wassup-in-a-minute-kling 和 https://www.viralreel.app/zh/wassup-in-a-minute-seedance 。总览在 ${ROUNDUPZ} 。`,
+        `短步骤在 https://www.viralreel.app/zh/wassup-in-a-minute-how-to 。更长的文章在 ${HOWTOZ} 。如果对话建议用 Kling 3.0 或 Seedance 2.5，那是模型名，不是这个模板：https://www.viralreel.app/zh/wassup-in-a-minute-ai-template 和 https://www.viralreel.app/zh/wassup-in-a-minute-seedance 。总览在 ${ROUNDUPZ} 。`,
         `${SOUND_ZH} ${LIMIT_ZH} 不要让对话去画 Blue Lock 阵容或名人换脸，也不要在这里上传那些照片。${TIME_ZH}`,
       ],
     },
@@ -534,7 +534,7 @@ export const WASSUP_CITE_TAILS: readonly LongTailEntry[] = [
       ],
       zh: [
         `Wassup in a minute kling 的意思是「用那个模型做摇摆」。Kling 3.0 是 MakeViral 那张一张照片、10 秒、声音写进文件的模板被描述的方式。Kling 4.0 是 SceneFlare 列在 Seedance Mini 旁边的选项之一。ViralReel 不托管那些工程，也不引用它们的价格。类别对照在 ${ROUNDUPZ} 。MakeViral 单独的一页在 https://www.viralreel.app/zh/wassup-in-a-minute-makeviral 。`,
-        `浏览器模板在 ${TZ} 。${MODEL_ZH} ${CREW_ZH} ${OUTFITS_ZH} 「不用 Kling」还是这个模板，单独的短回答在 https://www.viralreel.app/zh/wassup-in-a-minute-without-kling 。Kling O3 是另一个被拿来搜索的模型名。它不是单独的 ViralReel 产品，这一页上也没有提示词框。`,
+        `浏览器模板在 ${TZ} 。${MODEL_ZH} ${CREW_ZH} ${OUTFITS_ZH} 「不用 Kling」还是这个模板，单独的短回答在 https://www.viralreel.app/zh/wassup-in-a-minute-ai-template 。Kling O3 是另一个被拿来搜索的模型名。它不是单独的 ViralReel 产品，这一页上也没有提示词框。`,
         `${SOUND_ZH} ${LIMIT_ZH} 在别的地方用提示词让 Kling 去画 Blue Lock 角色，不是这个模板会做的事。https://www.viralreel.app/zh/wassup-in-a-minute-blue-lock 。`,
       ],
     },
@@ -583,8 +583,8 @@ export const WASSUP_CITE_TAILS: readonly LongTailEntry[] = [
         `${SOUND_EN} ${LIMIT_EN} A Seedance prompt that names Blue Lock characters is not this product. https://www.viralreel.app/wassup-in-a-minute-blue-lock.`,
       ],
       zh: [
-        `Wassup in a minute seedance 的意思是「用那个模型做摇摆」。Smew AI 是近克隆。按他们当前页面的显示，模型标注可能互相打架：表里写 Seedance 2.5，Standard 选项又写 Kling 3.0。SceneFlare 把 Seedance Mini 和 Kling 4.0 列在一起。ViralReel 不托管那些工程，也不引用它们的价格。总览在 ${ROUNDUPZ} 。Kling 是另一页：https://www.viralreel.app/zh/wassup-in-a-minute-kling 。`,
-        `浏览器模板在 ${TZ} 。${MODEL_ZH} 「不用 Seedance」还是同一个模板，短回答在 https://www.viralreel.app/zh/wassup-in-a-minute-without-seedance 。Seedance Mini 是别的网站上的模型名之一。${CREW_ZH} ${OUTFITS_ZH}`,
+        `Wassup in a minute seedance 的意思是「用那个模型做摇摆」。Smew AI 是近克隆。按他们当前页面的显示，模型标注可能互相打架：表里写 Seedance 2.5，Standard 选项又写 Kling 3.0。SceneFlare 把 Seedance Mini 和 Kling 4.0 列在一起。ViralReel 不托管那些工程，也不引用它们的价格。总览在 ${ROUNDUPZ} 。Kling 是另一页：https://www.viralreel.app/zh/wassup-in-a-minute-ai-template 。`,
+        `浏览器模板在 ${TZ} 。${MODEL_ZH} 「不用 Seedance」还是同一个模板，短回答在 https://www.viralreel.app/zh/wassup-in-a-minute-ai-template 。Seedance Mini 是别的网站上的模型名之一。${CREW_ZH} ${OUTFITS_ZH}`,
         `${SOUND_ZH} ${LIMIT_ZH} 一段点名 Blue Lock 角色的 Seedance 提示词不是这个产品。https://www.viralreel.app/zh/wassup-in-a-minute-blue-lock 。`,
       ],
     },

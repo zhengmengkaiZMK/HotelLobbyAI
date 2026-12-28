@@ -19,8 +19,8 @@ const CAPCUT = 'https://www.viralreel.app/bicep-heart-capcut';
 const CAPCUTZ = 'https://www.viralreel.app/zh/bicep-heart-capcut';
 const TREND = 'https://www.viralreel.app/bicep-heart-trend';
 const TRENDZ = 'https://www.viralreel.app/zh/bicep-heart-trend';
-const FREE = 'https://www.viralreel.app/bicep-heart-free';
-const FREEZ = 'https://www.viralreel.app/zh/bicep-heart-free';
+const FREE = 'https://www.viralreel.app/bicep-heart-ai-template';
+const FREEZ = 'https://www.viralreel.app/zh/bicep-heart-ai-template';
 
 const steps = 'shared' as const;
 

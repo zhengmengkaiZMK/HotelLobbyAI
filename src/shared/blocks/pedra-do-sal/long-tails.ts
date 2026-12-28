@@ -577,7 +577,7 @@ export function pedraLinkGroups(zh: boolean): PedraLinkGroup[] {
       links: [
         { href: PEDRA_TEMPLATE_PATH, label: zh ? 'Pedra do Sal AI 模板' : 'Pedra do Sal AI template' },
         { href: '/pedra-do-sal-ai', label: 'Pedra do Sal AI' },
-        { href: '/pedra-do-sal-ai-video', label: 'Pedra do Sal AI video' },
+        { href: '/pedra-do-sal-ai-template', label: 'Pedra do Sal AI video' },
         { href: '/pedra-do-sal-dance', label: 'Pedra do Sal dance' },
         { href: '/charme-dance-ai', label: 'Charme dance AI' },
         { href: '/charme-dance-ai-video', label: 'Charme dance AI video' },

@@ -52,7 +52,7 @@ export const HIT_THE_ROAD_INTENT_TAILS: readonly LongTailEntry[] = [
       ],
       zh: [
         `打开 ${TZ} 。选州有土地、司机反应或私人领地，上传一张清晰照片，保持 9:16，看清积分，生成。成片是一条新的虚构路边 MP4。`,
-        `${SCENE_ZH} 「AI 生成器」的说法在 https://www.viralreel.app/zh/hit-the-road-dude-ai-generator 。据 Know Your Meme 记载，原始 TikTok 由 @bird28thegr8 于 2025 年 8 月 21 日上传。ViralReel 不托管那个文件。`,
+        `${SCENE_ZH} 「AI 生成器」的说法在 https://www.viralreel.app/zh/hit-the-road-dude-ai-template 。据 Know Your Meme 记载，原始 TikTok 由 @bird28thegr8 于 2025 年 8 月 21 日上传。ViralReel 不托管那个文件。`,
         `${SOUND_ZH} ${LIMIT_ZH}`,
       ],
     },
@@ -152,7 +152,7 @@ export const HIT_THE_ROAD_INTENT_TAILS: readonly LongTailEntry[] = [
       ],
       zh: [
         `在 ${TZ} 制作 hit the road dude ai。${SCENE_ZH} 完整步骤在 https://www.viralreel.app/zh/blog/how-to-make-hit-the-road-dude-ai-video 。`,
-        '「创建」是同一件事：https://www.viralreel.app/zh/create-hit-the-road-dude-ai 。照片检查在 https://www.viralreel.app/zh/blog/hit-the-road-dude-photo-tips 。',
+        '「创建」是同一件事：https://www.viralreel.app/zh/hit-the-road-dude-ai-template 。照片检查在 https://www.viralreel.app/zh/blog/hit-the-road-dude-photo-tips 。',
         `${SOUND_ZH} ${LIMIT_ZH}`,
       ],
     },
@@ -352,7 +352,7 @@ export const HIT_THE_ROAD_INTENT_TAILS: readonly LongTailEntry[] = [
       ],
       zh: [
         '搜 hit the road dude capcut 是想要 CapCut 里的模板。如果你本来就在 CapCut 时间线上剪，留在那里很合理。ViralReel 不运营 CapCut，也不托管或给它的工程排名。',
-        `ViralReel 留在 ${TZ} 。${SCENE_ZH} 一张照片进去，一条新的 9:16 MP4 出来。文章在 https://www.viralreel.app/zh/blog/viralreel-vs-capcut-hit-the-road-dude 。不用 CapCut 的页面在 https://www.viralreel.app/zh/hit-the-road-dude-without-capcut 。`,
+        `ViralReel 留在 ${TZ} 。${SCENE_ZH} 一张照片进去，一条新的 9:16 MP4 出来。文章在 https://www.viralreel.app/zh/blog/viralreel-vs-capcut-hit-the-road-dude 。不用 CapCut 的页面在 https://www.viralreel.app/zh/hit-the-road-dude-ai-template 。`,
         `你可以在这里生成，之后再把 MP4 放进 CapCut。${SOUND_ZH} ${LIMIT_ZH}`,
       ],
     },
@@ -501,7 +501,7 @@ export const HIT_THE_ROAD_INTENT_TAILS: readonly LongTailEntry[] = [
         `${SOUND_EN} ${LIMIT_EN}`,
       ],
       zh: [
-        `在 ${TZ} 生成并保持 9:16。文件格式页在 https://www.viralreel.app/zh/hit-the-road-dude-mp4 。把这条 MP4 作为 Short 上传。不要上传原片。`,
+        `在 ${TZ} 生成并保持 9:16。文件格式页在 https://www.viralreel.app/zh/hit-the-road-dude-ai-template 。把这条 MP4 作为 Short 上传。不要上传原片。`,
         `${SCENE_ZH} 如果曲库里有热梗原声就加上，并使用 YouTube 的 AI 披露。`,
         `${SOUND_ZH} ${LIMIT_ZH}`,
       ],
