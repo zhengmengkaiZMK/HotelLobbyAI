@@ -603,14 +603,17 @@ export const SEO_ZH_ONLY_REDIRECTS: readonly string[] = [
 
 /**
  * /zh/ 命中 301 时是否丢弃 locale 前缀、单跳直达英文保留页。
- * 两种情况生效：目标本身是 noindex 的中文主模板（所有指向这两个主模板的
- * 跳转，含 B 组 17 条与本轮之前已有的旧条目），或 key 在英文直达名单里。
+ * 三种情况生效：目标本身是 noindex 的中文主模板（所有指向这两个主模板的
+ * 跳转，含 B 组 17 条与本轮之前已有的旧条目）、key 在英文直达名单里，
+ * 或目标是 zh-only 收敛名单内的英文主模板（否则会先跳到 /zh/ 目标页、
+ * 再被 zh-only 301 转到英文页，形成 301→301 二跳链）。
  * 目标可收录的跳转（其他系列）不受影响，仍保留 /zh/ 前缀。
  */
 export function redirectDropsLocalePrefix(key: string, to: string): boolean {
   return (
     ZH_NOINDEX_TEMPLATE_PATHS.includes(`/${to}`) ||
-    SEO_REDIRECTS_ZH_TO_EN.includes(key)
+    SEO_REDIRECTS_ZH_TO_EN.includes(key) ||
+    SEO_ZH_ONLY_REDIRECTS.includes(to)
   );
 }
 
