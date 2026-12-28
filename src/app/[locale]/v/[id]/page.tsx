@@ -25,8 +25,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const robots = { index: false, follow: false };
   if (!share) return { title: zh ? '此视频已无法观看' : 'This video is no longer available', robots, openGraph: null, twitter: null, alternates: null };
 
-  const title = (share.templateName || (zh ? '分享视频' : 'Shared video')) + ' | ViralReel';
-  const description = zh ? '在 ViralReel 观看朋友分享的视频，也可以用你的照片做一个。' : 'Watch this video made on ViralReel, then make your own with a photo.';
+  // The caption the creator picked headlines the chat-app preview card: the
+  // recipient sees the prank line before they even open the link.
+  const title = share.caption || ((share.templateName || (zh ? '分享视频' : 'Shared video')) + ' | ViralReel');
+  const description = zh ? '朋友用 ViralReel 给你安排了一个角色。点开看看，然后做一条反击回去。' : 'A friend cast you in a meme with ViralReel. Watch it, then prank them back.';
   const url = new URL(sharePagePath(id, locale), envConfigs.app_url).href;
   const cover = new URL(shareCover(share.templateSlug, share.templateId), envConfigs.app_url).href;
   return {
@@ -57,7 +59,7 @@ export default async function SharedVideoPage({ params, searchParams }: Props) {
         <a href={back} className={styles.brand} aria-label="ViralReel"><img src="/logo.svg" alt="" /><b>Viral<span>Reel</span></b></a>
         <a href={back}>{zh ? '探索 ViralReel' : 'Explore ViralReel'} ↗</a>
       </header>
-      <PublicVideo id={id} url={url} channel={s} name={name} zh={zh} templatePath={zh ? '/zh' + (path === '/' ? '' : path) : path} />
+      <PublicVideo id={id} url={url} channel={s} name={name} zh={zh} caption={share.caption} templatePath={zh ? '/zh' + (path === '/' ? '' : path) : path} />
       <footer className={styles.foot}><span>ViralReel.app</span><a className={styles.support} href="mailto:support@viralreel.app">support@viralreel.app</a></footer>
     </main>
   );

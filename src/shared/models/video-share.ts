@@ -64,7 +64,7 @@ export function decodeAttribution(raw: string | undefined, now = Date.now()): At
   return { shareId, visitorId, channel: shareChannel(channel), firstSeen };
 }
 
-export async function prepareVideoShare(task: ShareTask, hint?: { family: string; name: string; path: string }) {
+export async function prepareVideoShare(task: ShareTask, hint?: { family: string; name: string; path: string; caption?: string }) {
   if (task.mediaType !== 'video' || task.status !== 'success' || task.deletedAt) return null;
   const { family, aspectRatio } = readShareOptions(task.options);
   if (!family && !hint) return null;
@@ -79,6 +79,7 @@ export async function prepareVideoShare(task: ShareTask, hint?: { family: string
       templateName: hint?.name ?? '',
       templateSlug: hint?.path ?? '',
       aspectRatio,
+      caption: hint?.caption ?? '',
       // Share links are enabled as soon as the share record is created so the
       // generator can show the platform share buttons right after a video
       // finishes (product decision 2026-12-18: no explicit "create link"
@@ -107,6 +108,16 @@ export async function setVideoShareEnabled(share: Share, enabled: boolean) {
   return updated ?? null;
 }
 
+// Persist the prank/nominate caption the creator picked in the generator.
+// Called on every share-open request that carries a caption, so switching
+// presets before sharing updates the OG title and the landing page headline.
+export async function setVideoShareCaption(share: Share, caption: string) {
+  if (!caption || caption === share.caption) return share;
+  const [updated] = await db().update(videoShare).set({ caption, updatedAt: new Date() })
+    .where(and(eq(videoShare.id, share.id), eq(videoShare.userId, share.userId))).returning();
+  return updated ?? share;
+}
+
 async function loadShare(id: string, ownerId?: string) {
   if (!sharingEnabled() || !isShareId(id)) return null;
   try {
@@ -117,6 +128,7 @@ async function loadShare(id: string, ownerId?: string) {
       templateSlug: videoShare.templateSlug,
       templateId: videoShare.templateId,
       aspectRatio: videoShare.aspectRatio,
+      caption: videoShare.caption,
       task: aiTask,
     }).from(videoShare).innerJoin(aiTask,
       and(eq(videoShare.taskId, aiTask.id), eq(videoShare.userId, aiTask.userId))

@@ -611,6 +611,7 @@ export const videoShare = table(
     templateName: text('template_name').notNull().default(''),
     templateSlug: text('template_slug').notNull().default(''),
     aspectRatio: text('aspect_ratio').notNull().default(''),
+    caption: text('caption').notNull().default(''),
     enabled: integer('enabled', { mode: 'boolean' }).notNull().default(false),
     createdAt: integer('created_at', { mode: 'timestamp_ms' })
       .default(sqliteNowMs)

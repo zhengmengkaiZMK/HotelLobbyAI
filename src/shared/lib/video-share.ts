@@ -29,9 +29,30 @@ export function templatePath(value: unknown) {
   return path;
 }
 
-export function shareCopy(name: string, zh: boolean) {
+export function shareCopy(name: string, zh: boolean, caption?: string) {
+  if (caption) return caption;
   if (zh) return name ? '我在 ViralReel 做了一个有趣的「' + name + '」视频 😂 来看看，也用你的照片做一个 👇' : '我在 ViralReel 做了一个有趣的梗视频 😂 来看看，也用你的照片做一个 👇';
   return "I made a fun " + (name ? name + ' video' : 'meme video') + " on ViralReel 😂 Watch it, then make your own with your photo 👇";
+}
+
+// The prank/nominate caption the creator picks before sharing. It headlines
+// the share card (OG title) and the landing page, so it must stay short,
+// single-line and free of control characters.
+export const SHARE_CAPTION_MAX = 140;
+
+export function sanitizeShareCaption(value: unknown) {
+  if (typeof value !== 'string') return '';
+  const cleaned = value.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim();
+  return cleaned.slice(0, SHARE_CAPTION_MAX);
+}
+
+// Default caption presets shown in the generator. Tone: prank + humor
+// (product decision 2026-12-28); the first one auto-applies so every shared
+// link carries an emotional hook even when the creator just clicks through.
+export function shareCaptionPresets(zh: boolean) {
+  return zh
+    ? ['我发誓视频里那个人跟你长得一模一样 😂', '全网都在玩这个梗，我第一个想到的就是你', '你绝对猜不到我给你安排了什么角色……']
+    : ["Why does the guy in this look EXACTLY like you 😂", "Everyone's doing this trend — you came to mind first", "You'll never guess which role I cast you as…"];
 }
 
 type RecordOptions = Record<string, unknown>;

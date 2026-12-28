@@ -11,13 +11,18 @@ export async function POST(request: Request) {
     }
     const body = await request.json();
     const event = body?.event;
-    if (typeof body?.id !== 'string' || (event !== 'reshare_click' && event !== 'share_click' && event !== 'share_page_view' && event !== 'share_cta_click')) {
+    if (typeof body?.id !== 'string' || (event !== 'reshare_click' && event !== 'share_click' && event !== 'share_page_view' && event !== 'share_cta_click' &&
+        event !== 'caption_pick' && event !== 'share_reveal_click' && event !== 'revenge_cta_click')) {
       return new Response(null, { status: 400 });
     }
     const share = await loadPublicShare(body.id);
     if (!share) return new Response(null, { status: 404 });
     const channel = shareChannel(body.channel);
-    if (event === 'share_click') {
+    if (event === 'caption_pick') {
+      const user = await getUserInfo();
+      if (!user || user.id !== share.userId) return new Response(null, { status: 403 });
+      await recordShareEvent({ event, shareId: share.id, templateId: share.templateId, channel, userId: user.id });
+    } else if (event === 'share_click') {
       const user = await getUserInfo();
       if (!user || user.id !== share.userId || channel === 'direct') return new Response(null, { status: 403 });
       await recordShareEvent({ event, shareId: share.id, templateId: share.templateId, channel, userId: user.id });
