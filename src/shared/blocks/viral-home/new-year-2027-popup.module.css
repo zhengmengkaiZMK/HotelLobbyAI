@@ -9,6 +9,11 @@
   place-items: center;
   padding: 20px;
   animation: fadeIn 0.35s ease both;
+  /* The sign-up Drawer (vaul/Radix) sets body { pointer-events: none } while
+     open — on mobile it auto-opens before this popup, which would leave the
+     whole popup click-transparent (taps fall through to the drawer overlay).
+     Re-enable pointer events on the overlay so the CTA always works. */
+  pointer-events: auto;
 }
 @keyframes fadeIn {
   from { opacity: 0; }

@@ -34,6 +34,10 @@ export function NewYear2027Popup({ zh, preview = false }: { zh: boolean; preview
     const timer = setTimeout(() => {
       if (alreadyShown()) return;
       markShown();
+      // On mobile the session-level login prompt may have opened the sign
+      // drawer just before this popup. Close it so the popup is the only
+      // layer on screen and "Claim" opens the drawer from a clean state.
+      setIsShowSignModal(false);
       setOpen(true);
     }, 1400);
     return () => clearTimeout(timer);
