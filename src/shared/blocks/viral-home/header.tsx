@@ -12,7 +12,7 @@ import {
   type TrendingTemplate,
 } from '@/config/trending-templates';
 import { LocaleSelector } from '@/shared/blocks/common/locale-selector';
-import { NewYear2027Popup } from '@/shared/blocks/viral-home/new-year-2027-popup';
+// NewYear2027Popup 2026-12-29 下线（按需恢复：见文件末尾注释）
 import { SignUser } from '@/shared/blocks/sign/sign-user';
 import { useAppContext } from '@/shared/contexts/app';
 import { useIsMobile } from '@/shared/hooks/use-mobile';
@@ -267,7 +267,9 @@ export function ViralHeader({ onStart }: { onStart: () => void }) {
         </div>
       </div>
     </header>
-    <NewYear2027Popup zh={zh} />
+    {/* NewYear2027Popup 2026-12-29 按用户要求下线，恢复时加回：
+        <NewYear2027Popup zh={zh} /> 并恢复顶部 import（组件与样式保留在
+        new-year-2027-popup.tsx / .module.css，含手机端 pointer-events 修复） */}
     </>
   );
 }
