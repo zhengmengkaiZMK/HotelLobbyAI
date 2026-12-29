@@ -1,0 +1,197 @@
+/* New Year 2027 welcome popup — festive, premium, self-contained. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: rgba(10, 6, 20, 0.62);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  animation: fadeIn 0.35s ease both;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes popIn {
+  0% { opacity: 0; transform: translateY(28px) scale(0.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+  100% { transform: translateY(-90px) rotate(24deg); opacity: 0; }
+}
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 42px 6px rgba(240, 180, 60, 0.28); }
+  50% { box-shadow: 0 0 64px 14px rgba(240, 180, 60, 0.45); }
+}
+
+.card {
+  position: relative;
+  width: min(460px, 92vw);
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(165deg, #1b1032 0%, #2a1746 46%, #431d3e 100%);
+  color: #fff;
+  text-align: center;
+  animation: popIn 0.45s cubic-bezier(0.22, 1.2, 0.36, 1) both, glowPulse 3.2s ease-in-out 0.6s infinite;
+  border: 1px solid rgba(240, 190, 90, 0.35);
+}
+
+/* soft aurora glows behind content */
+.card::before,
+.card::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+}
+.card::before {
+  width: 260px; height: 260px;
+  left: -80px; top: -90px;
+  background: rgba(232, 66, 91, 0.4);
+}
+.card::after {
+  width: 280px; height: 280px;
+  right: -90px; bottom: -110px;
+  background: rgba(240, 170, 60, 0.32);
+}
+
+.close {
+  position: absolute;
+  top: 14px; right: 16px;
+  z-index: 3;
+  width: 32px; height: 32px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.close:hover { background: rgba(255, 255, 255, 0.22); }
+
+.body {
+  position: relative;
+  z-index: 2;
+  padding: 38px 30px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.icons {
+  font-size: 34px;
+  letter-spacing: 10px;
+  margin-bottom: 2px;
+  text-indent: 10px;
+}
+
+.year {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 6px;
+  text-indent: 6px;
+  text-transform: uppercase;
+  color: #f2c879;
+}
+
+.title {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.25;
+  font-weight: 800;
+  background: linear-gradient(92deg, #ffe9b8 8%, #f7b750 48%, #ff9d6c 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  margin: 2px 0 0;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.credits {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 14px 0 4px;
+  padding: 14px 30px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(242, 200, 121, 0.4);
+}
+.credits b {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  color: #ffd98a;
+}
+.credits span {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.note {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.cta {
+  margin-top: 18px;
+  width: 100%;
+  height: 50px;
+  border: 0;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #2b1608;
+  cursor: pointer;
+  background: linear-gradient(93deg, #ffd98a 0%, #f7b750 55%, #ff9d6c 100%);
+  box-shadow: 0 10px 26px rgba(247, 183, 80, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(247, 183, 80, 0.45);
+}
+.cta:active { transform: translateY(0); }
+
+.later {
+  margin-top: 10px;
+  border: 0;
+  background: none;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.later:hover { color: rgba(255, 255, 255, 0.8); }
+
+/* floating confetti sparks */
+.spark {
+  position: absolute;
+  z-index: 1;
+  font-size: 15px;
+  animation: floatUp 2.8s linear infinite;
+  pointer-events: none;
+}
+.spark:nth-child(1) { left: 12%; bottom: 12%; animation-delay: 0s; }
+.spark:nth-child(2) { left: 30%; bottom: 8%; animation-delay: 0.7s; font-size: 12px; }
+.spark:nth-child(3) { left: 52%; bottom: 14%; animation-delay: 1.3s; }
+.spark:nth-child(4) { left: 70%; bottom: 9%; animation-delay: 2s; font-size: 12px; }
+.spark:nth-child(5) { left: 86%; bottom: 13%; animation-delay: 1.6s; }
+
+@media (max-width: 560px) {
+  .body { padding: 30px 22px 24px; }
+  .title { font-size: 25px; }
+  .credits b { font-size: 36px; }
+}

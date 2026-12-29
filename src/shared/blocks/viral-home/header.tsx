@@ -12,6 +12,7 @@ import {
   type TrendingTemplate,
 } from '@/config/trending-templates';
 import { LocaleSelector } from '@/shared/blocks/common/locale-selector';
+import { NewYear2027Popup } from '@/shared/blocks/viral-home/new-year-2027-popup';
 import { SignUser } from '@/shared/blocks/sign/sign-user';
 import { useAppContext } from '@/shared/contexts/app';
 import { useIsMobile } from '@/shared/hooks/use-mobile';
@@ -109,6 +110,7 @@ export function ViralHeader({ onStart }: { onStart: () => void }) {
     );
 
   return (
+    <>
     <header className="site">
       <div className="container">
         <div className="nav">
@@ -265,5 +267,7 @@ export function ViralHeader({ onStart }: { onStart: () => void }) {
         </div>
       </div>
     </header>
+    <NewYear2027Popup zh={zh} />
+    </>
   );
 }
