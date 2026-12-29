@@ -27,7 +27,12 @@
 .viral-home .menu .trending-link{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:500;color:#71717a;padding:6px 10px;border-radius:6px;background:transparent;border:0;white-space:nowrap;line-height:1}
 .viral-home .menu .trending-link svg:first-child{color:#ea580c}
 .viral-home .menu .has-sub:hover .trending-link,.viral-home .menu .has-sub:focus-within .trending-link{background:#fff7ed;color:#9a3412}
-.viral-home .menu .submenu{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:248px;padding:8px;background:#fff;border:1px solid #e4e4e7;border-radius:12px;box-shadow:0 12px 36px #00000018;z-index:40}
+.viral-home .menu .submenu{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:248px;max-height:min(calc(100vh - 140px),620px);overflow-y:auto;overscroll-behavior:contain;padding:8px;background:#fff;border:1px solid #e4e4e7;border-radius:12px;box-shadow:0 12px 36px #00000018;z-index:40;scrollbar-width:thin;scrollbar-color:#e0e0e4 transparent}
+/* subtle scrollbar for the Trending submenu (Chrome/Safari/Edge) */
+.viral-home .menu .submenu::-webkit-scrollbar{width:6px}
+.viral-home .menu .submenu::-webkit-scrollbar-track{background:transparent}
+.viral-home .menu .submenu::-webkit-scrollbar-thumb{background:#e7e7ea;border-radius:3px}
+.viral-home .menu .submenu::-webkit-scrollbar-thumb:hover{background:#d6d6db}
 /* transparent bridge over the 6px gap: keeps :hover alive while the cursor
    travels from the Trending button down to the submenu */
 .viral-home .menu .submenu::before{content:'';position:absolute;top:-8px;left:0;right:0;height:8px}
