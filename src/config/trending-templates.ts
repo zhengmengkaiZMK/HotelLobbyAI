@@ -36,6 +36,20 @@ export interface TrendingTemplate {
 
 export const TRENDING_TEMPLATES: TrendingTemplate[] = [
   {
+    id: 'la-bamba-subway-ai',
+    name: ['La Bamba Subway AI', 'La Bamba Subway AI'],
+    pitch: [
+      'The N-train singalong recast: two photos, orange seats, the left rider sings with an arm in the air, the right rider laughs — a 15-second vertical clip with the subway recording already on the file.',
+      'N 线合唱换角：两张照片、橙色座位，左边举手唱歌，右边笑场——15 秒竖屏，地铁录音已经在成片里。',
+    ],
+    href: '/la-bamba-subway-ai',
+    colors: ['#f59e0b', '#365314'],
+    badge: 'hot',
+    vibes: ['couples', 'dance', 'pets'],
+    poster: '/templates/la-bamba-subway-couple-poster.jpg',
+    video: '/templates/la-bamba-subway-couple.mp4',
+  },
+  {
     id: 'bad-boys-reggie-scene-ai',
     name: ['Bad Boys Reggie Scene AI', 'Bad Boys 门口拷问'],
     pitch: [

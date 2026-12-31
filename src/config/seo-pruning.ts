@@ -380,6 +380,7 @@ const goneSet = new Set(SEO_GONE_SLUGS);
 export const ZH_NOINDEX_TEMPLATE_PATHS: readonly string[] = [
   '/charlie-brown-christmas-ai-template',
   '/first-time-in-a-fancy-cafe-ai-template',
+  '/la-bamba-subway-ai',
 ];
 
 /**

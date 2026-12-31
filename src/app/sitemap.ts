@@ -52,6 +52,7 @@ const staticRoutes = [
   { path: '/snapchat-recap-2026-ai', priority: 0.9, changeFrequency: 'weekly' as const },
   { path: '/bad-boys-reggie-scene-ai', priority: 0.9, changeFrequency: 'weekly' as const },
   { path: '/last-christmas-tell-me-when-to-go-ai', priority: 0.9, changeFrequency: 'weekly' as const },
+  { path: '/la-bamba-subway-ai', priority: 0.9, changeFrequency: 'weekly' as const },
   { path: '/wow-you-can-really-dance-ai', priority: 0.9, changeFrequency: 'weekly' as const },
   { path: '/to-me-my-x-men-ai', priority: 0.9, changeFrequency: 'weekly' as const },
   { path: '/headbop-ai', priority: 0.9, changeFrequency: 'weekly' as const },

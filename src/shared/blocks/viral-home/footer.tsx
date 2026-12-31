@@ -68,6 +68,11 @@ export function ViralFooter() {
       label: ['Elf on the Shelf AI', 'Elf on the Shelf AI 床边精灵'],
     },
     {
+      href: '/la-bamba-subway-ai',
+      label: ['La Bamba Subway AI', 'La Bamba Subway AI'],
+      chips: [{ href: '/blog/how-to-make-la-bamba-subway-ai-video', label: [t('How-to', '教程'), t('How-to', '教程')] }],
+    },
+    {
       href: '/bad-boys-reggie-scene-ai',
       label: ['Bad Boys Reggie Scene AI', 'Bad Boys Reggie 门口拷问'],
       chips: [{ href: '/blog/how-to-make-bad-boys-reggie-scene-ai-video', label: [t('How-to', '教程'), t('How-to', '教程')] }],
