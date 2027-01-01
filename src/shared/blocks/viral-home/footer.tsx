@@ -98,6 +98,16 @@ export function ViralFooter() {
       chips: [{ href: '/blog/how-to-make-wow-you-can-really-dance-ai-video', label: [t('How-to', '教程'), t('How-to', '教程')] }],
     },
     {
+      href: '/harry-potter-dance-ai',
+      label: ['Harry Potter Dance AI', 'Harry Potter Dance AI 巫师三人组'],
+      chips: [{ href: '/blog/how-to-make-harry-potter-dance-ai-video', label: [t('How-to', '教程'), t('How-to', '教程')] }, { href: '/blog/harry-potter-dance-trend', label: [t('Trend', '趋势'), t('Trend', '趋势')] }],
+    },
+    {
+      href: '/single-ladies-ai-dance',
+      label: ['Single Ladies AI Dance', 'Single Ladies AI Dance 影棚三人组'],
+      chips: [{ href: '/blog/how-to-make-single-ladies-ai-dance-video', label: [t('How-to', '教程'), t('How-to', '教程')] }, { href: '/blog/single-ladies-ai-dance-trend', label: [t('Trend', '趋势'), t('Trend', '趋势')] }],
+    },
+    {
       href: '/to-me-my-x-men-ai',
       label: ['To Me My X-Men AI', 'To Me My X-Men AI 召集令'],
       chips: [{ href: '/blog/how-to-make-to-me-my-x-men-ai-video', label: [t('How-to', '教程'), t('How-to', '教程')] }],

@@ -164,6 +164,34 @@ export const TRENDING_TEMPLATES: TrendingTemplate[] = [
     video: '/templates/wow-night-trio.mp4',
   },
   {
+    id: 'harry-potter-dance-ai',
+    name: ['Harry Potter Dance AI', 'Harry Potter Dance AI 巫师三人组'],
+    pitch: [
+      'Three photos put you and two friends in plain wizard robes running the Dame Hombro shoulder routine in the candle-lit castle hall — the trio dance the whole December wave copies.',
+      '三张照片把你和两位朋友穿进纯黑巫师长袍，在烛光城堡大厅里跳 Dame Hombro 肩弹舞——整个 12 月都在翻拍的三人组。',
+    ],
+    href: '/harry-potter-dance-ai',
+    colors: ['#fde68a', '#78350f'],
+    badge: 'hot',
+    vibes: ['meme'],
+    poster: '/templates/harry-potter-dance-trio-poster.jpg',
+    video: '/templates/harry-potter-dance-trio.mp4',
+  },
+  {
+    id: 'single-ladies-ai-dance',
+    name: ['Single Ladies AI Dance', 'Single Ladies AI Dance 影棚三人组'],
+    pitch: [
+      'Three photos put you in the middle of the empty studio from Beyoncé\'s "Single Ladies" video, two friends on the sides, running the chorus routine the whole December wave copies.',
+      '三张照片把你放进碧昂丝《Single Ladies》MV 的空旷影棚中间位，两位朋友站两侧，跳整个 12 月都在翻拍的副歌编排。',
+    ],
+    href: '/single-ladies-ai-dance',
+    colors: ['#e5e7eb', '#111827'],
+    badge: 'hot',
+    vibes: ['meme'],
+    poster: '/templates/single-ladies-dance-trio-poster.jpg?v=2',
+    video: '/templates/single-ladies-dance-trio.mp4?v=2',
+  },
+  {
     id: 'to-me-my-x-men-ai',
     name: ['To Me My X-Men AI', 'To Me My X-Men AI 召集令'],
     pitch: [

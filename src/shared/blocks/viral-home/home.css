@@ -158,6 +158,9 @@
 .viral-home .cluster a{display:block;color:#ea580c;font-weight:600;margin:0 0 8px;font-size:14.5px}
 .viral-home .grid4,.viral-home .grid4s{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .viral-home .grid4{gap:32px}
+/* Centered small grid (demo sections): fixed-width tracks centered so 3 cards
+   sit in the middle of the page instead of hugging the left column. */
+.viral-home .grid-center{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(240px,270px));justify-content:center}
 .viral-home .feat,.viral-home .step{border-top:1px solid #e4e4e7;padding-top:20px;text-align:left}
 .viral-home .feat .ic{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#fff1e4,#ffe3c8);border:1px solid #fed7aa;color:#ea580c;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
 .viral-home .feat h3,.viral-home .step h3{font-size:16px;font-weight:600;margin-bottom:8px}

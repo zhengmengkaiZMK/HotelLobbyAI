@@ -381,6 +381,8 @@ export const ZH_NOINDEX_TEMPLATE_PATHS: readonly string[] = [
   '/charlie-brown-christmas-ai-template',
   '/first-time-in-a-fancy-cafe-ai-template',
   '/la-bamba-subway-ai',
+  '/harry-potter-dance-ai',
+  '/single-ladies-ai-dance',
 ];
 
 /**

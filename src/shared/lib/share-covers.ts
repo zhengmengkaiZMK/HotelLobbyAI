@@ -34,6 +34,8 @@ const covers = new Set([
   'gangstas-paradise-ai',
   'give-it-all-ai',
   'grandpa-said-hed-handle-dinner-ai',
+  'harry-potter-dance-trio',
+  'harry-potter-dance-villains',
   'gta-6-intro',
   'gta-6-getaway-duo',
   'gta-6-lovers-on-the-run',
@@ -73,6 +75,8 @@ const covers = new Set([
 
 const familyCovers: Record<string, string> = {
   to_me_my_x_men_ai: 'to-me-my-x-men',
+  harry_potter_dance: 'harry-potter-dance-trio',
+  single_ladies_dance: 'single-ladies-dance-trio',
   pimpwalk_entrance: 'pimpwalk-entrance-ai',
 };
 
