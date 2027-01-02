@@ -384,6 +384,7 @@ export const ZH_NOINDEX_TEMPLATE_PATHS: readonly string[] = [
   '/harry-potter-dance-ai',
   '/single-ladies-ai-dance',
   '/ai-hello-2027-trend',
+  '/tweenslop-maker',
 ];
 
 /**

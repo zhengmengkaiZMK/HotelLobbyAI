@@ -1,0 +1,733 @@
+/* Tweenslop Studio — site-themed (light) styles for the embedded free tool.
+   All selectors are double-scoped (.ts-studio.ts-studio) so they win over the
+   shared .viral-home button/link rules and never leak into other pages. */
+
+.ts-studio.ts-studio {
+  --ts-bg: #ffffff;
+  --ts-soft: #f4f4f5;
+  --ts-border: #e4e4e7;
+  --ts-text: #09090b;
+  --ts-muted: #71717a;
+  --ts-accent: #ea580c;
+  --ts-accent-2: #f97316;
+  --ts-accent-soft: #fff7ed;
+  --ts-accent-border: #fdba74;
+  --ts-lime: #ea580c;
+  position: relative;
+  border: 1px solid var(--ts-border);
+  border-radius: 20px;
+  background: var(--ts-bg);
+  box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04), 0 24px 60px -28px rgba(9, 9, 11, 0.25);
+  overflow: hidden;
+  color: var(--ts-text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.ts-studio.ts-studio *,
+.ts-studio.ts-studio *::before,
+.ts-studio.ts-studio *::after {
+  box-sizing: border-box;
+}
+
+.ts-studio.ts-studio .hidden { display: none !important; }
+.ts-studio.ts-studio button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  padding: 0;
+  margin: 0;
+  height: auto;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.ts-studio.ts-studio button:disabled { cursor: not-allowed; opacity: 0.55; }
+.ts-studio.ts-studio input[type='text'] { font-family: inherit; }
+.ts-studio.ts-studio p { margin: 0; }
+
+/* ---------- Top bar ---------- */
+.ts-studio.ts-studio .header {
+  position: relative;
+  background: #fff;
+  border-bottom: 1px solid var(--ts-border);
+}
+.ts-studio.ts-studio .header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ts-studio.ts-studio .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ts-studio.ts-studio .logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #fdba74, #ea580c);
+  color: #fffaf5;
+  font-weight: 800;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px #ea580c59;
+}
+.ts-studio.ts-studio .brand-title { font-weight: 600; font-size: 16px; white-space: nowrap; }
+.ts-studio.ts-studio .brand-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--ts-accent-soft);
+  color: var(--ts-accent);
+  border: 1px solid #fed7aa;
+  white-space: nowrap;
+}
+.ts-studio.ts-studio .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
+.ts-studio.ts-studio .beat-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--ts-border);
+  font-size: 11px;
+  color: var(--ts-muted);
+  font-weight: 700;
+}
+.ts-studio.ts-studio .beat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e4e4e7;
+  transition: 0.08s;
+}
+.ts-studio.ts-studio .beat-dot.lit {
+  background: var(--ts-accent-2);
+  transform: scale(1.3);
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.55);
+}
+
+/* ---------- Buttons & chips ---------- */
+.ts-studio.ts-studio .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--ts-border);
+  background: #fff;
+  color: var(--ts-text);
+  transition: 0.15s;
+  white-space: nowrap;
+}
+.ts-studio.ts-studio .btn:hover { background: var(--ts-soft); }
+.ts-studio.ts-studio .btn-lime {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  color: #fffaf5;
+  border-color: transparent;
+  box-shadow: 0 1px 3px #ea580c59;
+}
+.ts-studio.ts-studio .btn-lime:hover { background: linear-gradient(135deg, #ea580c, #c2410c); }
+.ts-studio.ts-studio .btn-pink-grad {
+  background: #fff;
+  color: var(--ts-accent);
+  border-color: var(--ts-accent-border);
+}
+.ts-studio.ts-studio .btn-pink-grad:hover { background: var(--ts-accent-soft); }
+.ts-studio.ts-studio .btn-danger { background: #dc2626; color: #fff; border-color: #dc2626; }
+.ts-studio.ts-studio .btn-danger:hover { background: #b91c1c; }
+.ts-studio.ts-studio .btn-audio-on { border-color: var(--ts-accent-border); color: var(--ts-accent); background: var(--ts-accent-soft); }
+
+.ts-studio.ts-studio .chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--ts-border);
+  background: #fff;
+  color: var(--ts-text);
+  transition: 0.14s;
+  white-space: nowrap;
+}
+.ts-studio.ts-studio .chip:hover { background: var(--ts-soft); }
+.ts-studio.ts-studio .chip.active {
+  background: var(--ts-accent-soft);
+  color: var(--ts-accent);
+  border-color: var(--ts-accent-border);
+  font-weight: 700;
+}
+.ts-studio.ts-studio .chip-accent { color: var(--ts-accent); }
+
+/* ---------- Workspace grid ---------- */
+.ts-studio.ts-studio .main {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 16px 18px 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 16px;
+  align-items: start;
+}
+.ts-studio.ts-studio .panel {
+  background: #fff;
+  border: 1px solid var(--ts-border);
+  border-radius: 14px;
+}
+
+/* Left stage column */
+.ts-studio.ts-studio .stage-col { display: flex; flex-direction: column; gap: 10px; }
+.ts-studio.ts-studio .stage-bar {
+  padding: 9px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ts-studio.ts-studio .row-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ts-studio.ts-studio .label-muted { font-size: 11.5px; color: var(--ts-muted); font-weight: 500; }
+
+.ts-studio.ts-studio .stage-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  background: #fafafa;
+  border: 1px solid var(--ts-border);
+  border-radius: 14px;
+  padding: 14px;
+}
+.ts-studio.ts-studio .canvas-shell {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 18px 48px rgba(9, 9, 11, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  width: 250px;
+  max-width: 100%;
+  aspect-ratio: 9 / 16;
+  transition: width 0.18s ease;
+}
+.ts-studio.ts-studio #stageCanvas { width: 100%; height: 100%; display: block; cursor: pointer; }
+.ts-studio.ts-studio .floating-pill {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+.ts-studio.ts-studio .floating-pill:hover { background: rgba(0, 0, 0, 0.95); }
+.ts-studio.ts-studio .preset-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  pointer-events: none;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+.ts-studio.ts-studio .rec-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(220, 38, 38, 0.94);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ts-studio.ts-studio .rec-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  animation: ts-pulse 1s infinite;
+}
+@keyframes ts-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.ts-studio.ts-studio .sfx-strip {
+  padding: 8px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ts-studio.ts-studio .fps-text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--ts-accent);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+/* Export dock */
+.ts-studio.ts-studio .export-dock {
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: box-shadow 0.25s ease;
+}
+.ts-studio.ts-studio .export-dock.highlight {
+  box-shadow: 0 0 0 2px var(--ts-accent-border), 0 12px 32px rgba(234, 88, 12, 0.14);
+}
+.ts-studio.ts-studio .dock-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ts-studio.ts-studio .dock-title {
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ts-studio.ts-studio .fmt-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--ts-soft);
+  color: var(--ts-accent);
+}
+.ts-studio.ts-studio .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.ts-studio.ts-studio .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.ts-studio.ts-studio .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.ts-studio.ts-studio .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+
+.ts-studio.ts-studio .progress-box {
+  border-radius: 10px;
+  background: var(--ts-accent-soft);
+  border: 1px solid #fed7aa;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ts-studio.ts-studio .progress-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ts-accent);
+}
+.ts-studio.ts-studio .progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: #fde7d2;
+  overflow: hidden;
+}
+.ts-studio.ts-studio .progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--ts-accent-2);
+  transition: width 0.1s;
+}
+
+/* Right controls column */
+.ts-studio.ts-studio .controls-col { overflow: hidden; display: flex; flex-direction: column; }
+.ts-studio.ts-studio .tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--ts-border);
+  background: #fafafa;
+}
+.ts-studio.ts-studio .tab-btn {
+  padding: 10px 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ts-muted);
+  border-bottom: 2px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: 0.15s;
+}
+.ts-studio.ts-studio .tab-btn:hover { color: var(--ts-text); }
+.ts-studio.ts-studio .tab-btn.active {
+  color: var(--ts-accent);
+  border-bottom-color: var(--ts-accent);
+  background: #fff;
+}
+.ts-studio.ts-studio .tab-pane { padding: 13px; display: flex; flex-direction: column; gap: 11px; }
+.ts-studio.ts-studio .section-sep {
+  padding-top: 10px;
+  border-top: 1px solid var(--ts-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ts-studio.ts-studio .sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  text-align: left;
+}
+.ts-studio.ts-studio .sec-title { font-size: 12.5px; font-weight: 700; color: var(--ts-text); }
+
+.ts-studio.ts-studio .preset-card {
+  text-align: left;
+  padding: 7px 9px;
+  border-radius: 10px;
+  border: 1.5px solid var(--ts-border);
+  background: #fff;
+  transition: 0.14s;
+}
+.ts-studio.ts-studio .preset-card:hover {
+  border-color: var(--ts-accent-border);
+  background: var(--ts-accent-soft);
+  transform: translateY(-1px);
+}
+.ts-studio.ts-studio .preset-card.active {
+  border-color: var(--ts-accent-2);
+  background: var(--ts-accent-soft);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
+}
+.ts-studio.ts-studio .preset-name { font-size: 11.5px; font-weight: 700; color: var(--ts-text); line-height: 1.3; }
+.ts-studio.ts-studio .preset-desc { font-size: 10.5px; color: var(--ts-muted); margin-top: 1px; line-height: 1.35; }
+
+.ts-studio.ts-studio .text-input {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--ts-border);
+  color: var(--ts-text);
+  font-size: 12px;
+  outline: none;
+}
+.ts-studio.ts-studio .text-input:focus { border-color: var(--ts-accent-2); box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12); }
+
+.ts-studio.ts-studio .slider-row { display: flex; flex-direction: column; gap: 4px; }
+.ts-studio.ts-studio .slider-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; gap: 8px; }
+.ts-studio.ts-studio .mono-lime {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--ts-accent);
+  font-weight: 700;
+}
+.ts-studio.ts-studio input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: #e4e4e7;
+  outline: none;
+}
+.ts-studio.ts-studio input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ts-accent-2);
+  cursor: pointer;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(234, 88, 12, 0.55);
+}
+
+.ts-studio.ts-studio .check-card {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  background: #fafafa;
+  border: 1px solid var(--ts-border);
+  cursor: pointer;
+  user-select: none;
+  font-size: 11.5px;
+}
+.ts-studio.ts-studio .check-inline {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 11.5px;
+  color: var(--ts-muted);
+}
+.ts-studio.ts-studio input[type='checkbox'] {
+  accent-color: var(--ts-accent-2);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+/* Dropzone & swatches */
+.ts-studio.ts-studio .drop-zone {
+  border: 1.5px dashed #d4d4d8;
+  border-radius: 12px;
+  padding: 10px 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.ts-studio.ts-studio .drop-zone:hover,
+.ts-studio.ts-studio .drop-zone.dragover {
+  border-color: var(--ts-accent-2);
+  background: var(--ts-accent-soft);
+}
+.ts-studio.ts-studio .sample-card {
+  padding: 6px 4px;
+  border-radius: 10px;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 10.5px;
+  line-height: 1.25;
+}
+.ts-studio.ts-studio .swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #e4e4e7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+}
+.ts-studio.ts-studio .swatch.active {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ts-accent-2);
+}
+
+/* 16-step sequencer */
+.ts-studio.ts-studio .seq-box {
+  background: #fafafa;
+  border: 1px solid var(--ts-border);
+  border-radius: 12px;
+  padding: 8px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ts-studio.ts-studio .seq-line { display: flex; align-items: center; gap: 8px; }
+.ts-studio.ts-studio .seq-label { width: 38px; font-size: 9.5px; font-weight: 800; flex-shrink: 0; color: var(--ts-muted); }
+.ts-studio.ts-studio .seq-line:nth-child(1) .seq-label { color: var(--ts-accent); }
+.ts-studio.ts-studio .seq-line:nth-child(2) .seq-label { color: #db2777; }
+.ts-studio.ts-studio .seq-line:nth-child(3) .seq-label { color: #0891b2; }
+.ts-studio.ts-studio .seq-grid { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 3px; flex: 1; }
+.ts-studio.ts-studio .step-cell {
+  height: 18px;
+  border-radius: 4px;
+  border: 1px solid #e4e4e7;
+  background: #fff;
+  transition: 0.08s;
+}
+.ts-studio.ts-studio .step-cell.bar-start { border-color: #a1a1aa; }
+.ts-studio.ts-studio .step-cell.on-kick { background: #f97316; border-color: #f97316; }
+.ts-studio.ts-studio .step-cell.on-snare { background: #ec4899; border-color: #ec4899; }
+.ts-studio.ts-studio .step-cell.on-bell { background: #06b6d4; border-color: #06b6d4; }
+.ts-studio.ts-studio .step-cell.playing { box-shadow: 0 0 0 2px #09090b; transform: scale(1.1); }
+
+/* Modal & toast */
+.ts-studio.ts-studio .modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(9, 9, 11, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.ts-studio.ts-studio .modal-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--ts-border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 24px 60px rgba(9, 9, 11, 0.35);
+}
+.ts-studio.ts-studio .preview-box {
+  width: 100%;
+  max-height: 52vh;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f4f4f5;
+  border: 1px solid var(--ts-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+.ts-studio.ts-studio .preview-box img,
+.ts-studio.ts-studio .preview-box video {
+  max-height: 48vh;
+  max-width: 100%;
+  border-radius: 8px;
+  object-fit: contain;
+}
+.ts-studio.ts-studio .toast {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 70;
+  max-width: 320px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: #18181b;
+  border: 1px solid rgba(249, 115, 22, 0.55);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 12px 32px rgba(9, 9, 11, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.ts-studio.ts-studio .toast.show { opacity: 1; }
+
+.ts-studio.ts-studio .chip-link { color: var(--ts-accent); font-size: 12px; font-weight: 700; }
+.ts-studio.ts-studio .export-btn { padding: 10px 12px; font-size: 13px; }
+.ts-studio.ts-studio .export-mini { padding: 8px; }
+.ts-studio.ts-studio .modal-title { font-size: 14px; }
+.ts-studio.ts-studio .download-btn { flex: 1; padding: 10px; text-decoration: none; }
+.ts-studio.ts-studio .modal-actions { display: flex; gap: 6px; width: 100%; align-items: stretch; }
+.ts-studio.ts-studio .btn-share { padding: 10px 12px; color: var(--ts-accent); border-color: var(--ts-accent-border); background: var(--ts-accent-soft); }
+.ts-studio.ts-studio .btn-share:hover { background: #ffedd5; }
+
+@media (max-width: 920px) {
+  .ts-studio.ts-studio .main { grid-template-columns: 1fr; padding: 12px; }
+  .ts-studio.ts-studio .brand-badge,
+  .ts-studio.ts-studio .beat-pill { display: none; }
+  .ts-studio.ts-studio .grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ts-studio.ts-studio .header-inner { padding: 10px 12px; }
+}
+
+
+/* ---------- How-to steps (page section): 3 equal columns, centered ---------- */
+.viral-home .tw-how-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+.viral-home .tw-how-steps .step { text-align: center; }
+.viral-home .tw-how-steps .step .num { margin: 0 auto 14px; }
+.viral-home .tw-how-steps .step h3 { margin-bottom: 6px; }
+@media (max-width: 900px) {
+  .viral-home .tw-how-steps { grid-template-columns: 1fr; gap: 16px; }
+}
+
+/* ---------- Share sheet (portal to body, site light theme) ---------- */
+.tss-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(9, 9, 11, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  color: #09090b;
+}
+.tss-card {
+  width: 100%;
+  max-width: 430px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #e4e4e7;
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 24px 60px rgba(9, 9, 11, 0.35);
+}
+.tss-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.tss-title { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; display: flex; align-items: center; gap: 6px; }
+.tss-filename { font-size: 11px; color: #71717a; margin-top: 3px; word-break: break-all; }
+.tss-close {
+  width: 28px; height: 28px; flex: none; border-radius: 8px;
+  border: 1px solid #e4e4e7; background: #fff; color: #52525b;
+  font-size: 12px; cursor: pointer;
+}
+.tss-close:hover { background: #f4f4f5; }
+.tss-preview {
+  border-radius: 12px; background: #f4f4f5; border: 1px solid #e4e4e7;
+  display: flex; align-items: center; justify-content: center;
+  padding: 8px; max-height: 200px; overflow: hidden;
+}
+.tss-preview img, .tss-preview video { max-height: 184px; max-width: 100%; border-radius: 8px; object-fit: contain; display: block; }
+.tss-native {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  width: 100%; padding: 11px 12px; border-radius: 11px; border: 0;
+  background: linear-gradient(135deg, #f97316, #ea580c); color: #fff;
+  font-size: 13px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.3);
+}
+.tss-native:hover { filter: brightness(0.95); }
+.tss-hint, .tss-note { font-size: 11.5px; line-height: 1.6; color: #71717a; margin: 0; }
+.tss-or { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; color: #a1a1aa; }
+.tss-or::before, .tss-or::after { content: ''; flex: 1; height: 1px; background: #e4e4e7; }
+.tss-status { font-size: 12px; font-weight: 600; color: #c2410c; margin: 0; }
+
+/* Export dock: free-to-use / sign-in-to-export note */
+.ts-studio.ts-studio .export-auth-note {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--ts-muted);
+  background: var(--ts-accent-soft);
+  border: 1px dashed var(--ts-accent-border);
+  border-radius: 8px;
+  padding: 6px 9px;
+}

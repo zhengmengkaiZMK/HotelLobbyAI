@@ -423,3 +423,7 @@
 .viral-home .lt-table tbody th{color:#09090b;font-weight:600;white-space:nowrap}
 .viral-home .lt-table tbody td{color:#3f3f46}
 .viral-home .lt-table tbody tr:last-child th,.viral-home .lt-table tbody tr:last-child td{border-bottom:0}
+
+/* Tools submenu (header) */
+.viral-home .menu .submenu-tools{min-width:236px}
+.viral-home .menu .sub-pill{margin-left:auto;font-size:11px;font-weight:600;color:#ea580c;background:#fff7ed;border:1px solid #fed7aa;border-radius:999px;padding:1px 7px;line-height:1.5;white-space:nowrap}

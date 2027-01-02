@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { Suspense } from 'react';
-import { ChevronDown, Flame, Menu, Sparkles, Video } from 'lucide-react';
+import { ChevronDown, Flame, Menu, Sparkles, Video, Wrench } from 'lucide-react';
 import { useLocale } from 'next-intl';
 
 import { Link, usePathname } from '@/core/i18n/navigation';
@@ -37,7 +37,6 @@ const TRENDING_NAV_ORDER = [
   'olivia-la-flaca-2-ai',
   'headbop-ai',
   'waterfall-bob-haircut',
-  'gta-6-intro',
   'elf-on-the-shelf-ai',
   'wow-you-can-really-dance-ai',
   'to-me-my-x-men-ai',
@@ -90,10 +89,13 @@ export function ViralHeader({ onStart }: { onStart: () => void }) {
     pathname === '/' ? `#${id}` : zh ? `/zh#${id}` : `/#${id}`;
   const links: { href: string; label: string }[] = [
     { href: homeHash('trending'), label: t('Templates', '模板') },
-    { href: '/gta-6-ai-templates', label: 'GTA 6' },
     { href: homeHash('how'), label: t('How it works', '使用教程') },
     { href: '/pricing', label: t('Pricing', '定价') },
     { href: '/blog', label: t('Blog', '博客') },
+  ];
+  // Tools submenu (GTA 6 entry hidden from the top nav per 2027-01-02 request).
+  const toolLinks: { href: string; label: string }[] = [
+    { href: '/tweenslop-maker', label: t('Tweenslop Maker', 'Tweenslop 生成器') },
   ];
   const generationsLabel = t('My generations', '生成记录');
   // Logged-in users go straight to their generation records; anonymous users
@@ -159,6 +161,33 @@ export function ViralHeader({ onStart }: { onStart: () => void }) {
                   </span>
                   <span>{t('All trends', '全部模板')}</span>
                 </Link>
+              </div>
+            </div>
+            <div className="has-sub">
+              <button type="button" className="trending-link" aria-haspopup="true">
+                <Wrench size={15} aria-hidden="true" />
+                {t('Tools', '工具')}
+                <ChevronDown size={14} aria-hidden="true" />
+              </button>
+              <div className="submenu submenu-tools" role="menu">
+                {toolLinks.map((item) => (
+                  <Link key={item.href} href={item.href} role="menuitem" className="sub-item">
+                    {showThumbs ? (
+                      <span className="sub-thumb" aria-hidden="true">
+                        <img
+                          src="/tweenslop/default-cat.webp"
+                          alt=""
+                          width={36}
+                          height={52}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </span>
+                    ) : null}
+                    <span>{item.label}</span>
+                    <span className="sub-pill">{t('Free', '免费')}</span>
+                  </Link>
+                ))}
               </div>
             </div>
             {links.map((item) =>
@@ -227,6 +256,17 @@ export function ViralHeader({ onStart }: { onStart: () => void }) {
                     <Sparkles size={14} aria-hidden="true" />
                     {t('All trends', '全部模板')}
                   </Link>
+                </details>
+                <details className="mobile-sub" open>
+                  <summary>
+                    <Wrench size={15} aria-hidden="true" />
+                    {t('Tools', '工具')}
+                  </summary>
+                  {toolLinks.map((item) => (
+                    <Link key={item.href} href={item.href} onClick={closeMobileMenu}>
+                      {item.label}
+                    </Link>
+                  ))}
                 </details>
                 {links.map((item) =>
                   item.href.startsWith('#') || item.href.includes('#') ? (
