@@ -11,7 +11,7 @@ export const TWEENSLOP_FAQ: Record<'en' | 'zh', readonly (readonly [string, stri
     ],
     [
       'Is this Tweenslop maker really free?',
-      'Yes. The whole maker — automatic background cutout, 10 presets, 8 built-in beats, the 16-step drum sequencer, custom audio upload, 720p and 1080p video export (WebM or MP4), GIF export and PNG/JPG/sticker export — is $0 with unlimited use. There is no paywall, no credits, no export queue and nothing is upsold. Using the maker needs no account; exporting only asks you to sign up or log in to a free ViralReel account, which is what keeps the tool free. The only branding is a small ViralReel logo + viralreel.app watermark in the bottom-right corner of exported videos, GIFs and frames.',
+      'Yes. The whole maker — automatic background cutout, 10 presets, 8 built-in beats, the 16-step drum sequencer, custom audio upload, 720p and 1080p video export as MP4 (H.264 + AAC), GIF export and PNG/JPG/sticker export — is $0 with unlimited use. There is no paywall, no credits, no export queue and nothing is upsold. Using the maker needs no account; exporting only asks you to sign up or log in to a free ViralReel account, which is what keeps the tool free. The only branding is a small ViralReel logo + viralreel.app watermark in the bottom-right corner of exported videos, GIFs and frames.',
     ],
     [
       'Do I need to sign up or log in to use the Tweenslop maker?',
@@ -27,7 +27,7 @@ export const TWEENSLOP_FAQ: Record<'en' | 'zh', readonly (readonly [string, stri
     ],
     [
       'What formats and sizes can I export?',
-      'Video with sound at 720p or 1080p (5, 8 or 15 seconds; 9:16 vertical, 1:1 square or 16:9 widescreen). Chrome, Edge and Firefox save WebM; Safari saves MP4. You can also export a seamless looping GIF, the current frame as PNG or JPG, and the cutout with its outline as a transparent sticker PNG. Exported videos, GIFs and frames carry a small ViralReel logo + url watermark in the bottom-right corner; the transparent sticker PNG stays clean so you can re-use it in other editors.',
+      'Video with sound at 720p or 1080p (5, 8 or 15 seconds; 9:16 vertical, 1:1 square or 16:9 widescreen). Chrome, Edge and Safari save MP4 (H.264 video + AAC audio); Firefox and any browser that cannot record MP4 switch to WebM automatically. You can also export a seamless looping GIF, the current frame as PNG or JPG, and the cutout with its outline as a transparent sticker PNG. Exported videos, GIFs and frames carry a small ViralReel logo + url watermark in the bottom-right corner; the transparent sticker PNG stays clean so you can re-use it in other editors.',
     ],
     [
       'Can I use my own music or sound?',
@@ -81,7 +81,7 @@ export const TWEENSLOP_FAQ: Record<'en' | 'zh', readonly (readonly [string, stri
     ],
     [
       '可以导出哪些格式和尺寸？',
-      '带声音的视频支持 720p / 1080p、5 / 8 / 15 秒、9:16 竖屏 / 1:1 方形 / 16:9 横屏；Chrome / Edge / Firefox 保存为 WebM，Safari 保存为 MP4。另外可导出无缝循环 GIF、当前画面 PNG/JPG，以及带描边的透明贴纸 PNG。导出的视频、GIF 和图片右下角带小号 ViralReel 标志 + 网址水印；透明贴纸 PNG 不加水印，方便拿到其他软件里二次使用。',
+      '带声音的视频支持 720p / 1080p、5 / 8 / 15 秒、9:16 竖屏 / 1:1 方形 / 16:9 横屏；Chrome / Edge / Safari 保存为 MP4（H.264 视频 + AAC 音频）；Firefox 等不支持 MP4 录制的浏览器会自动改用 WebM。另外可导出无缝循环 GIF、当前画面 PNG/JPG，以及带描边的透明贴纸 PNG。导出的视频、GIF 和图片右下角带小号 ViralReel 标志 + 网址水印；透明贴纸 PNG 不加水印，方便拿到其他软件里二次使用。',
     ],
     [
       '可以用自己的音乐或音效吗？',

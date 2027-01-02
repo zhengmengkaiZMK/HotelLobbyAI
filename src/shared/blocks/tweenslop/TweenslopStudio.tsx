@@ -54,7 +54,7 @@ function takePendingExportIntent(): ExportIntent | null {
  * Free Tweenslop Studio (client-only engine, SSR markup).
  * The engine (tweenslop-studio.js) is a self-contained port of the standalone
  * Tweenslop Studio Pro tool: canvas renderer, local sticker cutout, Web Audio
- * beats + 16-step sequencer, WebM/MP4 recorder, GIF89a encoder and PNG/JPG
+ * beats + 16-step sequencer, MP4 (H.264/AAC) recorder with WebM fallback, GIF89a encoder and PNG/JPG
  * exporters — 100% in the browser, no uploads. Scene exports carry a small
  * ViralReel watermark (logo + url) in the bottom-right corner.
  */
@@ -248,7 +248,7 @@ export function TweenslopStudio({ lang = 'en', pageUrl = '' }: { lang?: 'en' | '
                 <span data-i18n="dockTitle">Export Video &amp; Image</span>
               </div>
               <div className="row-group">
-                <span id="videoFormatBadge" className="fmt-badge">WebM / MP4</span>
+                <span id="videoFormatBadge" className="fmt-badge">MP4</span>
                 <button type="button" data-res="720" className="res-btn chip active">720p</button>
                 <button type="button" data-res="1080" className="res-btn chip">1080p</button>
                 <button type="button" data-dur="5" className="dur-btn chip">5s</button>

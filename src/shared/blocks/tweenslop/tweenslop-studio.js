@@ -1221,11 +1221,17 @@ export function initTweenslopStudio(root, opts) {
 
       function getSupportedVideoCandidates() {
         if (!window.MediaRecorder) return [];
+        // MP4 (H.264 + AAC) is the preferred export format; WebM is only a
+        // fallback for browsers whose MediaRecorder cannot mux MP4.
         const list = [
+          { mime: 'video/mp4;codecs=avc1.640028,mp4a.40.2', ext: 'mp4', label: 'MP4 (H.264)' },
+          { mime: 'video/mp4;codecs=avc1.4d0028,mp4a.40.2', ext: 'mp4', label: 'MP4 (H.264)' },
+          { mime: 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', ext: 'mp4', label: 'MP4 (H.264)' },
+          { mime: 'video/mp4;codecs=avc1.640028', ext: 'mp4', label: 'MP4 (H.264)' },
+          { mime: 'video/mp4;codecs=avc1.42E01E', ext: 'mp4', label: 'MP4 (H.264)' },
+          { mime: 'video/mp4', ext: 'mp4', label: 'MP4 (H.264)' },
           { mime: 'video/webm;codecs=vp9,opus', ext: 'webm', label: 'WebM (VP9)' },
           { mime: 'video/webm;codecs=vp8,opus', ext: 'webm', label: 'WebM (VP8)' },
-          { mime: 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', ext: 'mp4', label: 'MP4 (H.264)' },
-          { mime: 'video/mp4', ext: 'mp4', label: 'MP4' },
           { mime: 'video/webm', ext: 'webm', label: 'WebM' }
         ];
         return list.filter((c) => { try { return MediaRecorder.isTypeSupported(c.mime); } catch (e) { return false; } });
@@ -1258,7 +1264,16 @@ export function initTweenslopStudio(root, opts) {
               const opts = fmt.mime ? { mimeType: fmt.mime, videoBitsPerSecond: bps } : { videoBitsPerSecond: bps };
               const mr = new MediaRecorder(stream, opts);
               mr.start(200);
-              return { recorder: mr, fmt };
+              // Trust the recorder's actual mimeType so the file extension always
+              // matches the container the browser really produced.
+              const actual = String(mr.mimeType || fmt.mime || '').toLowerCase();
+              let resolved = fmt;
+              if (actual.includes('mp4')) {
+                resolved = { mime: mr.mimeType || fmt.mime || 'video/mp4', ext: 'mp4', label: 'MP4 (H.264)' };
+              } else if (actual.includes('webm')) {
+                resolved = { mime: mr.mimeType || fmt.mime || 'video/webm', ext: 'webm', label: fmt.ext === 'webm' ? fmt.label : 'WebM' };
+              }
+              return { recorder: mr, fmt: resolved };
             } catch (e) {}
           }
         }
@@ -1291,7 +1306,7 @@ export function initTweenslopStudio(root, opts) {
         mediaRecorder.onstop = () => {
           applyRatio(state.ratio); resetVideoExportUI();
           if (recordedChunks.length === 0) { setExportProgress(false); showToast(L('No video frames were captured. Please try again.', '未捕获到视频画面，请重试')); return; }
-          const blob = new Blob(recordedChunks, { type: activeVideoFmt.mime || 'video/webm' });
+          const blob = new Blob(recordedChunks, { type: activeVideoFmt.mime || (activeVideoFmt.ext === 'mp4' ? 'video/mp4' : 'video/webm') });
           setExportProgress(true, L('Video export complete!', '视频导出完成！'), 100); setTimeout(() => setExportProgress(false), 1500);
           showExportResult(blob, `tweenslop-${state.preset}-${state.exportRes}p-${Date.now()}.${activeVideoFmt.ext}`, L(`${state.exportRes}p HD video`, `${state.exportRes}p 高清视频`), true);
           showToast(L(`Your ${state.exportRes}p video is ready!`, `高清 ${state.exportRes}p 视频已生成！`));

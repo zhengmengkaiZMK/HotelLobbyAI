@@ -62,7 +62,7 @@ export function TweenslopHome({ pageUrl }: { pageUrl?: string }) {
     ],
     [
       t('Export a video with sound or a looping GIF', '导出带声音的视频或循环 GIF'),
-      t('Pick 9:16, 1:1 or 16:9, 720p or 1080p and 5, 8 or 15 seconds. Hit Export HD Video to record a clip with the beat baked in (WebM in Chrome, Edge and Firefox, MP4 in Safari), or Export Loop GIF for a silent seamless loop. The first export opens a sign-up / sign-in box — a free ViralReel account (email or Google, $0) is all it takes, then exports are free and unlimited. A small ViralReel logo + url sits in the bottom-right corner of every export, and the file downloads straight from your browser.', '选择 9:16 / 1:1 / 16:9、720p 或 1080p、5 / 8 / 15 秒，点「导出高清视频」录制带鼓点的视频（Chrome / Edge / Firefox 导出 WebM，Safari 导出 MP4），或点「导出循环 GIF」生成静音无缝循环动图。首次导出会弹出注册/登录框——免费注册一个 ViralReel 账号（邮箱或 Google 均可，$0）即可，之后导出免费且不限次数。导出的视频、GIF 和图片右下角会带上小号 ViralReel 标志和网址，文件直接从浏览器下载。'),
+      t('Pick 9:16, 1:1 or 16:9, 720p or 1080p and 5, 8 or 15 seconds. Hit Export HD Video to record a clip with the beat baked in as MP4 (H.264 + AAC) in Chrome, Edge and Safari; other browsers fall back to WebM automatically, or Export Loop GIF for a silent seamless loop. The first export opens a sign-up / sign-in box — a free ViralReel account (email or Google, $0) is all it takes, then exports are free and unlimited. A small ViralReel logo + url sits in the bottom-right corner of every export, and the file downloads straight from your browser.', '选择 9:16 / 1:1 / 16:9、720p 或 1080p、5 / 8 / 15 秒，点「导出高清视频」录制带鼓点的视频（Chrome / Edge / Safari 导出 MP4（H.264 + AAC），不支持 MP4 录制的浏览器会自动改用 WebM），或点「导出循环 GIF」生成静音无缝循环动图。首次导出会弹出注册/登录框——免费注册一个 ViralReel 账号（邮箱或 Google 均可，$0）即可，之后导出免费且不限次数。导出的视频、GIF 和图片右下角会带上小号 ViralReel 标志和网址，文件直接从浏览器下载。'),
     ],
   ] as const;
 
@@ -116,7 +116,7 @@ export function TweenslopHome({ pageUrl }: { pageUrl?: string }) {
     [
       Film,
       t('HD video with sound — 720p / 1080p', '带声音的高清视频——720p / 1080p'),
-      t('5, 8 or 15 seconds in 9:16, 1:1 or 16:9, with the beat baked into the audio track. Saves as WebM in Chrome, Edge and Firefox, or MP4 in Safari — ready to post on TikTok, Reels and Shorts.', '5 / 8 / 15 秒，9:16、1:1 或 16:9，鼓点直接混进音轨。Chrome / Edge / Firefox 保存为 WebM，Safari 保存为 MP4，下载即可发 TikTok、Reels 和 Shorts。'),
+      t('5, 8 or 15 seconds in 9:16, 1:1 or 16:9, with the beat baked into the audio track. Saves as MP4 (H.264 + AAC) in Chrome, Edge and Safari — ready to post on TikTok, Reels and Shorts.', '5 / 8 / 15 秒，9:16、1:1 或 16:9，鼓点直接混进音轨。Chrome / Edge / Safari 直接导出 MP4（H.264 + AAC），下载即可发 TikTok、Reels 和 Shorts。'),
     ],
     [
       ImageIcon,
