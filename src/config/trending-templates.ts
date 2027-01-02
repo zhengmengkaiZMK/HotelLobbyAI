@@ -164,6 +164,20 @@ export const TRENDING_TEMPLATES: TrendingTemplate[] = [
     video: '/templates/wow-night-trio.mp4',
   },
   {
+    id: 'ai-hello-2027-trend',
+    name: ['Hello 2027', 'Hello 2027 夜路独行'],
+    pitch: [
+      'One photo walks you down a wet night highway: toss a lighter so the glowing 2026 burns behind you, slip on sunglasses, and stand under a helicopter lowering golden 2027 in a money rain.',
+      '一张照片带你走过湿滑夜路：抛出打火机让发光的 2026 在身后燃烧殆尽，戴上墨镜，站在直升机吊下的金色 2027 与钞票雨里。',
+    ],
+    href: '/ai-hello-2027-trend',
+    colors: ['#0f172a', '#b45309'],
+    badge: 'hot',
+    vibes: ['meme'],
+    poster: '/templates/hello-2027-main-poster.jpg',
+    video: '/templates/hello-2027-main.mp4',
+  },
+  {
     id: 'harry-potter-dance-ai',
     name: ['Harry Potter Dance AI', 'Harry Potter Dance AI 巫师三人组'],
     pitch: [

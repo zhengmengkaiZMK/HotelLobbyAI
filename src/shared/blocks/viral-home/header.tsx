@@ -27,6 +27,7 @@ import './home.css';
 // ozil, hotel) are still listed in the footer links and on the homepage
 // trending hub.
 const TRENDING_NAV_ORDER = [
+  'ai-hello-2027-trend',
   'single-ladies-ai-dance',
   'harry-potter-dance-ai',
   'la-bamba-subway-ai',

@@ -383,6 +383,7 @@ export const ZH_NOINDEX_TEMPLATE_PATHS: readonly string[] = [
   '/la-bamba-subway-ai',
   '/harry-potter-dance-ai',
   '/single-ladies-ai-dance',
+  '/ai-hello-2027-trend',
 ];
 
 /**

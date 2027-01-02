@@ -103,6 +103,11 @@ export function ViralFooter() {
       chips: [{ href: '/blog/how-to-make-harry-potter-dance-ai-video', label: [t('How-to', '教程'), t('How-to', '教程')] }, { href: '/blog/harry-potter-dance-trend', label: [t('Trend', '趋势'), t('Trend', '趋势')] }],
     },
     {
+      href: '/ai-hello-2027-trend',
+      label: ['AI Hello 2027', 'AI Hello 2027 夜路独行'],
+      chips: [{ href: '/blog/how-to-make-ai-hello-2027-video', label: [t('How-to', '教程'), t('How-to', '教程')] }, { href: '/blog/ai-hello-2027-trend', label: [t('Trend', '趋势'), t('Trend', '趋势')] }],
+    },
+    {
       href: '/single-ladies-ai-dance',
       label: ['Single Ladies AI Dance', 'Single Ladies AI Dance 影棚三人组'],
       chips: [{ href: '/blog/how-to-make-single-ladies-ai-dance-video', label: [t('How-to', '教程'), t('How-to', '教程')] }, { href: '/blog/single-ladies-ai-dance-trend', label: [t('Trend', '趋势'), t('Trend', '趋势')] }],

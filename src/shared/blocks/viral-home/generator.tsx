@@ -178,6 +178,7 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
     to_me_my_x_men_ai: [15],
     harry_potter_dance: [14],
     single_ladies_dance: [14],
+    hello_2027: [12],
     headbop_ai: [5],
     wow_you_can_really_dance_ai: [22],
     olivia_la_flaca_2_ai: [30],
